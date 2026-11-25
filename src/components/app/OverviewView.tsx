@@ -698,7 +698,7 @@ export default function OverviewView({
 
           {/* Metrics */}
           <div className="mt-2 mb-[-4px]">
-            <h2 className="text-[16px] font-semibold text-ink m-0">Performance</h2>
+            <h2 className="text-[16px] font-semibold text-ink m-0">Marketing outcomes</h2>
             <p className="text-[12px] text-ink-3 mt-1 mb-0">{rangeLabel}, compared with the previous period. Green is up, red needs attention.</p>
           </div>
           <div className="nx-grid nx-metrics">
@@ -743,7 +743,7 @@ export default function OverviewView({
             <section className="nx-panel nx-pad flex flex-col">
               <div className="nx-sectionhead">
                 <div>
-                  <h2>Where enquiries originated</h2>
+                  <h2>Acquisition sources</h2>
                   <p>Source and capture cannot be counted as separate leads.</p>
                 </div>
               </div>
@@ -821,7 +821,7 @@ export default function OverviewView({
             <section className="nx-panel nx-pad">
               <div className="nx-sectionhead">
                 <div>
-                  <h2>Next best actions</h2>
+                  <h2>Recommended actions</h2>
                   <p>Recommended tasks, not automatic changes.</p>
                 </div>
               </div>
