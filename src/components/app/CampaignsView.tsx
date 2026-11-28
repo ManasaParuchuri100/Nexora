@@ -362,7 +362,6 @@ export default function CampaignsView({
      ========================================================================= */
   if (viewMode === 'blueprint' && selectedCampaign?.blueprint) {
     return (
-      <div className="nx-campaigns">
       <CampaignBlueprintView
         blueprint={selectedCampaign.blueprint}
         campaign={selectedCampaign}
@@ -377,7 +376,6 @@ export default function CampaignsView({
         onStartCampaign={handleStartCampaign}
         onNavigateToModule={onNavigateToModule}
       />
-      </div>
     );
   }
 
@@ -385,7 +383,7 @@ export default function CampaignsView({
      VIEW ROUTE: 1. CAMPAIGNS LANDING VIEW
      ========================================================================= */
   return (
-    <div className="nx-campaigns space-y-[18px] animate-fadeIn text-ink">
+    <div className="space-y-[18px] animate-fadeIn text-ink">
       {/* 1. Header */}
       <PageHeader
         compact
@@ -406,14 +404,12 @@ export default function CampaignsView({
               value: campaigns.filter(c => c.status === 'Active').length,
               delta: `${campaigns.filter(c => c.status === 'Scheduled' || c.status === 'Planning').length} planned next`,
               tab: 'Active' as const,
-              tone: 'ok',
             },
             {
               label: 'Draft campaigns',
               value: campaigns.filter(c => c.status === 'Draft').length,
               delta: 'Waiting for review and approval',
               tab: 'Draft' as const,
-              tone: 'warn',
             },
             {
               label: 'Leads generated',
@@ -421,13 +417,11 @@ export default function CampaignsView({
               delta: 'Across attributed campaigns',
               tab: 'All' as const,
               openLeads: true,
-              tone: 'brand',
             },
           ].map(m => (
             <button
               key={m.label}
               type="button"
-              data-tone={m.tone}
               onClick={() => ('openLeads' in m && m.openLeads ? onNavigateToModule?.('leads', 'all-leads') : setStatusFilter(m.tab))}
               className="nx-panel nx-metric min-h-[121px]! rounded-[10px]!"
             >
