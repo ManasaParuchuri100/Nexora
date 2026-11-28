@@ -1672,3 +1672,51 @@ table td { padding-top: 15px !important; padding-bottom: 15px !important; }
   .nx-insight { flex-direction: column; gap: 10px; }
   .nx-grid.nx-two, .nx-grid.nx-thirds { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ===================================================================
+   Campaign creation: calmer questions, quiet choices.
+   Scoped to .nx-create so other screens keep their own chips.
+   =================================================================== */
+.nx-create-card { padding: 32px 36px; }
+@media (max-width: 640px) { .nx-create-card { padding: 22px 18px; } }
+.nx-create .nx-field { margin: 0 0 26px; }
+.nx-create .nx-field > label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+.nx-create .nx-field > label span { color: var(--text-muted); font-weight: 400; }
+.nx-create .nx-chip {
+  padding: 8px 14px;
+  border-radius: 10px !important;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-raised);
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.nx-create .nx-chip:hover { background: var(--surface-hover); border-color: transparent; color: var(--text-primary); }
+.nx-create .nx-chip.active {
+  background: var(--accent-subtle);
+  border-color: var(--primary);
+  color: var(--primary);
+  font-weight: 600;
+  box-shadow: 0 0 0 1px var(--primary) inset;
+}
+.nx-create .nx-chip[class*="border-dashed"] {
+  background: transparent;
+  border-color: transparent;
+  color: var(--primary);
+  font-weight: 600;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+.nx-create .nx-chip[class*="border-dashed"]:hover { background: transparent; text-decoration: underline; }
+.nx-create .nx-field input:not([type="radio"]):not([type="checkbox"]) { padding: 13px 14px; font-size: 15px; }
+.nx-create-summary {
+  padding: 4px 0 0 8px;
+  border-left: 1px solid var(--border-subtle);
+  padding-left: 28px;
+}
+.nx-create-summary .nx-kv { padding: 9px 0; }

@@ -281,48 +281,51 @@ export default function CampaignCreationFlow({ onBack, onBlueprintGenerated }: C
     );
   }
 
+  const STEP_INTROS = [
+    'Start with the basics',
+    'Who are you reaching?',
+    'Budget and timing',
+    'Channels and style',
+  ];
+
   return (
-    <div className="w-full animate-fadeIn">
+    <div className="nx-create w-full animate-fadeIn">
       <PageHeader
-        eyebrow={`New campaign · Step ${step} of 4`}
+        compact
         title="Create a campaign"
-        subtitle="Choose from the options — Nexora builds the plan."
+        subtitle="Choose from the options. Nexora builds the plan."
         actions={
-          <button type="button" className="nx-btn" onClick={onBack}>
-            ← Back to campaigns
+          <button type="button" className="nx-btn ghost" onClick={onBack}>
+            ← Campaigns
           </button>
         }
       />
 
-      <ol className="flex items-center gap-0 mb-[22px] p-0 list-none flex-wrap">
+      <ol className="grid grid-cols-4 gap-3 mb-8 p-0 list-none" aria-label="Progress">
         {STEP_TITLES.map((t, i) => {
           const n = i + 1;
           const done = step > n;
           const cur = step === n;
           return (
-            <li key={t} className="flex items-center">
+            <li key={t}>
               <button
                 type="button"
                 onClick={() => (n < step || form.name.trim() ? setStep(n) : next())}
-                className="flex items-center gap-2.5 bg-transparent border-0 cursor-pointer p-0 min-h-0!"
+                aria-current={cur ? 'step' : undefined}
+                className="w-full text-left bg-transparent border-0 cursor-pointer p-0 min-h-0! group"
               >
-                <span
-                  className={`w-[26px] h-[26px] rounded-full grid place-items-center text-[12px] font-bold border ${
-                    cur ? 'bg-brand text-white border-brand' : done ? 'bg-brand-soft text-brand border-brand-soft' : 'bg-surface text-ink-3 border-line'
-                  }`}
-                >
-                  {done ? '✓' : n}
-                </span>
-                <span className={`text-[13px] font-semibold ${cur ? 'text-ink' : 'text-ink-3'}`}>{t}</span>
+                <span className={`block h-[3px] rounded-full mb-2.5 transition-colors ${done || cur ? 'bg-brand' : 'bg-line'}`} />
+                <span className={`block text-[11px] font-medium uppercase tracking-[0.06em] ${cur ? 'text-brand' : 'text-ink-3'}`}>Step {n}</span>
+                <span className={`block text-[14px] mt-0.5 ${cur ? 'text-ink font-semibold' : done ? 'text-ink-2 font-medium' : 'text-ink-3 font-medium'}`}>{t}</span>
               </button>
-              {n < STEP_TITLES.length && <span className="w-8 h-px bg-line mx-3" />}
             </li>
           );
         })}
       </ol>
 
       <div className="grid gap-[16px] lg:grid-cols-[minmax(0,1fr)_300px] items-start">
-      <section className="nx-panel nx-pad">
+      <section className="nx-panel nx-create-card">
+        <h2 className="text-[22px] font-semibold tracking-[-0.02em] text-ink m-0 mb-7">{STEP_INTROS[step - 1]}</h2>
         {step === 1 && (
           <>
             <Group label="Campaign name">
@@ -502,8 +505,8 @@ export default function CampaignCreationFlow({ onBack, onBlueprintGenerated }: C
 
         {error && <p className="text-[13px] text-danger m-0 mb-3">{error}</p>}
 
-        <div className="flex justify-between gap-2 pt-2">
-          <button type="button" className="nx-btn" disabled={step === 1} onClick={() => setStep(step - 1)}>
+        <div className="flex items-center justify-between gap-2 pt-6 mt-2 border-t border-line-subtle">
+          <button type="button" className="nx-btn ghost" disabled={step === 1} onClick={() => setStep(step - 1)}>
             Back
           </button>
           <button type="button" className="nx-btn primary" onClick={next}>
@@ -512,15 +515,12 @@ export default function CampaignCreationFlow({ onBack, onBlueprintGenerated }: C
         </div>
       </section>
 
-        <aside className="nx-panel nx-pad lg:sticky lg:top-[88px]">
+        <aside className="nx-create-summary lg:sticky lg:top-[88px]">
           <div className="eyebrow mb-1">Your campaign</div>
           <h3 className="font-display text-[18px] font-semibold text-ink m-0 mb-3 tracking-[-0.4px]">
             {form.name.trim() || 'Untitled campaign'}
           </h3>
-          <div className="flex flex-wrap gap-1.5 mb-2">
-            <span className="nx-tag teal">{form.type}</span>
-            <span className="nx-tag">{form.primaryGoal}</span>
-          </div>
+          <p className="text-[13px] text-ink-3 m-0 mb-2">{form.type} · {form.primaryGoal}</p>
           <div className="nx-split" />
           <div className="nx-kv"><span>Offer</span><strong className="text-ink text-[13px] text-right">{form.offer}</strong></div>
           <div className="nx-kv"><span>Audience</span><strong className="text-ink text-[13px] text-right">{form.audienceType}</strong></div>
