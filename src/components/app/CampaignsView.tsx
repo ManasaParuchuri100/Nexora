@@ -386,48 +386,31 @@ export default function CampaignsView({
     <div className="space-y-[18px] animate-fadeIn text-ink">
       {/* 1. Header */}
       <PageHeader
-        eyebrow="Marketing / Campaigns"
+        compact
         title="Campaigns"
         subtitle="Plan, create, approve and measure connected marketing activity."
         actions={
           <button type="button" className="nx-btn primary" onClick={handleOpenCreate}>
-            + New campaign
+            <Plus className="w-4 h-4" /> New campaign
           </button>
         }
       />
 
       {!isFirstRun && (
-        <div className="nx-grid nx-thirds">
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-2 text-[13px] text-ink-3 -mt-1">
           {[
-            {
-              label: 'Active campaigns',
-              value: campaigns.filter(c => c.status === 'Active').length,
-              delta: `${campaigns.filter(c => c.status === 'Scheduled' || c.status === 'Planning').length} planned next`,
-              tab: 'Active' as const,
-            },
-            {
-              label: 'Draft campaigns',
-              value: campaigns.filter(c => c.status === 'Draft').length,
-              delta: 'Waiting for review and approval',
-              tab: 'Draft' as const,
-            },
-            {
-              label: 'Leads generated',
-              value: campaigns.reduce((sum, c) => sum + (c.leads || 0), 0),
-              delta: 'Across attributed campaigns',
-              tab: 'All' as const,
-              openLeads: true,
-            },
+            { label: 'Active', value: campaigns.filter(c => c.status === 'Active').length, onClick: () => setStatusFilter('Active') },
+            { label: 'Draft', value: campaigns.filter(c => c.status === 'Draft').length, onClick: () => setStatusFilter('Draft') },
+            { label: 'Leads generated', value: campaigns.reduce((sum, c) => sum + (c.leads || 0), 0), onClick: () => onNavigateToModule?.('leads', 'all-leads') },
           ].map(m => (
             <button
               key={m.label}
               type="button"
-              onClick={() => ('openLeads' in m && m.openLeads ? onNavigateToModule?.('leads', 'all-leads') : setStatusFilter(m.tab))}
-              className="nx-panel nx-metric min-h-[121px]! rounded-[10px]!"
+              onClick={m.onClick}
+              className="min-h-0! p-0! bg-transparent! border-0! rounded-none! inline-flex items-baseline gap-2 cursor-pointer hover:text-ink transition-colors"
             >
-              <div className="nx-label">{m.label}</div>
-              <div className="nx-number tabular-nums">{m.value}</div>
-              <div className="nx-delta">{m.delta}</div>
+              <span className="text-[22px] font-semibold text-ink tabular-nums leading-none">{m.value}</span>
+              <span>{m.label}</span>
             </button>
           ))}
         </div>
@@ -461,9 +444,9 @@ export default function CampaignsView({
         </div>
       )}
 
-      {/* 2. Top Filter and Search Row */}
-      <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b ${'border-line'} text-xs`}>
-        <div className="flex items-center gap-[5px] overflow-x-auto pb-1 sm:pb-0">
+      {/* 2. Status tabs and search */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-line-subtle">
+        <div className="flex items-center gap-6 overflow-x-auto" role="tablist" aria-label="Campaign status">
           {(['All', 'Active', 'Planning', 'Draft', 'Completed'] as const).map(tab => {
             const count = tab === 'All' 
               ? campaigns.length 
@@ -474,36 +457,36 @@ export default function CampaignsView({
               <button
                 key={tab}
                 type="button"
+                role="tab"
+                aria-selected={isSelected}
                 onClick={() => setStatusFilter(tab)}
-                className={`min-h-0! rounded-[6px]! px-3 py-2 text-[14px] font-bold transition-colors cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
-                  isSelected ? 'bg-brand-soft text-brand' : 'text-ink-3 hover:text-ink'
+                className={`min-h-0! p-0! py-3! bg-transparent! border-0! rounded-none! border-b-2! text-[13px] transition-colors cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
+                  isSelected ? 'border-b-brand! text-ink font-semibold' : 'border-b-transparent! text-ink-3 font-medium hover:text-ink'
                 }`}
               >
                 <span>{tab}</span>
-                <span className="text-[11px] tabular-nums opacity-80">
-                  {count}
-                </span>
+                <span className="text-xs tabular-nums font-normal text-ink-3">{count}</span>
               </button>
             );
           })}
         </div>
 
-        <div className="relative">
+        <div className="relative pb-2 sm:pb-0">
           <input
             type="text"
-            placeholder="Search campaigns, objectives, owner..."
+            aria-label="Search campaigns"
+            placeholder="Search campaigns"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className={`${
-              'bg-surface border-line text-ink placeholder:text-ink-3 focus:border-line-strong'
-            } text-[14px] px-3 py-2 pl-8 pr-7 border focus:outline-none w-full sm:w-72 transition-colors`}
+            className="text-[13px] px-2.5 py-2 pl-9 pr-7 rounded-none! border-0! bg-transparent! text-ink placeholder:text-ink-3 focus:outline-none w-full sm:w-64"
           />
-          <Search className={`w-3.5 h-3.5 absolute left-2.5 top-2.5 pointer-events-none ${'text-ink-2'}`} />
+          <Search className="w-4 h-4 text-ink-3 absolute left-2.5 top-[11px] pointer-events-none" />
           {search && (
             <button
               type="button"
               onClick={() => setSearch('')}
-              className={`absolute right-2 top-2 hover:opacity-100 cursor-pointer ${'text-ink-3 hover:text-ink'}`}
+              aria-label="Clear search"
+              className="absolute right-1 top-2 min-h-0! p-1 text-ink-3 hover:text-ink cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -512,14 +495,14 @@ export default function CampaignsView({
       </div>
 
       {/* 3. Streamlined Filter & Controls Toolbar */}
-      <div className={`space-y-3.5 ${'bg-surface border-line'} p-3.5 sm:p-4 rounded-[8px] border transition-colors shadow-sm`}>
+      <div className="space-y-3">
         {/* Main Controls Row */}
         <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3 text-xs">
           {/* Left: Filter Selectors */}
           <div className="flex items-center flex-wrap gap-2.5">
             {/* Timeline Filter Select & Direct Custom Button */}
-            <div className="flex items-center space-x-1.5">
-              <CalendarRange className={`w-3.5 h-3.5 ${'text-ink-2'}`} />
+            <div className="flex items-center gap-1">
+              <CalendarRange className="w-4 h-4 text-ink-3" />
               <select
                 value={timelineFilter}
                 onChange={(e) => {
@@ -532,11 +515,9 @@ export default function CampaignsView({
                     setIsCustomDateOpen(false);
                   }
                 }}
-                className={`${
-                  'bg-surface-raised text-ink border-line focus:border-line-strong'
-                } text-xs  px-2.5 py-1.5 rounded-[8px] border focus:outline-none cursor-pointer transition-colors`}
+                className="bg-transparent! w-auto! text-ink-2 hover:text-ink text-[13px] font-medium pl-1 pr-2 py-1.5 min-h-0! h-8 rounded-lg! border-0! focus:outline-none cursor-pointer transition-colors"
               >
-                <option value="All">Timeline: All</option>
+                <option value="All">Any timeline</option>
                 <option value="Active">Active Now</option>
                 <option value="Upcoming">Upcoming</option>
                 <option value="Concluded">Concluded</option>
@@ -544,40 +525,17 @@ export default function CampaignsView({
                 <option value="Q3">Q3 2026 (Jul–Sep)</option>
                 <option value="Custom">Custom Date Range...</option>
               </select>
-
-              {/* Direct Custom Timeline Button */}
-              <button
-                type="button"
-                id="campaigns-custom-btn"
-                onClick={() => setIsCalendarModalOpen(true)}
-                className={`flex items-center space-x-1 px-2.5 py-1.5 rounded-[8px] border text-xs  transition-colors cursor-pointer ${
-                  timelineFilter === 'Custom'
-                    ? ('bg-brand text-ink border-brand')
-                    : ('bg-surface text-ink-2 border-line hover:border-line-strong')
-                }`}
-                title="Click on Custom to decide start and end date on calendar and sort campaigns on that basis"
-              >
-                <Calendar className="w-3 h-3 text-ok" />
-                <span>Custom</span>
-                {timelineFilter === 'Custom' && (
-                  <span className="text-[11px] text-ok/90 ">
-                    ({customStartDate.slice(5)} → {customEndDate.slice(5)})
-                  </span>
-                )}
-              </button>
             </div>
 
             {/* Progress Filter Select */}
-            <div className="flex items-center space-x-1.5">
-              <Activity className={`w-3.5 h-3.5 ${'text-ink-2'}`} />
+            <div className="flex items-center gap-1">
+              <Activity className="w-4 h-4 text-ink-3" />
               <select
                 value={progressFilter}
                 onChange={(e) => setProgressFilter(e.target.value as ProgressFilterOption)}
-                className={`${
-                  'bg-surface-raised text-ink border-line focus:border-line-strong'
-                } text-xs  px-2.5 py-1.5 rounded-[8px] border focus:outline-none cursor-pointer transition-colors`}
+                className="bg-transparent! w-auto! text-ink-2 hover:text-ink text-[13px] font-medium pl-1 pr-2 py-1.5 min-h-0! h-8 rounded-lg! border-0! focus:outline-none cursor-pointer transition-colors"
               >
-                <option value="All">Progress: All</option>
+                <option value="All">Any progress</option>
                 <option value="NotStarted">0% (Draft)</option>
                 <option value="Early">1–25% (Early Stage)</option>
                 <option value="InProgress">26–74% (In Flight)</option>
@@ -586,31 +544,12 @@ export default function CampaignsView({
               </select>
             </div>
 
-            {/* Minimum Progress Threshold */}
-            <div className="flex items-center space-x-1.5">
-              <SlidersHorizontal className={`w-3.5 h-3.5 ${'text-ink-2'}`} />
-              <select
-                value={minProgress}
-                onChange={(e) => setMinProgress(Number(e.target.value))}
-                className={`${
-                  'bg-surface-raised text-ink border-line focus:border-line-strong'
-                } text-xs  px-2.5 py-1.5 rounded-[8px] border focus:outline-none cursor-pointer transition-colors`}
-              >
-                <option value={0}>Min Progress: Any</option>
-                <option value={25}>Min Progress: ≥25%</option>
-                <option value={50}>Min Progress: ≥50%</option>
-                <option value={75}>Min Progress: ≥75%</option>
-              </select>
-            </div>
-
             {/* Reset All Quick Action */}
             {isAnyFilterActive && (
               <button
                 type="button"
                 onClick={handleResetFilters}
-                className={`text-[12px]  flex items-center space-x-1 px-2.5 py-1.5 rounded-[8px] border transition-colors cursor-pointer ${
-                  'text-ink-2 hover:text-ink border-line hover:bg-surface-hover'
-                }`}
+                className="text-[13px] flex items-center gap-1.5 px-2 py-1.5 min-h-0! h-8 text-brand hover:underline cursor-pointer"
                 title="Reset all filters to default"
               >
                 <RotateCcw className="w-3 h-3" />
@@ -622,253 +561,53 @@ export default function CampaignsView({
           {/* Right: Sort & Live Count */}
           <div className="flex items-center flex-wrap gap-3 shrink-0">
             {/* Sort Select */}
-            <div className="flex items-center space-x-1.5">
-              <ArrowUpDown className={`w-3.5 h-3.5 ${'text-ink-2'}`} />
+            <div className="flex items-center gap-1">
+              <ArrowUpDown className="w-4 h-4 text-ink-3" />
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as SortOption)}
-                className={`${
-                  'bg-surface-raised text-ink border-line focus:border-line-strong'
-                } text-xs  px-2.5 py-1.5 rounded-[8px] border focus:outline-none cursor-pointer transition-colors`}
+                className="bg-transparent! w-auto! text-ink-2 hover:text-ink text-[13px] font-medium pl-1 pr-2 py-1.5 min-h-0! h-8 rounded-lg! border-0! focus:outline-none cursor-pointer transition-colors"
               >
-                <option value="Default">Sort: Default Order</option>
-                <option value="ProgressDesc">Sort: Progress High → Low</option>
-                <option value="ProgressAsc">Sort: Progress Low → High</option>
-                <option value="StartNewest">Sort: Start Date (Newest)</option>
-                <option value="StartOldest">Sort: Start Date (Oldest)</option>
-                <option value="EndingSoonest">Sort: Ending Soonest</option>
-                <option value="NameAsc">Sort: Campaign Name (A–Z)</option>
+                <option value="Default">Default order</option>
+                <option value="ProgressDesc">Progress, high to low</option>
+                <option value="ProgressAsc">Progress, low to high</option>
+                <option value="StartNewest">Newest first</option>
+                <option value="StartOldest">Oldest first</option>
+                <option value="EndingSoonest">Ending soonest</option>
+                <option value="NameAsc">Name A–Z</option>
               </select>
             </div>
 
             {/* Campaign Counters */}
-            <div className={`text-[12px]  px-2.5 py-1 rounded-[8px] border ${
-              'bg-surface-hover border-line text-ink-2'
-            }`}>
-              Showing <strong className={'text-ink'}>{filteredCampaigns.length}</strong> of {campaigns.length}
+            <div className="text-[13px] text-ink-3">
+              <span className="text-ink font-medium tabular-nums">{filteredCampaigns.length}</span> of {campaigns.length}
             </div>
           </div>
         </div>
-
-        {/* Expandable Custom Date Range Drawer */}
-        {(timelineFilter === 'Custom' || isCustomDateOpen) && (
-          <div className={`p-3.5 ${'bg-surface-raised border-line'} border rounded-[8px] space-y-3 animate-fadeIn`}>
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-              <div className="flex items-center flex-wrap gap-4 text-xs ">
-                <div className="flex items-center space-x-2">
-                  <span className={`${'text-ink-2'} text-[12px] uppercase`}>From:</span>
-                  <input
-                    type="date"
-                    value={pendingStartDate}
-                    onChange={(e) => setPendingStartDate(e.target.value)}
-                    className={`${'bg-surface border-line text-ink'} text-xs px-2.5 py-1 rounded-[8px] border focus:outline-none  cursor-pointer`}
-                  />
-                </div>
-
-                <div className="flex items-center space-x-2">
-                  <span className={`${'text-ink-2'} text-[12px] uppercase`}>To:</span>
-                  <input
-                    type="date"
-                    value={pendingEndDate}
-                    onChange={(e) => setPendingEndDate(e.target.value)}
-                    className={`${'bg-surface border-line text-ink'} text-xs px-2.5 py-1 rounded-[8px] border focus:outline-none  cursor-pointer`}
-                  />
-                </div>
-
-                <div className="flex items-center space-x-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setCustomStartDate(pendingStartDate);
-                      setCustomEndDate(pendingEndDate);
-                      setTimelineFilter('Custom');
-                      setIsCustomDateOpen(false);
-                    }}
-                    className={`${'bg-brand text-ink hover:bg-brand-hover'} px-3 py-1 rounded-[8px] text-[12px]  font-semibold uppercase transition-colors cursor-pointer`}
-                  >
-                    Apply Window
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setIsCalendarModalOpen(true)}
-                    className="border border-emerald-500/50 bg-surface-hover text-ok hover:text-ink px-2.5 py-1 rounded-[8px] text-[12px]  flex items-center space-x-1 cursor-pointer"
-                  >
-                    <Calendar className="w-3 h-3 text-ok" />
-                    <span>Open Calendar 📅</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setPendingStartDate('2026-05-01');
-                      setPendingEndDate('2026-08-31');
-                      setCustomStartDate('2026-05-01');
-                      setCustomEndDate('2026-08-31');
-                      setTimelineFilter('All');
-                      setIsCustomDateOpen(false);
-                    }}
-                    className={`${'border-line text-ink-2 hover:text-ink'} border px-2.5 py-1 rounded-[8px] text-[12px]  transition-colors cursor-pointer`}
-                  >
-                    Reset
-                  </button>
-                </div>
-              </div>
-
-              {/* Quick Preset Buttons */}
-              <div className="flex items-center flex-wrap gap-1.5 text-[11px] ">
-                <span className={`${'text-ink-3'} mr-1`}>Quick:</span>
-                {[
-                  { label: 'May–Jul 2026', start: '2026-05-01', end: '2026-07-31' },
-                  { label: 'Jun–Aug 2026', start: '2026-06-01', end: '2026-08-31' },
-                  { label: 'Q2 2026', start: '2026-04-01', end: '2026-06-30' },
-                  { label: 'Q3 2026', start: '2026-07-01', end: '2026-09-30' },
-                  { label: 'Full Year', start: '2026-01-01', end: '2026-12-31' },
-                ].map((preset) => (
-                  <button
-                    key={preset.label}
-                    type="button"
-                    onClick={() => {
-                      setPendingStartDate(preset.start);
-                      setPendingEndDate(preset.end);
-                      setCustomStartDate(preset.start);
-                      setCustomEndDate(preset.end);
-                      setTimelineFilter('Custom');
-                    }}
-                    className={`px-2 py-0.5 border rounded-[8px] cursor-pointer transition-colors ${
-                      'border-line bg-surface text-ink-2 hover:border-line-strong'
-                    }`}
-                  >
-                    {preset.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Active Filter Chips Strip (only displayed when active filters exist) */}
-        {isAnyFilterActive && (
-          <div className={`flex items-center flex-wrap gap-2 pt-2.5 border-t ${'border-line'} text-xs`}>
-            <span className={`text-[11px]  uppercase tracking-wider ${'text-ink-3'}`}>
-              Active Filters:
-            </span>
-
-            {statusFilter !== 'All' && (
-              <span className={`inline-flex items-center space-x-1 px-2 py-0.5 border text-[11px]  rounded-[8px] ${
-                'bg-surface-hover border-line text-ink'
-              }`}>
-                <span>Status: {statusFilter}</span>
-                <button 
-                  type="button" 
-                  onClick={() => setStatusFilter('All')} 
-                  className="hover:opacity-75 cursor-pointer ml-1 font-bold"
-                >
-                  ×
-                </button>
-              </span>
-            )}
-
-            {timelineFilter !== 'All' && (
-              <span className={`inline-flex items-center space-x-1 px-2 py-0.5 border text-[11px]  rounded-[8px] ${
-                'bg-surface-hover border-line text-ink'
-              }`}>
-                <span>
-                  Timeline: {timelineFilter === 'Custom' ? `${customStartDate} → ${customEndDate}` : timelineFilter}
-                </span>
-                <button 
-                  type="button" 
-                  onClick={() => setTimelineFilter('All')} 
-                  className="hover:opacity-75 cursor-pointer ml-1 font-bold"
-                >
-                  ×
-                </button>
-              </span>
-            )}
-
-            {progressFilter !== 'All' && (
-              <span className={`inline-flex items-center space-x-1 px-2 py-0.5 border text-[11px]  rounded-[8px] ${
-                'bg-surface-hover border-line text-ink'
-              }`}>
-                <span>Progress: {progressFilter}</span>
-                <button 
-                  type="button" 
-                  onClick={() => setProgressFilter('All')} 
-                  className="hover:opacity-75 cursor-pointer ml-1 font-bold"
-                >
-                  ×
-                </button>
-              </span>
-            )}
-
-            {minProgress > 0 && (
-              <span className={`inline-flex items-center space-x-1 px-2 py-0.5 border text-[11px]  rounded-[8px] ${
-                'bg-surface-hover border-line text-ink'
-              }`}>
-                <span>Min: ≥{minProgress}%</span>
-                <button 
-                  type="button" 
-                  onClick={() => setMinProgress(0)} 
-                  className="hover:opacity-75 cursor-pointer ml-1 font-bold"
-                >
-                  ×
-                </button>
-              </span>
-            )}
-
-            {search && (
-              <span className={`inline-flex items-center space-x-1 px-2 py-0.5 border text-[11px]  rounded-[8px] ${
-                'bg-surface-hover border-line text-ink'
-              }`}>
-                <span>Search: "{search}"</span>
-                <button 
-                  type="button" 
-                  onClick={() => setSearch('')} 
-                  className="hover:opacity-75 cursor-pointer ml-1 font-bold"
-                >
-                  ×
-                </button>
-              </span>
-            )}
-
-            <button
-              type="button"
-              onClick={handleResetFilters}
-              className={`text-[11px]  underline underline-offset-2 cursor-pointer flex items-center space-x-1 ml-1 ${
-                'text-ink-2 hover:text-ink'
-              }`}
-            >
-              <RotateCcw className="w-2.5 h-2.5" />
-              <span>Reset All</span>
-            </button>
-          </div>
-        )}
       </div>
 
       {/* 4. Campaigns Table */}
-      <div className={`border ${'border-line divide-line bg-surface'} divide-y overflow-x-auto rounded-[8px] transition-colors shadow-sm`}>
+      <div className="border-t border-line-subtle -mx-3 overflow-x-auto">
         {/* Table Header with interactive sort triggers */}
-        <div className={`min-w-[900px] grid grid-cols-12 px-6 py-3 text-[11px] uppercase tracking-widest  ${
-          'text-ink-2 bg-surface-raised'
-        }`}>
+        <div className="min-w-[860px] grid grid-cols-12 gap-4 px-3 py-3.5 text-[11px] uppercase tracking-[0.06em] font-medium text-ink-3 border-b border-line-subtle">
           <div 
             onClick={handleToggleSortName}
-            className={`col-span-4 flex items-center space-x-1.5 cursor-pointer ${'hover:text-ink'} transition-colors select-none`}
+            className="col-span-4 flex items-center gap-1.5 cursor-pointer hover:text-ink transition-colors select-none"
           >
-            <span>Campaign Name & Objective</span>
-            {sortBy === 'NameAsc' && <span className={'text-brand font-bold'}>↑</span>}
+            <span>Campaign</span>
+            {sortBy === 'NameAsc' && <span className="text-brand">↑</span>}
           </div>
 
-          <div className="col-span-2">
-            Status
-          </div>
+          <div className="col-span-2">Status</div>
 
           <div 
             onClick={handleToggleSortTimeline}
-            className={`col-span-2 flex items-center space-x-1.5 cursor-pointer ${'hover:text-ink'} transition-colors select-none`}
+            className="col-span-2 flex items-center gap-1.5 cursor-pointer hover:text-ink transition-colors select-none"
           >
             <span>Timeline</span>
-            {sortBy === 'StartNewest' && <span className={'text-brand font-bold'}>↓ Start</span>}
-            {sortBy === 'StartOldest' && <span className={'text-brand font-bold'}>↑ Start</span>}
-            {sortBy === 'EndingSoonest' && <span className={'text-brand font-bold'}>→ Ending</span>}
+            {sortBy === 'StartNewest' && <span className="text-brand">↓</span>}
+            {sortBy === 'StartOldest' && <span className="text-brand">↑</span>}
+            {sortBy === 'EndingSoonest' && <span className="text-brand">→</span>}
             {sortBy !== 'StartNewest' && sortBy !== 'StartOldest' && sortBy !== 'EndingSoonest' && (
               <ArrowUpDown className="w-2.5 h-2.5 opacity-40" />
             )}
@@ -876,19 +615,17 @@ export default function CampaignsView({
 
           <div 
             onClick={handleToggleSortProgress}
-            className={`col-span-2 flex items-center space-x-1.5 cursor-pointer ${'hover:text-ink'} transition-colors select-none pr-6`}
+            className="col-span-2 flex items-center gap-1.5 cursor-pointer hover:text-ink transition-colors select-none"
           >
             <span>Progress</span>
-            {sortBy === 'ProgressDesc' && <span className={'text-brand font-bold'}>↓ High</span>}
-            {sortBy === 'ProgressAsc' && <span className={'text-brand font-bold'}>↑ Low</span>}
+            {sortBy === 'ProgressDesc' && <span className="text-brand">↓</span>}
+            {sortBy === 'ProgressAsc' && <span className="text-brand">↑</span>}
             {sortBy !== 'ProgressDesc' && sortBy !== 'ProgressAsc' && (
               <ArrowUpDown className="w-2.5 h-2.5 opacity-40" />
             )}
           </div>
 
-          <div className="col-span-2 text-right">
-            Owner & Blueprint
-          </div>
+          <div className="col-span-2 text-right">Owner</div>
         </div>
 
         {/* Campaign Rows */}
@@ -920,112 +657,62 @@ export default function CampaignsView({
             else if (campaign.progress >= 26) progressStage = 'In Flight';
             else if (campaign.progress > 0) progressStage = 'Early';
 
+            const stateText = timelineState === 'active' ? 'Active now' : timelineState === 'upcoming' ? 'Upcoming' : 'Concluded';
+            const stateTone = timelineState === 'active' ? 'text-ok' : timelineState === 'upcoming' ? 'text-info' : 'text-ink-3';
+            const statusDot = campaign.status === 'Active' ? 'bg-ok' : campaign.status === 'Planning' || campaign.status === 'Scheduled' ? 'bg-brand' : campaign.status === 'Draft' ? 'bg-warn' : 'bg-ink-3';
+
             return (
               <div 
                 key={campaign.id}
+                role="button"
+                tabIndex={0}
                 onClick={() => handleSelectCampaignForBlueprint(campaign)}
-                className={`min-w-[900px] grid grid-cols-12 px-6 py-4 items-center transition-colors ${
-                  'hover:bg-surface-hover'
-                } group cursor-pointer`}
+                onKeyDown={(e) => { if (e.key === 'Enter') handleSelectCampaignForBlueprint(campaign); }}
+                className="min-w-[860px] grid grid-cols-12 gap-4 px-3 py-5 items-center border-b border-line-subtle transition-colors hover:bg-surface-hover focus-visible:bg-surface-hover focus-visible:outline-none group cursor-pointer"
               >
-                {/* Campaign Name & Objective */}
-                <div className="col-span-4 pr-4">
-                  <h4 className={`text-xs sm:text-sm font-medium ${'text-ink group-hover:text-brand'} transition-colors`}>
-                    {campaign.name}
-                  </h4>
-                  <p className={`text-[12px] ${'text-ink-3'} font-light mt-0.5 line-clamp-1`}>
+                {/* Campaign */}
+                <div className="col-span-4 min-w-0">
+                  <h4 className="text-[14px] font-semibold text-ink m-0 truncate">{campaign.name}</h4>
+                  <p className="text-[13px] text-ink-3 mt-1 mb-0 truncate">
                     {campaign.objective}
                   </p>
-                  <span className={`text-[11px]  ${'text-ink-2/70'} block mt-1`}>
-                    {campaign.channel}
-                  </span>
+                  <span className="text-[12px] text-ink-3 block mt-1 truncate">{campaign.channel}</span>
                 </div>
 
                 {/* Status */}
                 <div className="col-span-2">
-                  <span className={`nx-tag ${
-                    campaign.status === 'Active' ? 'green' : campaign.status === 'Planning' || campaign.status === 'Scheduled' ? 'teal' : campaign.status === 'Draft' ? 'amber' : ''
-                  }`}>
+                  <span className="inline-flex items-center gap-2 text-[13px] text-ink-2">
+                    <span className={`w-1.5 h-1.5 rounded-full ${statusDot}`} />
                     {campaign.status}
                   </span>
                 </div>
 
-                {/* Timeline Column with Status Chip */}
-                <div className={`col-span-2 text-xs  ${'text-ink-2'}`}>
-                  <div className="flex items-center space-x-1.5">
-                    {timelineState === 'active' && (
-                      <span className={`inline-flex items-center space-x-1 text-[10px] uppercase px-1.5 py-0.2 rounded border ${
-                        'bg-ok-soft border-ok/30 text-ok'
-                      }`}>
-                        <span className={`w-1.5 h-1.5 rounded-full ${'bg-ok'} animate-pulse`} />
-                        <span>Active</span>
-                      </span>
-                    )}
-                    {timelineState === 'upcoming' && (
-                      <span className={`inline-flex items-center space-x-1 text-[10px] uppercase px-1.5 py-0.2 rounded border ${
-                        'bg-info-soft border-info/30 text-info'
-                      }`}>
-                        <span className={`w-1.5 h-1.5 rounded-full ${'bg-info'}`} />
-                        <span>Upcoming</span>
-                      </span>
-                    )}
-                    {timelineState === 'concluded' && (
-                      <span className={`inline-flex items-center space-x-1 text-[10px] uppercase px-1.5 py-0.2 rounded border ${
-                        'bg-surface-hover border-line text-ink-3'
-                      }`}>
-                        <span>Concluded</span>
-                      </span>
-                    )}
-                  </div>
-                  <div className={`mt-1 font-medium ${'text-ink'}`}>{campaign.startDate}</div>
-                  <div className={`text-[11px] ${'text-ink-3'} mt-0.5`}>
-                    to {campaign.endDate || 'Ongoing'}
+                {/* Timeline */}
+                <div className="col-span-2 text-[13px]">
+                  <div className="text-ink">{campaign.startDate}</div>
+                  <div className="text-[12px] mt-1 text-ink-3">
+                    to {campaign.endDate || 'Ongoing'} · <span className={stateTone}>{stateText}</span>
                   </div>
                 </div>
 
-                {/* Progress Column with Dynamic Bar and Stage */}
-                <div className="col-span-2 pr-6">
-                  <div className={`flex items-center justify-between text-[12px]  ${'text-ink'} mb-1.5`}>
-                    <span className={`text-[11px] ${'text-ink-3'}`}>{progressStage}</span>
-                    <span className="font-semibold">{campaign.progress}%</span>
+                {/* Progress */}
+                <div className="col-span-2 pr-4">
+                  <div className="flex items-center gap-3">
+                    <div className="flex-1 h-1 bg-surface-raised overflow-hidden rounded-full">
+                      <div 
+                        className={`h-full rounded-full transition-all duration-300 ${campaign.progress === 100 ? 'bg-ok' : campaign.progress >= 25 ? 'bg-brand' : 'bg-ink-3'}`}
+                        style={{ width: `${campaign.progress}%` }}
+                      />
+                    </div>
+                    <span className="text-[13px] font-semibold text-ink tabular-nums w-9 text-right">{campaign.progress}%</span>
                   </div>
-                  <div className={`w-full h-1.5 ${'bg-surface-raised border-line'} border overflow-hidden rounded-[6px]`}>
-                    <div 
-                      className={`h-full transition-all duration-300 ${
-                        campaign.progress === 100
-                          ? 'bg-ok'
-                          : campaign.progress >= 75
-                          ? 'bg-brand'
-                          : campaign.progress >= 25
-                          ? 'bg-brand'
-                          : 'bg-ink-3'
-                      }`}
-                      style={{ width: `${campaign.progress}%` }}
-                    />
-                  </div>
+                  <span className="text-[12px] text-ink-3 block mt-1">{progressStage}</span>
                 </div>
 
-                {/* Owner & Action */}
-                <div className="col-span-2 flex items-center justify-end space-x-4">
-                  <div className="text-right">
-                    <span className={`text-xs ${'text-ink'} font-light block`}>
-                      {campaign.owner}
-                    </span>
-                    <span className={`text-[11px] ${'text-ink-3'} `}>
-                      Owner
-                    </span>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleSelectCampaignForBlueprint(campaign);
-                    }}
-                    className="px-3 py-1.5 border border-line text-[11px] uppercase  tracking-wider text-ink hover:bg-surface-hover transition-colors cursor-pointer shrink-0"
-                  >
-                    Blueprint &rarr;
-                  </button>
+                {/* Owner */}
+                <div className="col-span-2 text-right text-[13px] text-ink-2 relative">
+                  <span className="block truncate group-hover:opacity-0 transition-opacity">{campaign.owner}</span>
+                  <ArrowRight className="w-4 h-4 text-brand absolute right-0 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true" />
                 </div>
               </div>
             );

@@ -126,6 +126,7 @@ export default function CampaignBlueprintView({
   return (
     <div className="w-full animate-fadeIn">
       <PageHeader
+        compact
         eyebrow="Campaigns / Plan"
         title={<>{blueprint.campaignName}{campaign && <span className="ml-3 align-middle"><StatusBadge status={campaign.status} /></span>}</>}
         subtitle={`Plan generated ${blueprint.createdAt} from your goals, audience, budget and timeline.`}
@@ -142,31 +143,18 @@ export default function CampaignBlueprintView({
 
       {notice && <div className="nx-toast" role="status">{notice}</div>}
 
-      <div className="nx-grid nx-thirds mb-[16px]">
+      <div className="flex flex-wrap gap-x-10 gap-y-4 pb-5 mb-5 border-b border-line-subtle">
         {[
-          { l: '1. Plan', v: 'Created by Nexora', d: 'Objective, audience, offer and roadmap are set.' },
-          { l: '2. Content', v: `${linkedAssets.length} linked`, d: `${linkedAssets.filter(a => a.status === 'Scheduled' || a.status === 'Published').length} scheduled or published through Nexora.` },
-          { l: '3. Ad platforms', v: 'Not connected', d: 'Nexora plans and publishes content. It does not run Google or Meta ads yet.' },
+          { l: 'Objective', v: o.objective },
+          { l: 'Budget', v: `${o.budget.replace('Total: ', '').replace('Daily: ', '')}${o.budget.startsWith('Daily') ? ' per day' : ''}` },
+          { l: 'Channels', v: `${o.primaryChannels.length}` },
+          { l: 'Phases', v: `${blueprint.roadmap.length} · ${execTotal} tasks` },
+          { l: 'Content', v: `${linkedAssets.length} linked · ${linkedAssets.filter(a => a.status === 'Scheduled' || a.status === 'Published').length} scheduled` },
+          { l: 'Ad platforms', v: 'Not connected' },
         ].map(m => (
-          <div key={m.l} className="nx-panel nx-metric">
-            <div className="nx-label">{m.l}</div>
-            <div className="nx-number text-[18px]!">{m.v}</div>
-            <div className="nx-delta neutral">{m.d}</div>
-          </div>
-        ))}
-      </div>
-
-      <div className="nx-grid nx-metrics mb-[16px]">
-        {[
-          { l: 'Objective', v: o.objective, d: 'Main goal' },
-          { l: 'Budget', v: o.budget.replace('Total: ', '').replace('Daily: ', ''), d: o.budget.startsWith('Daily') ? 'per day' : 'total' },
-          { l: 'Channels', v: String(o.primaryChannels.length), d: o.primaryChannels.join(' · ') },
-          { l: 'Phases', v: String(blueprint.roadmap.length), d: `${execTotal} execution tasks` },
-        ].map(m => (
-          <div key={m.l} className="nx-panel nx-metric">
-            <div className="nx-label">{m.l}</div>
-            <div className="nx-number text-[22px]! leading-tight">{m.v}</div>
-            <div className="nx-delta neutral">{m.d}</div>
+          <div key={m.l} className="min-w-0">
+            <div className="text-[12px] text-ink-3">{m.l}</div>
+            <div className="text-[15px] font-semibold text-ink mt-1 truncate">{m.v}</div>
           </div>
         ))}
       </div>
