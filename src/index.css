@@ -1672,3 +1672,78 @@ table td { padding-top: 15px !important; padding-bottom: 15px !important; }
   .nx-insight { flex-direction: column; gap: 10px; }
   .nx-grid.nx-two, .nx-grid.nx-thirds { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ===================================================================
+   Vibrancy layer: focal points, depth and accent so pages are not flat.
+   =================================================================== */
+body {
+  background-image:
+    radial-gradient(900px 380px at 80% -150px, color-mix(in srgb, var(--primary) 18%, transparent), transparent 72%),
+    radial-gradient(640px 300px at 8% -60px, color-mix(in srgb, var(--primary) 9%, transparent), transparent 70%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Primary actions glow */
+.nx-btn.primary {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--primary) 82%, #fff), var(--primary));
+  border-color: var(--primary);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.22) inset, 0 8px 18px -8px color-mix(in srgb, var(--primary) 70%, transparent);
+}
+.nx-btn.primary:hover {
+  background: linear-gradient(180deg, var(--primary), var(--primary-hover));
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.16) inset, 0 10px 22px -8px color-mix(in srgb, var(--primary) 80%, transparent);
+}
+
+/* Cards lift off the canvas */
+[data-theme="light"] .nx-panel {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 14px 32px -18px rgba(15, 23, 42, 0.18);
+}
+
+/* Metric cards: accent bar, bigger figures */
+.nx-metric { position: relative; overflow: hidden; }
+.nx-metric::before {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), color-mix(in srgb, var(--primary) 35%, #22D3EE));
+}
+.nx-metric:has(.nx-delta.down)::before { background: linear-gradient(90deg, var(--error), color-mix(in srgb, var(--error) 40%, #FB923C)); }
+.nx-metric:has(.nx-delta.warn)::before { background: linear-gradient(90deg, var(--warning), color-mix(in srgb, var(--warning) 40%, #FACC15)); }
+.nx-metric .nx-number { font-size: 32px; }
+.nx-metric:hover { transform: translateY(-1px); border-color: color-mix(in srgb, var(--primary) 40%, var(--border)); }
+
+/* AI recommendation: the one card that should pull the eye */
+.nx-insight {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 14%, var(--surface)), var(--surface) 70%);
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
+  border-left: 4px solid var(--primary);
+  box-shadow: 0 14px 32px -20px color-mix(in srgb, var(--primary) 60%, transparent);
+}
+.nx-insight .nx-spark {
+  background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 55%, #22D3EE));
+  border: 0;
+  color: #fff;
+  box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--primary) 80%, transparent);
+}
+
+/* Sidebar: clear active state */
+.nx-nav-active { background: linear-gradient(90deg, color-mix(in srgb, var(--primary) 16%, transparent), color-mix(in srgb, var(--primary) 5%, transparent)) !important; }
+.nx-nav-active::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 9px; bottom: 9px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--primary);
+}
+
+/* Page titles: a short accent rule gives each page a signature */
+h1 { position: relative; }
+.nx-gradient-text {
+  background-image: linear-gradient(90deg, var(--text-primary) 0%, var(--primary) 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

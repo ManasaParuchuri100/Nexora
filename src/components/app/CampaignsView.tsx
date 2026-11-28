@@ -399,9 +399,9 @@ export default function CampaignsView({
       {!isFirstRun && (
         <div className="flex flex-wrap items-center gap-x-8 gap-y-2 text-[13px] text-ink-3 -mt-1">
           {[
-            { label: 'Active', value: campaigns.filter(c => c.status === 'Active').length, onClick: () => setStatusFilter('Active') },
-            { label: 'Draft', value: campaigns.filter(c => c.status === 'Draft').length, onClick: () => setStatusFilter('Draft') },
-            { label: 'Leads generated', value: campaigns.reduce((sum, c) => sum + (c.leads || 0), 0), onClick: () => onNavigateToModule?.('leads', 'all-leads') },
+            { label: 'Active', tone: 'text-ok', value: campaigns.filter(c => c.status === 'Active').length, onClick: () => setStatusFilter('Active') },
+            { label: 'Draft', tone: 'text-warn', value: campaigns.filter(c => c.status === 'Draft').length, onClick: () => setStatusFilter('Draft') },
+            { label: 'Leads generated', tone: 'text-brand', value: campaigns.reduce((sum, c) => sum + (c.leads || 0), 0), onClick: () => onNavigateToModule?.('leads', 'all-leads') },
           ].map(m => (
             <button
               key={m.label}
@@ -409,7 +409,7 @@ export default function CampaignsView({
               onClick={m.onClick}
               className="min-h-0! p-0! bg-transparent! border-0! rounded-none! inline-flex items-baseline gap-2 cursor-pointer hover:text-ink transition-colors"
             >
-              <span className="text-[22px] font-semibold text-ink tabular-nums leading-none">{m.value}</span>
+              <span className={`text-[26px] font-bold tabular-nums leading-none ${m.tone}`}>{m.value}</span>
               <span>{m.label}</span>
             </button>
           ))}

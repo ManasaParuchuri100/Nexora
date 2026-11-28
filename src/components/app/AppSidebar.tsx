@@ -216,7 +216,7 @@ export default function AppSidebar({
                     title={rail ? item.label : undefined}
                     className={`relative w-full flex items-center h-[44px] md:h-[40px] min-h-[44px]! md:min-h-[40px]! my-px rounded-[8px]! text-[14px] ${rail ? 'justify-center px-0' : 'justify-between px-[13px] gap-3'}  font-semibold transition-colors cursor-pointer text-left focus-visible:outline-none ${
                       active
-                        ? 'bg-brand-soft text-brand'
+                        ? 'nx-nav-active text-brand'
                         : 'text-ink-2 hover:bg-surface-hover hover:text-ink'
                     }`}
                   >
