@@ -43,12 +43,10 @@ export default function BrandContextBanner({
 
   return (
     <div
-      className={`border rounded-[8px] transition-all text-xs ${
-        'bg-surface border-line text-ink'
-      }`}
+      className={`transition-all text-[13px] text-ink ${isOpen ? 'border border-line-subtle rounded-[10px] bg-surface' : ''}`}
     >
       {/* Sleek Compact Header Bar */}
-      <div className="flex items-center justify-between px-3.5 py-2.5">
+      <div className="flex items-center justify-between gap-3 px-1 py-1">
         <div className="flex items-center space-x-2.5 truncate">
           <Sparkles
             className={`w-3.5 h-3.5 shrink-0 ${
@@ -62,7 +60,7 @@ export default function BrandContextBanner({
           >
             Brand Context:
           </span>
-          <span className="font-medium truncate font-mono text-[12px]">
+          <span className="font-medium truncate text-[12px]">
             {context.productName}
           </span>
           <span className="hidden sm:inline opacity-40">·</span>
@@ -82,11 +80,7 @@ export default function BrandContextBanner({
               if (!isOpen) setDraft(context);
               setIsOpen(!isOpen);
             }}
-            className={`inline-flex items-center space-x-1 px-2 py-1 rounded-[8px] border text-[12px] font-mono transition-colors cursor-pointer ${
-              isOpen
-                ? 'border-brand bg-brand text-on-brand'
-                : 'border-line text-ink-2 hover:bg-surface-hover'
-            }`}
+            className="inline-flex items-center gap-1 px-2 py-1 min-h-0! rounded-lg text-[13px] font-medium text-brand hover:underline bg-transparent! border-0! cursor-pointer"
           >
             <Edit3 className="w-3 h-3" />
             <span>{isOpen ? 'Close' : 'Customize'}</span>
@@ -186,7 +180,7 @@ export default function BrandContextBanner({
             <button
               type="button"
               onClick={handleReset}
-              className={`inline-flex items-center space-x-1 px-2.5 py-1 rounded-[8px] border text-[12px] font-mono transition-colors cursor-pointer ${
+              className={`inline-flex items-center space-x-1 px-2.5 py-1 rounded-[8px] border text-[12px] transition-colors cursor-pointer ${
                 'border-line text-ink-3 hover:text-ink'
               }`}
               title="Reset to Atelier default"
@@ -198,7 +192,7 @@ export default function BrandContextBanner({
             <button
               type="button"
               onClick={handleSave}
-              className={`inline-flex items-center space-x-1 px-3 py-1 rounded-[8px] text-[12px] font-mono font-medium transition-colors cursor-pointer ${
+              className={`inline-flex items-center space-x-1 px-3 py-1 rounded-[8px] text-[12px] font-medium transition-colors cursor-pointer ${
                 'bg-brand text-on-brand hover:bg-brand-hover'
               }`}
             >

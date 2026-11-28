@@ -71,7 +71,7 @@ export default function QuickGenerateForm({
             Prompt / brief
           </label>
           <span
-            className={`text-[11px] font-mono ${
+            className={`text-[11px] ${
               'text-ink-3'
             }`}
           >
@@ -91,7 +91,7 @@ export default function QuickGenerateForm({
               }
             }}
             placeholder="e.g. Create a launch email for Nexora Atelier OS aimed at creative directors..."
-            className={`w-full text-xs font-mono p-3 rounded-[8px] border focus:outline-none resize-none leading-relaxed transition-colors ${
+            className={`w-full text-xs p-3 rounded-[8px] border focus:outline-none resize-none leading-relaxed transition-colors ${
               'bg-surface-raised border-line text-ink focus:border-line-strong placeholder:text-ink-3'
             }`}
           />
@@ -111,7 +111,7 @@ export default function QuickGenerateForm({
               key={item.label}
               type="button"
               onClick={() => setPrompt(item.text)}
-              className={`text-[11px] px-2 py-0.5 rounded-[8px] border font-mono transition-colors cursor-pointer shrink-0 ${
+              className={`text-[11px] px-2 py-0.5 rounded-[8px] border transition-colors cursor-pointer shrink-0 ${
                 'border-line bg-surface-raised text-ink-2 hover:border-brand'
               }`}
             >

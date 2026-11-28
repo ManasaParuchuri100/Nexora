@@ -101,36 +101,28 @@ export default function StructuredBriefForms({
 
   return (
     <div
-      className={`border rounded-[10px] p-6 transition-colors shadow-card space-y-5 ${
-        'bg-surface border-line'
-      }`}
+      className="border border-line-subtle rounded-[12px] p-7 transition-colors shadow-card space-y-6 bg-surface"
     >
       {/* Top action header: Category title + subtle Load example / Clear */}
       <div
-        className={`flex items-center justify-between pb-3 border-b ${
-          'border-line'
-        }`}
+        className="flex items-center justify-between pb-4 border-b border-line-subtle"
       >
-        <h2 className="font-display text-[16px] font-semibold text-ink m-0">
+        <h2 className="font-display text-[17px] font-semibold text-ink m-0">
           {category} brief
         </h2>
 
-        <div className="flex items-center space-x-2 text-[12px] font-mono">
+        <div className="flex items-center gap-4">
           <button
             type="button"
             onClick={onLoadExample}
-            className={`px-2.5 py-0.5 rounded-[8px] border transition-colors cursor-pointer ${
-              'border-line bg-surface-raised text-ink-2 hover:bg-surface-hover'
-            }`}
+            className="px-1 py-0.5 min-h-0! bg-transparent! border-0! text-[13px] font-medium text-brand hover:underline cursor-pointer"
           >
             Load example
           </button>
           <button
             type="button"
             onClick={onClearForm}
-            className={`px-2.5 py-0.5 rounded-[8px] border transition-colors cursor-pointer ${
-              'border-line text-ink-3 hover:text-ink'
-            }`}
+            className="px-1 py-0.5 min-h-0! bg-transparent! border-0! text-[13px] text-ink-3 hover:text-ink cursor-pointer"
             title="Reset to empty fields"
           >
             Clear
@@ -146,7 +138,7 @@ export default function StructuredBriefForms({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label
-                className={`block text-[12px] font-bold mb-1.5 ${
+                className={`block text-[13px] font-medium mb-1.5 ${
  'text-ink'
  }`}
               >
@@ -174,7 +166,7 @@ export default function StructuredBriefForms({
 
             <div>
               <label
-                className={`block text-[12px] font-bold mb-1.5 ${
+                className={`block text-[13px] font-medium mb-1.5 ${
  'text-ink'
  }`}
               >
@@ -202,7 +194,7 @@ export default function StructuredBriefForms({
 
           <div>
             <label
-              className={`block text-[12px] font-bold mb-1.5 ${
+              className={`block text-[13px] font-medium mb-1.5 ${
  'text-ink'
  }`}
             >
@@ -226,7 +218,7 @@ export default function StructuredBriefForms({
 
           <div>
             <label
-              className={`block text-[12px] font-bold mb-1.5 ${
+              className={`block text-[13px] font-medium mb-1.5 ${
  'text-ink'
  }`}
             >
@@ -250,7 +242,7 @@ export default function StructuredBriefForms({
 
           <div>
             <label
-              className={`block text-[12px] font-bold mb-1.5 ${
+              className={`block text-[13px] font-medium mb-1.5 ${
  'text-ink'
  }`}
             >
@@ -277,7 +269,7 @@ export default function StructuredBriefForms({
             <button
               type="button"
               onClick={() => setShowAdvanced(!showAdvanced)}
-              className={`flex items-center space-x-1.5 text-xs font-mono transition-colors cursor-pointer ${
+              className={`flex items-center space-x-1.5 text-xs transition-colors cursor-pointer ${
                 'text-ink-2 hover:text-ink'
               }`}
             >
@@ -293,7 +285,7 @@ export default function StructuredBriefForms({
               >
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className={`block text-[12px] font-bold mb-1 ${'text-ink-3'}`}>
+                    <label className={`block text-[13px] font-medium mb-1 ${'text-ink-3'}`}>
                       Sender persona & sign-off
                     </label>
                     <input
@@ -313,7 +305,7 @@ export default function StructuredBriefForms({
                   </div>
 
                   <div>
-                    <label className={`block text-[12px] font-bold mb-1 ${'text-ink-3'}`}>
+                    <label className={`block text-[13px] font-medium mb-1 ${'text-ink-3'}`}>
                       Brand tone override
                     </label>
                     <input
@@ -334,7 +326,7 @@ export default function StructuredBriefForms({
                 </div>
 
                 <div>
-                  <label className={`block text-[12px] font-bold mb-1 ${'text-ink-3'}`}>
+                  <label className={`block text-[13px] font-medium mb-1 ${'text-ink-3'}`}>
                     Preheader text
                   </label>
                   <input
@@ -366,7 +358,7 @@ export default function StructuredBriefForms({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label
-                className={`block text-[12px] font-bold mb-1.5 ${
+                className={`block text-[13px] font-medium mb-1.5 ${
  'text-ink'
  }`}
               >
@@ -393,7 +385,7 @@ export default function StructuredBriefForms({
 
             <div>
               <label
-                className={`block text-[12px] font-bold mb-1.5 ${
+                className={`block text-[13px] font-medium mb-1.5 ${
  'text-ink'
  }`}
               >
@@ -421,7 +413,7 @@ export default function StructuredBriefForms({
 
           <div>
             <label
-              className={`block text-[12px] font-bold mb-1.5 ${
+              className={`block text-[13px] font-medium mb-1.5 ${
  'text-ink'
  }`}
             >
@@ -445,7 +437,7 @@ export default function StructuredBriefForms({
 
           <div>
             <label
-              className={`block text-[12px] font-bold mb-1.5 ${
+              className={`block text-[13px] font-medium mb-1.5 ${
  'text-ink'
  }`}
             >
@@ -461,7 +453,7 @@ export default function StructuredBriefForms({
                 })
               }
               placeholder="1. Red notification badges hijack executive dopamine.\n2. Hairline layouts recover 40% working memory.\n3. Subtract the noise. Multiply the depth."
-              className={`w-full text-xs p-3 rounded-[8px] border focus:outline-none resize-none leading-relaxed font-mono transition-colors ${
+              className={`w-full text-xs p-3 rounded-[8px] border focus:outline-none resize-none leading-relaxed transition-colors ${
                 'bg-surface-raised border-line text-ink focus:border-line-strong'
               }`}
             />
@@ -472,7 +464,7 @@ export default function StructuredBriefForms({
             <button
               type="button"
               onClick={() => setShowAdvanced(!showAdvanced)}
-              className={`flex items-center space-x-1.5 text-xs font-mono transition-colors cursor-pointer ${
+              className={`flex items-center space-x-1.5 text-xs transition-colors cursor-pointer ${
                 'text-ink-2 hover:text-ink'
               }`}
             >
@@ -487,7 +479,7 @@ export default function StructuredBriefForms({
                 }`}
               >
                 <div>
-                  <label className={`block text-[12px] font-bold mb-1 ${'text-ink-3'}`}>
+                  <label className={`block text-[13px] font-medium mb-1 ${'text-ink-3'}`}>
                     Visual direction
                   </label>
                   <input
@@ -508,7 +500,7 @@ export default function StructuredBriefForms({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className={`block text-[12px] font-bold mb-1 ${'text-ink-3'}`}>
+                    <label className={`block text-[13px] font-medium mb-1 ${'text-ink-3'}`}>
                       Hashtag policy
                     </label>
                     <select
@@ -530,7 +522,7 @@ export default function StructuredBriefForms({
                   </div>
 
                   <div>
-                    <label className={`block text-[12px] font-bold mb-1 ${'text-ink-3'}`}>
+                    <label className={`block text-[13px] font-medium mb-1 ${'text-ink-3'}`}>
                       Destination link / CTA
                     </label>
                     <input
@@ -563,7 +555,7 @@ export default function StructuredBriefForms({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label
-                className={`block text-[12px] font-bold mb-1.5 ${
+                className={`block text-[13px] font-medium mb-1.5 ${
  'text-ink'
  }`}
               >
@@ -590,7 +582,7 @@ export default function StructuredBriefForms({
 
             <div>
               <label
-                className={`block text-[12px] font-bold mb-1.5 ${
+                className={`block text-[13px] font-medium mb-1.5 ${
  'text-ink'
  }`}
               >
@@ -618,7 +610,7 @@ export default function StructuredBriefForms({
 
           <div>
             <label
-              className={`block text-[12px] font-bold mb-1.5 ${
+              className={`block text-[13px] font-medium mb-1.5 ${
  'text-ink'
  }`}
             >
@@ -642,7 +634,7 @@ export default function StructuredBriefForms({
 
           <div>
             <label
-              className={`block text-[12px] font-bold mb-1.5 ${
+              className={`block text-[13px] font-medium mb-1.5 ${
  'text-ink'
  }`}
             >
@@ -669,7 +661,7 @@ export default function StructuredBriefForms({
             <button
               type="button"
               onClick={() => setShowAdvanced(!showAdvanced)}
-              className={`flex items-center space-x-1.5 text-xs font-mono transition-colors cursor-pointer ${
+              className={`flex items-center space-x-1.5 text-xs transition-colors cursor-pointer ${
                 'text-ink-2 hover:text-ink'
               }`}
             >
@@ -684,7 +676,7 @@ export default function StructuredBriefForms({
                 }`}
               >
                 <div>
-                  <label className={`block text-[12px] font-bold mb-1 ${'text-ink-3'}`}>
+                  <label className={`block text-[13px] font-medium mb-1 ${'text-ink-3'}`}>
                     Audience
                   </label>
                   <input
@@ -705,7 +697,7 @@ export default function StructuredBriefForms({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className={`block text-[12px] font-bold mb-1 ${'text-ink-3'}`}>
+                    <label className={`block text-[13px] font-medium mb-1 ${'text-ink-3'}`}>
                       Subhead guidance
                     </label>
                     <input
@@ -725,7 +717,7 @@ export default function StructuredBriefForms({
                   </div>
 
                   <div>
-                    <label className={`block text-[12px] font-bold mb-1 ${'text-ink-3'}`}>
+                    <label className={`block text-[13px] font-medium mb-1 ${'text-ink-3'}`}>
                       Button lockup copy
                     </label>
                     <input
@@ -758,7 +750,7 @@ export default function StructuredBriefForms({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label
-                className={`block text-[12px] font-bold mb-1.5 ${
+                className={`block text-[13px] font-medium mb-1.5 ${
  'text-ink'
  }`}
               >
@@ -785,7 +777,7 @@ export default function StructuredBriefForms({
 
             <div>
               <label
-                className={`block text-[12px] font-bold mb-1.5 ${
+                className={`block text-[13px] font-medium mb-1.5 ${
  'text-ink'
  }`}
               >
@@ -813,7 +805,7 @@ export default function StructuredBriefForms({
 
           <div>
             <label
-              className={`block text-[12px] font-bold mb-1.5 ${
+              className={`block text-[13px] font-medium mb-1.5 ${
  'text-ink'
  }`}
             >
@@ -837,7 +829,7 @@ export default function StructuredBriefForms({
 
           <div>
             <label
-              className={`block text-[12px] font-bold mb-1.5 ${
+              className={`block text-[13px] font-medium mb-1.5 ${
  'text-ink'
  }`}
             >
@@ -861,7 +853,7 @@ export default function StructuredBriefForms({
 
           <div>
             <label
-              className={`block text-[12px] font-bold mb-1.5 ${
+              className={`block text-[13px] font-medium mb-1.5 ${
  'text-ink'
  }`}
             >
@@ -888,7 +880,7 @@ export default function StructuredBriefForms({
             <button
               type="button"
               onClick={() => setShowAdvanced(!showAdvanced)}
-              className={`flex items-center space-x-1.5 text-xs font-mono transition-colors cursor-pointer ${
+              className={`flex items-center space-x-1.5 text-xs transition-colors cursor-pointer ${
                 'text-ink-2 hover:text-ink'
               }`}
             >
@@ -903,7 +895,7 @@ export default function StructuredBriefForms({
                 }`}
               >
                 <div>
-                  <label className={`block text-[12px] font-bold mb-1 ${'text-ink-3'}`}>
+                  <label className={`block text-[13px] font-medium mb-1 ${'text-ink-3'}`}>
                     Closing CTA & endcard
                   </label>
                   <input
@@ -924,7 +916,7 @@ export default function StructuredBriefForms({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className={`block text-[12px] font-bold mb-1 ${'text-ink-3'}`}>
+                    <label className={`block text-[13px] font-medium mb-1 ${'text-ink-3'}`}>
                       Audio direction
                     </label>
                     <input
@@ -944,7 +936,7 @@ export default function StructuredBriefForms({
                   </div>
 
                   <div>
-                    <label className={`block text-[12px] font-bold mb-1 ${'text-ink-3'}`}>
+                    <label className={`block text-[13px] font-medium mb-1 ${'text-ink-3'}`}>
                       Aspect ratio
                     </label>
                     <select
@@ -980,7 +972,7 @@ export default function StructuredBriefForms({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label
-                className={`block text-[12px] font-bold mb-1.5 ${
+                className={`block text-[13px] font-medium mb-1.5 ${
  'text-ink'
  }`}
               >
@@ -1004,7 +996,7 @@ export default function StructuredBriefForms({
 
             <div>
               <label
-                className={`block text-[12px] font-bold mb-1.5 ${
+                className={`block text-[13px] font-medium mb-1.5 ${
  'text-ink'
  }`}
               >
@@ -1032,7 +1024,7 @@ export default function StructuredBriefForms({
 
           <div>
             <label
-              className={`block text-[12px] font-bold mb-1.5 ${
+              className={`block text-[13px] font-medium mb-1.5 ${
  'text-ink'
  }`}
             >
@@ -1056,7 +1048,7 @@ export default function StructuredBriefForms({
 
           <div>
             <label
-              className={`block text-[12px] font-bold mb-1.5 ${
+              className={`block text-[13px] font-medium mb-1.5 ${
  'text-ink'
  }`}
             >
@@ -1072,7 +1064,7 @@ export default function StructuredBriefForms({
                 })
               }
               placeholder="1. The cognitive cost of attention switching in modern workspaces.\n2. Lessons from Swiss spatial typography.\n3. Why high-output creative agencies are returning to asynchronous quietude."
-              className={`w-full text-xs p-3 rounded-[8px] border focus:outline-none resize-none leading-relaxed font-mono transition-colors ${
+              className={`w-full text-xs p-3 rounded-[8px] border focus:outline-none resize-none leading-relaxed transition-colors ${
                 'bg-surface-raised border-line text-ink focus:border-line-strong'
               }`}
             />
@@ -1083,7 +1075,7 @@ export default function StructuredBriefForms({
             <button
               type="button"
               onClick={() => setShowAdvanced(!showAdvanced)}
-              className={`flex items-center space-x-1.5 text-xs font-mono transition-colors cursor-pointer ${
+              className={`flex items-center space-x-1.5 text-xs transition-colors cursor-pointer ${
                 'text-ink-2 hover:text-ink'
               }`}
             >
@@ -1098,7 +1090,7 @@ export default function StructuredBriefForms({
                 }`}
               >
                 <div>
-                  <label className={`block text-[12px] font-bold mb-1 ${'text-ink-3'}`}>
+                  <label className={`block text-[13px] font-medium mb-1 ${'text-ink-3'}`}>
                     Pull-quote highlight
                   </label>
                   <input
@@ -1119,7 +1111,7 @@ export default function StructuredBriefForms({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className={`block text-[12px] font-bold mb-1 ${'text-ink-3'}`}>
+                    <label className={`block text-[13px] font-medium mb-1 ${'text-ink-3'}`}>
                       Depth / length
                     </label>
                     <select
@@ -1141,7 +1133,7 @@ export default function StructuredBriefForms({
                   </div>
 
                   <div>
-                    <label className={`block text-[12px] font-bold mb-1 ${'text-ink-3'}`}>
+                    <label className={`block text-[13px] font-medium mb-1 ${'text-ink-3'}`}>
                       Author sign-off
                     </label>
                     <input
@@ -1173,7 +1165,7 @@ export default function StructuredBriefForms({
         <div className="space-y-4">
           <div>
             <label
-              className={`block text-[12px] font-bold mb-1.5 ${
+              className={`block text-[13px] font-medium mb-1.5 ${
  'text-ink'
  }`}
             >
@@ -1200,7 +1192,7 @@ export default function StructuredBriefForms({
 
           <div>
             <label
-              className={`block text-[12px] font-bold mb-1.5 ${
+              className={`block text-[13px] font-medium mb-1.5 ${
  'text-ink'
  }`}
             >
@@ -1225,7 +1217,7 @@ export default function StructuredBriefForms({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label
-                className={`block text-[12px] font-bold mb-1.5 ${
+                className={`block text-[13px] font-medium mb-1.5 ${
  'text-ink'
  }`}
               >
@@ -1249,7 +1241,7 @@ export default function StructuredBriefForms({
 
             <div>
               <label
-                className={`block text-[12px] font-bold mb-1.5 ${
+                className={`block text-[13px] font-medium mb-1.5 ${
  'text-ink'
  }`}
               >
@@ -1274,7 +1266,7 @@ export default function StructuredBriefForms({
 
           <div>
             <label
-              className={`block text-[12px] font-bold mb-1.5 ${
+              className={`block text-[13px] font-medium mb-1.5 ${
  'text-ink'
  }`}
             >
@@ -1301,7 +1293,7 @@ export default function StructuredBriefForms({
             <button
               type="button"
               onClick={() => setShowAdvanced(!showAdvanced)}
-              className={`flex items-center space-x-1.5 text-xs font-mono transition-colors cursor-pointer ${
+              className={`flex items-center space-x-1.5 text-xs transition-colors cursor-pointer ${
                 'text-ink-2 hover:text-ink'
               }`}
             >
@@ -1316,7 +1308,7 @@ export default function StructuredBriefForms({
                 }`}
               >
                 <div>
-                  <label className={`block text-[12px] font-bold mb-1 ${'text-ink-3'}`}>
+                  <label className={`block text-[13px] font-medium mb-1 ${'text-ink-3'}`}>
                     Color palette
                   </label>
                   <input
@@ -1337,7 +1329,7 @@ export default function StructuredBriefForms({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className={`block text-[12px] font-bold mb-1 ${'text-ink-3'}`}>
+                    <label className={`block text-[13px] font-medium mb-1 ${'text-ink-3'}`}>
                       Aspect ratio
                     </label>
                     <select
@@ -1360,7 +1352,7 @@ export default function StructuredBriefForms({
                   </div>
 
                   <div>
-                    <label className={`block text-[12px] font-bold mb-1 ${'text-ink-3'}`}>
+                    <label className={`block text-[13px] font-medium mb-1 ${'text-ink-3'}`}>
                       Camera direction
                     </label>
                     <input
@@ -1382,7 +1374,7 @@ export default function StructuredBriefForms({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className={`block text-[12px] font-bold mb-1 ${'text-ink-3'}`}>
+                    <label className={`block text-[13px] font-medium mb-1 ${'text-ink-3'}`}>
                       Material shaders
                     </label>
                     <input
@@ -1402,7 +1394,7 @@ export default function StructuredBriefForms({
                   </div>
 
                   <div>
-                    <label className={`block text-[12px] font-bold mb-1 ${'text-ink-3'}`}>
+                    <label className={`block text-[13px] font-medium mb-1 ${'text-ink-3'}`}>
                       Additional visual constraints
                     </label>
                     <input
@@ -1436,19 +1428,17 @@ export default function StructuredBriefForms({
         {/* Variations selector: [ 1 ] [ 3 ] [ 5 ] */}
         <div className="flex items-center space-x-2">
           <span
-            className={`text-[12px] font-bold ${
- 'text-ink-3'
- }`}
+            className="text-[13px] text-ink-3"
           >
-            Variations:
+            Variations
           </span>
-          <div className="inline-flex gap-1.5">
+          <div className="inline-flex gap-4 ml-2">
             {[1, 3, 5].map((num) => (
               <button
                 key={num}
                 type="button"
                 onClick={() => onSelectVariationsCount(num)}
-                className={`nx-chip ${variationsCount === num ? 'active' : ''}`}
+                className={`min-h-0! p-0! py-1! bg-transparent! border-0! rounded-none! border-b-2! text-[14px] cursor-pointer transition-colors ${variationsCount === num ? 'border-b-brand! text-brand font-semibold' : 'border-b-transparent! text-ink-3 font-medium hover:text-ink'}`}
               >
                 {num}
               </button>

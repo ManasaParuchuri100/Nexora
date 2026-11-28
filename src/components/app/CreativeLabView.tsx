@@ -1318,7 +1318,7 @@ Audio: Solo cello harmonics and tactile room tone
   return (
     <div className="w-full animate-fadeIn space-y-[16px]">
       <PageHeader
-        eyebrow="Marketing / Content"
+        compact
         title="Content"
         subtitle={
           isAssetsView
@@ -1356,41 +1356,39 @@ Audio: Solo cello harmonics and tactile room tone
       {!isAssetsView ? (
         /* CREATE EXPERIENCE */
         <div className="space-y-4">
-          {/* Top Control Bar: Mode Toggle + Compact Brand Context */}
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex gap-1.5 shrink-0">
-              <button type="button" onClick={() => setCreateMode('quick')}
-                className={`nx-tab inline-flex items-center gap-1.5 ${createMode === 'quick' ? 'active' : ''}`}>
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Quick Prompt</span>
-              </button>
-              <button type="button" onClick={() => setCreateMode('structured')}
-                className={`nx-tab inline-flex items-center gap-1.5 ${createMode === 'structured' ? 'active' : ''}`}>
-                <Layers className="w-3.5 h-3.5" />
-                <span>Structured Brief</span>
-              </button>
+          {/* Top Control Bar: Mode Toggle + Campaign + Brand Context */}
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+            <div className="flex items-center gap-6 shrink-0" role="tablist" aria-label="Creation mode">
+              {([['quick', 'Quick prompt', Sparkles], ['structured', 'Structured brief', Layers]] as const).map(([id, label, Icon]) => (
+                <button key={id} type="button" role="tab" aria-selected={createMode === id} onClick={() => setCreateMode(id)}
+                  className={`min-h-0! p-0! py-1.5! bg-transparent! border-0! rounded-none! text-[14px] inline-flex items-center gap-2 cursor-pointer transition-colors ${createMode === id ? 'text-brand font-semibold' : 'text-ink-3 font-medium hover:text-ink'}`}>
+                  <Icon className="w-4 h-4" />
+                  <span>{label}</span>
+                </button>
+              ))}
             </div>
 
-            {campaigns.length > 0 && (
-              <label className="flex items-center gap-2 text-[12px] font-bold text-ink-3 shrink-0">
-                Campaign
-                <select
-                  value={campaignId}
-                  onChange={e => setCampaignId(e.target.value)}
-                  aria-label="Link to campaign"
-                  className="max-w-[200px]"
-                >
-                  <option value="">None</option>
-                  {campaigns.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
-                </select>
-              </label>
-            )}
-
-            <div className="w-full lg:w-auto lg:flex-1 lg:max-w-md min-w-0">
-              <BrandContextBanner
-                context={brandContext}
-                onUpdateContext={setBrandContext}
-              />
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 min-w-0">
+              {campaigns.length > 0 && (
+                <label className="flex items-center gap-2 text-[13px] text-ink-3 shrink-0">
+                  Campaign
+                  <select
+                    value={campaignId}
+                    onChange={e => setCampaignId(e.target.value)}
+                    aria-label="Link to campaign"
+                    className="max-w-[200px] bg-transparent! border-0! w-auto! text-ink font-medium text-[13px] min-h-0! h-8 pl-1 pr-2 cursor-pointer"
+                  >
+                    <option value="">None</option>
+                    {campaigns.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
+                  </select>
+                </label>
+              )}
+              <div className="min-w-0 lg:max-w-md">
+                <BrandContextBanner
+                  context={brandContext}
+                  onUpdateContext={setBrandContext}
+                />
+              </div>
             </div>
           </div>
 
@@ -1492,7 +1490,7 @@ Audio: Solo cello harmonics and tactile room tone
               className="nx-input w-full sm:w-[220px]"
             />
             <div
-              className={`text-[12px] font-mono shrink-0 ${
+              className={`text-[12px] shrink-0 ${
                 'text-ink-2'
               }`}
             >
@@ -1547,7 +1545,7 @@ Audio: Solo cello harmonics and tactile room tone
                         {asset.type} · {asset.platform}
                       </span>
                       <span
-                        className={`text-[11px] font-mono ${
+                        className={`text-[11px] ${
                           'text-ink-3'
                         }`}
                       >

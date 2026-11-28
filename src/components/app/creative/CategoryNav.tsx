@@ -112,63 +112,37 @@ export default function CategoryNav({
   };
 
   return (
-    <div
-      className={`border rounded-[10px] p-2 flex flex-wrap items-center justify-between gap-2.5 transition-colors ${
-        'bg-surface border-line'
-      }`}
-    >
+    <div className="flex flex-wrap items-center justify-between gap-3 border-y border-line-subtle py-2.5">
       {/* 3 Core Category Tabs: Text, Images, Videos */}
-      <div className="flex items-center space-x-1">
-        <span
-          className={`text-[12px] font-bold px-2 hidden md:inline-block ${
- 'text-ink-3'
- }`}
-        >
-          Format
-        </span>
-
-        <div
-          className={`inline-flex rounded-[8px] p-0.5 border ${
-            'bg-surface-raised border-line'
-          }`}
-        >
-          {MAIN_CATEGORIES.map((main) => {
-            const isSelected = activeMain === main.id;
-            return (
-              <button
-                key={main.id}
-                type="button"
-                onClick={() => handleSelectMain(main.id)}
-                className={`px-3 py-1.5 text-xs font-mono tracking-wider transition-colors cursor-pointer flex items-center space-x-1.5 rounded-[6px] ${
-                  isSelected
-                    ? 'bg-brand text-on-brand font-medium shadow-sm'
-                    : 'text-ink-3 hover:text-ink'
-                }`}
-              >
-                {main.icon}
-                <span>{main.label}</span>
-              </button>
-            );
-          })}
-        </div>
+      <div className="flex items-center gap-6" role="tablist" aria-label="Content format">
+        {MAIN_CATEGORIES.map((main) => {
+          const isSelected = activeMain === main.id;
+          return (
+            <button
+              key={main.id}
+              type="button"
+              role="tab"
+              aria-selected={isSelected}
+              onClick={() => handleSelectMain(main.id)}
+              className={`min-h-0! p-0! py-1.5! bg-transparent! border-0! rounded-none! text-[14px] cursor-pointer transition-colors inline-flex items-center gap-2 ${
+                isSelected ? 'text-ink font-semibold' : 'text-ink-3 font-medium hover:text-ink'
+              }`}
+            >
+              <span className={isSelected ? 'text-brand' : ''}>{main.icon}</span>
+              <span>{main.label}</span>
+            </button>
+          );
+        })}
       </div>
 
       {/* Sub-Category Dropdown */}
       <div ref={dropdownRef} className="relative flex items-center space-x-2">
-        <span
-          className={`text-[12px] font-bold shrink-0 ${
- 'text-ink-3'
- }`}
-        >
-          Sub-format:
-        </span>
+        <span className="text-[13px] text-ink-3 shrink-0">Format</span>
 
         <button
           type="button"
           onClick={() => setDropdownOpen(!dropdownOpen)}
-          className={`px-3 py-1.5 rounded-[8px] border text-xs font-mono flex items-center justify-between space-x-2 min-w-[180px] transition-colors cursor-pointer ${
-            'bg-surface-raised border-line text-ink hover:border-brand'
-          }`}
+          className="px-2 py-1.5 min-h-0! h-8 rounded-lg border-0! bg-transparent! text-[13px] flex items-center justify-between gap-2 min-w-[150px] text-ink hover:bg-surface-hover transition-colors cursor-pointer"
         >
           <span className="truncate font-medium">{currentSubItem.label}</span>
           <ChevronDown
@@ -201,7 +175,7 @@ export default function CategoryNav({
                     key={sub.id}
                     type="button"
                     onClick={() => handleSelectSub(sub.id)}
-                    className={`w-full px-3 py-2 text-left text-xs font-mono flex items-center justify-between transition-colors cursor-pointer ${
+                    className={`w-full px-3 py-2 text-left text-xs flex items-center justify-between transition-colors cursor-pointer ${
                       isSelected
                         ? 'bg-surface-hover text-brand font-semibold'
                         : 'hover:bg-surface-raised text-ink-2'

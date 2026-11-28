@@ -162,14 +162,10 @@ export default function OutputWorkspace({
   if (!currentVariation && variations.length === 0) {
     return (
       <div
-        className={`border rounded-[10px] p-8 sm:p-12 transition-colors flex flex-col items-center justify-center text-center min-h-[440px] shadow-sm ${
-          'bg-surface border-line'
-        }`}
+        className="border border-line-subtle rounded-[12px] p-8 sm:p-12 transition-colors flex flex-col items-center justify-center text-center min-h-[440px] shadow-card bg-surface"
       >
         <div
-          className={`w-10 h-10 rounded-full flex items-center justify-center mb-4 text-base ${
-            'bg-surface-hover text-brand'
-          }`}
+          className="w-12 h-12 rounded-2xl flex items-center justify-center mb-5 text-lg bg-brand-soft text-brand"
         >
           ✦
         </div>
@@ -222,7 +218,7 @@ export default function OutputWorkspace({
                 key={v.id}
                 type="button"
                 onClick={() => onSelectVariation(idx)}
-                className={`px-3 py-1.5 text-xs font-mono rounded-[8px] border transition-all cursor-pointer whitespace-nowrap ${
+                className={`px-3 py-1.5 text-xs rounded-[8px] border transition-all cursor-pointer whitespace-nowrap ${
                   isSelected
                     ? 'bg-brand border-brand text-on-brand font-medium shadow-sm'
                     : 'border-line bg-surface-raised text-ink-3 hover:text-ink hover:border-line'
@@ -252,7 +248,7 @@ export default function OutputWorkspace({
           <button
             type="button"
             onClick={() => handleCopy(currentVariation.content)}
-            className={`px-2.5 py-1 text-xs font-mono rounded-[8px] border transition-colors cursor-pointer flex items-center space-x-1.5 ${
+            className={`px-2.5 py-1 text-xs rounded-[8px] border transition-colors cursor-pointer flex items-center space-x-1.5 ${
               'border-line bg-surface-raised text-ink-2 hover:bg-surface-hover'
             }`}
             title="Copy content"
@@ -323,7 +319,7 @@ export default function OutputWorkspace({
               </span>
             </div>
 
-            <div className="flex items-center space-x-2 text-[12px] font-mono">
+            <div className="flex items-center space-x-2 text-[12px]">
               {activeImageUrl && (
                 <>
                   <button
@@ -381,11 +377,11 @@ export default function OutputWorkspace({
 
                 {/* Subtle hairline vignette overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-between p-3 pointer-events-none">
-                  <div className="text-on-brand text-[12px] font-mono">
+                  <div className="text-on-brand text-[12px]">
                     <span className="font-semibold block">{currentVariation.versionLabel}</span>
                   </div>
 
-                  <span className="bg-surface/20 backdrop-blur-sm px-2 py-0.5 rounded-[6px] text-[11px] text-on-brand font-mono flex items-center space-x-1">
+                  <span className="bg-surface/20 backdrop-blur-sm px-2 py-0.5 rounded-[6px] text-[11px] text-on-brand flex items-center space-x-1">
                     <Maximize2 className="w-3 h-3" />
                     <span>View 4K</span>
                   </span>
@@ -394,7 +390,7 @@ export default function OutputWorkspace({
             ) : (
               <div className="aspect-video w-full flex flex-col items-center justify-center p-8 text-center bg-surface-raised text-ink">
                 <ImageIcon className="w-8 h-8 text-ink-3 mb-2" />
-                <span className="text-xs font-mono mb-3">No visual rendered for this version yet</span>
+                <span className="text-xs mb-3">No visual rendered for this version yet</span>
                 <button
                   type="button"
                   onClick={handleTriggerImageGeneration}
@@ -443,13 +439,13 @@ export default function OutputWorkspace({
               onChange={(e) =>
                 onUpdateVariationContent(activeVariationIndex, e.target.value)
               }
-              className={`w-full text-xs font-mono p-3.5 rounded-[8px] border focus:outline-none resize-y leading-relaxed transition-colors ${
+              className={`w-full text-xs p-3.5 rounded-[8px] border focus:outline-none resize-y leading-relaxed transition-colors ${
                 'bg-surface-raised border-line text-ink focus:border-line-strong'
               }`}
             />
           ) : (
             <div
-              className={`p-4 rounded-[8px] border text-xs leading-relaxed font-mono whitespace-pre-wrap select-text overflow-x-auto max-h-[340px] overflow-y-auto ${
+              className={`p-4 rounded-[8px] border text-xs leading-relaxed whitespace-pre-wrap select-text overflow-x-auto max-h-[340px] overflow-y-auto ${
                 'bg-surface-raised border-line text-ink'
               }`}
             >
@@ -473,7 +469,7 @@ export default function OutputWorkspace({
           >
             Refine Output
           </span>
-          <div className="flex items-center space-x-1.5 text-[11px] font-mono">
+          <div className="flex items-center space-x-1.5 text-[11px]">
             {['Shorter', 'More premium', 'Provocative'].map((action) => (
               <button
                 key={action}
@@ -538,14 +534,14 @@ export default function OutputWorkspace({
               <span className="text-xs text-ink-3">
                 {category} · {currentVariation.versionLabel}
               </span>
-              <span className="text-[12px] font-mono text-on-brand/60">3840×2160 UHD</span>
+              <span className="text-[12px] text-on-brand/60">3840×2160 UHD</span>
             </div>
 
             <div className="flex items-center space-x-3">
               <button
                 type="button"
                 onClick={() => handleDownloadImage(activeImageUrl)}
-                className="px-3 py-1.5 rounded-[8px] bg-surface/10 hover:bg-surface/20 text-on-brand text-xs font-mono flex items-center space-x-1.5 transition-colors cursor-pointer"
+                className="px-3 py-1.5 rounded-[8px] bg-surface/10 hover:bg-surface/20 text-on-brand text-xs flex items-center space-x-1.5 transition-colors cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Download .jpg</span>
@@ -577,7 +573,7 @@ export default function OutputWorkspace({
 
           {/* Lightbox Footer */}
           <div
-            className="text-center text-on-brand/70 text-xs font-mono pt-2 border-t border-white/10"
+            className="text-center text-on-brand/70 text-xs pt-2 border-t border-white/10"
             onClick={(e) => e.stopPropagation()}
           >
             <span>Octane Path Traced · 4500K Radiance · 35mm Hasselblad X2D · Nexora Atelier OS</span>
