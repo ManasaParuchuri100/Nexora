@@ -95,10 +95,6 @@ function getDayGroup(timestamp: number): string {
   return d.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short' });
 }
 
-// Chart palette: distinct hues so series are told apart at a glance.
-const FUNNEL_COLORS = ['#38BDF8', '#0EA5E9', '#6366F1', '#F59E0B', '#16A34A'];
-const SOURCE_COLORS = ['#6366F1', '#0891B2', '#EC4899', '#F59E0B', '#64748B'];
-
 const CAPABILITIES: Array<{ n: string; title: string; body: string; go: [NavCategory, SubCategory] }> = [
   { n: '01', title: 'Organic discovery', body: 'Keywords, SEO, local visibility and GEO research', go: ['market', 'trends'] },
   { n: '02', title: 'Paid acquisition', body: 'Ad insights, campaign-quality experiments', go: ['campaigns', 'campaign-list'] },
@@ -725,7 +721,7 @@ export default function OverviewView({
                 </div>
               </div>
               <div className="nx-funnel">
-                {journey.map(([name, value], idx) => (
+                {journey.map(([name, value]) => (
                   <div
                     key={name}
                     className="nx-funnelrow"
@@ -736,7 +732,7 @@ export default function OverviewView({
                   >
                     <span>{name}</span>
                     <div className="nx-track">
-                      <div className="nx-fill" style={{ width: `${Math.max(4, Math.round((value / stats.newLeads) * 100))}%`, background: FUNNEL_COLORS[idx % FUNNEL_COLORS.length] }} />
+                      <div className="nx-fill" style={{ width: `${Math.max(4, Math.round((value / stats.newLeads) * 100))}%` }} />
                     </div>
                     <b className="tabular-nums">{value}</b>
                   </div>
@@ -753,7 +749,7 @@ export default function OverviewView({
               </div>
               <p className="text-[12px] text-ink-3 m-0 mb-3">Acquisition source: for example, a paid ad may result in a website form or a WhatsApp message.</p>
               <div className="grid gap-[2px]">
-                {origins.map((o, idx) => (
+                {origins.map(o => (
                   <button
                     key={o.name}
                     type="button"
@@ -761,9 +757,9 @@ export default function OverviewView({
                     className="grid grid-cols-[130px_minmax(0,1fr)_36px] items-center gap-4 py-[7px] bg-transparent border-0 text-left cursor-pointer min-h-0! group"
                     aria-label={`${o.name}: ${o.count} enquiries`}
                   >
-                    <span className="text-[14px] text-ink group-hover:text-brand transition-colors truncate flex items-center gap-2"><span className="w-2 h-2 rounded-full shrink-0" style={{ background: SOURCE_COLORS[idx % SOURCE_COLORS.length] }} aria-hidden="true" />{o.name}</span>
+                    <span className="text-[14px] text-ink group-hover:text-brand transition-colors truncate">{o.name}</span>
                     <span className="h-[8px] rounded-full bg-surface-raised overflow-hidden" aria-hidden="true">
-                      <span className="block h-full rounded-full" style={{ width: `${Math.max(3, Math.round((o.count / maxOrigin) * 100))}%`, background: SOURCE_COLORS[idx % SOURCE_COLORS.length] }} />
+                      <span className="block h-full rounded-full bg-brand" style={{ width: `${Math.max(3, Math.round((o.count / maxOrigin) * 100))}%` }} />
                     </span>
                     <b className="tabular-nums text-right text-[14px] text-ink font-semibold">{o.count}</b>
                   </button>

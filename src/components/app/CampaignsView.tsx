@@ -362,6 +362,7 @@ export default function CampaignsView({
      ========================================================================= */
   if (viewMode === 'blueprint' && selectedCampaign?.blueprint) {
     return (
+      <div className="nx-campaigns">
       <CampaignBlueprintView
         blueprint={selectedCampaign.blueprint}
         campaign={selectedCampaign}
@@ -376,6 +377,7 @@ export default function CampaignsView({
         onStartCampaign={handleStartCampaign}
         onNavigateToModule={onNavigateToModule}
       />
+      </div>
     );
   }
 
@@ -383,7 +385,7 @@ export default function CampaignsView({
      VIEW ROUTE: 1. CAMPAIGNS LANDING VIEW
      ========================================================================= */
   return (
-    <div className="space-y-[18px] animate-fadeIn text-ink">
+    <div className="nx-campaigns space-y-[18px] animate-fadeIn text-ink">
       {/* 1. Header */}
       <PageHeader
         compact
