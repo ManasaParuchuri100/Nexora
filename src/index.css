@@ -1705,3 +1705,17 @@ table td { padding-top: 15px !important; padding-bottom: 15px !important; }
   background-clip: text;
   color: transparent;
 }
+.nx-campaigns .nx-metric { position: relative; overflow: hidden; }
+.nx-campaigns .nx-metric::before {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 3px;
+  background: var(--primary);
+}
+.nx-campaigns .nx-metric[data-tone="ok"]::before { background: var(--success); }
+.nx-campaigns .nx-metric[data-tone="warn"]::before { background: var(--warning); }
+.nx-campaigns .nx-metric[data-tone="ok"] .nx-number { color: var(--success); }
+.nx-campaigns .nx-metric[data-tone="warn"] .nx-number { color: var(--warning); }
+.nx-campaigns .nx-metric[data-tone="brand"] .nx-number { color: var(--primary); }
+.nx-campaigns .nx-metric:hover { border-color: color-mix(in srgb, var(--primary) 40%, var(--border)); }
