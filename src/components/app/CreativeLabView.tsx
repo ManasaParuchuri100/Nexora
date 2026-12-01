@@ -15,6 +15,7 @@ import { PageHeader, StatusBadge } from '../ui';
 import ContentTabs from './ContentTabs';
 import { Field, NxModal } from './followups/FollowUpKit';
 import ReviewAndSchedule, { ReviewStage } from './creative/ReviewAndSchedule';
+import AssetDetailDrawer from './creative/AssetDetailDrawer';
 import { DEFAULT_BRAND_CONTEXT, BrandContext } from './creative/BrandContextBanner';
 import CategoryNav, { CategoryType, MAIN_CATEGORIES, getMainCategoryForSub } from './creative/CategoryNav';
 import QuickGenerateForm from './creative/QuickGenerateForm';
@@ -121,6 +122,7 @@ export default function CreativeLabView({
   const [libQuery, setLibQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('All');
   const [historyOpen, setHistoryOpen] = useState<string | null>(null);
+  const [detailId, setDetailId] = useState<string | null>(null);
   const [variations, setVariations] = useState<GeneratedVariation[]>([]);
   const [activeVariationIndex, setActiveVariationIndex] = useState<number>(0);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -1224,6 +1226,7 @@ Audio: Solo cello harmonics and tactile room tone
                 ? 'Studio 3D & Visual'
                 : 'Atelier Studio',
           preview: generated[0].content.slice(0, 140) + '...',
+          content: generated[0].content,
           createdAt: 'Just now',
           tags: [cat.split(' ')[0], brandContext.productName.split(' ')[0], 'Studio'],
           imageUrl: generated[0].imageUrl,
@@ -1298,6 +1301,7 @@ Audio: Solo cello harmonics and tactile room tone
         const v = asset.version ?? 1;
         onUpdateAsset?.(asset.id, {
           preview: newContent,
+          content: newContent,
           version: v + 1,
           versions: [...(asset.versions ?? []), { version: v, at: 'Just now', text: base }],
           status: asset.status === 'Scheduled' || asset.status === 'Published' ? asset.status : 'Draft',
@@ -1336,7 +1340,7 @@ Audio: Solo cello harmonics and tactile room tone
       author: 'You',
       createdAt: 'Just now',
     });
-    if (lastAssetId) onUpdateAsset?.(lastAssetId, { status: 'Scheduled' });
+    if (lastAssetId) onUpdateAsset?.(lastAssetId, { status: 'Scheduled', scheduledFor: { channel, at: label } });
     setScheduledSummary(`${v.versionLabel.replace(/VERSION\s0?/, 'V')} will publish on ${channel}, ${label}.`);
     setReviewStage('scheduled');
     setScheduling(false);
@@ -1565,9 +1569,12 @@ Audio: Solo cello harmonics and tactile room tone
               {paginatedAssets.map((asset) => (
                 <div
                   key={asset.id}
-                  className={`border ${
-                    'border-line bg-surface hover:border-line'
-                  } p-6 rounded-[8px] transition-colors flex flex-col justify-between shadow-sm`}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Open details for ${asset.title}`}
+                  onClick={() => setDetailId(asset.id)}
+                  onKeyDown={e => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setDetailId(asset.id); } }}
+                  className="border border-line bg-surface hover:border-brand/50 p-6 rounded-[8px] transition-colors flex flex-col justify-between shadow-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                 >
                   <div>
                     <div className="flex items-baseline justify-between mb-2">
@@ -1623,7 +1630,7 @@ Audio: Solo cello harmonics and tactile room tone
                   </div>
 
                   {!asset.imageUrl && (
-                    <div className="mb-3">
+                    <div className="mb-3" onClick={e => e.stopPropagation()}>
                       <div className="flex flex-wrap items-center gap-2">
                         {(asset.status ?? 'Draft') === 'Draft' && (
                           <button type="button" className="nx-btn sm" onClick={() => onUpdateAsset?.(asset.id, { status: 'Awaiting approval' })}>Request approval</button>
@@ -1662,8 +1669,9 @@ Audio: Solo cello harmonics and tactile room tone
                                   const cur = asset.version ?? 1;
                                   onUpdateAsset?.(asset.id, {
                                     preview: v.text,
+                                    content: v.text,
                                     version: cur + 1,
-                                    versions: [...(asset.versions ?? []), { version: cur, at: 'Just now', text: asset.preview }],
+                                    versions: [...(asset.versions ?? []), { version: cur, at: 'Just now', text: asset.content ?? asset.preview }],
                                     status: 'Draft',
                                   });
                                 }}
@@ -1698,7 +1706,7 @@ Audio: Solo cello harmonics and tactile room tone
 
                     <button
                       type="button"
-                      onClick={() => handleCopyAsset(asset.preview, asset.id)}
+                      onClick={e => { e.stopPropagation(); handleCopyAsset(asset.content ?? asset.preview, asset.id); }}
                       className={`text-xs flex items-center space-x-1 cursor-pointer transition-colors ${
  'text-brand hover:text-brand-hover'
  }`}
@@ -1725,6 +1733,16 @@ Audio: Solo cello harmonics and tactile room tone
                 </div>
               ))}
             </div>
+          )}
+
+          {detailId && assets.find(a => a.id === detailId) && (
+            <AssetDetailDrawer
+              asset={assets.find(a => a.id === detailId)!}
+              copied={copiedId === detailId}
+              onCopy={text => handleCopyAsset(text, detailId)}
+              onClose={() => setDetailId(null)}
+              onUpdate={patch => onUpdateAsset?.(detailId, patch)}
+            />
           )}
 
           {/* Assets Grid Pagination */}

@@ -376,6 +376,10 @@ export interface GeneratedAsset {
   /** Campaign this content belongs to, when linked. */
   campaign?: string;
   status?: 'Draft' | 'Awaiting approval' | 'Approved' | 'Scheduled' | 'Published';
+  /** Full text of the content. Older items only have the shorter preview. */
+  content?: string;
+  /** Where and when it is scheduled to publish, once scheduled. */
+  scheduledFor?: { channel: string; at: string };
   /** Current version number. Starts at 1 and goes up each time the text is edited. */
   version?: number;
   /** Earlier versions of the text, oldest first. */
