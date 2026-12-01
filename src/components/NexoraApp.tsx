@@ -519,11 +519,7 @@ export default function NexoraApp({
 
                 {contentTabFor(activeSubCategory) === 'schedule' && (
                   <SocialHubView
-                    activeSubCategory={
-                      activeSubCategory === 'connect' || activeSubCategory === 'ai-guided-creation'
-                        ? activeSubCategory
-                        : 'calendar'
-                    }
+                    activeSubCategory="calendar"
                     accounts={accounts}
                     scheduledPosts={scheduledPosts}
                     onNavigateSub={(sub) => handleSelectNav('content', sub)}

@@ -118,7 +118,7 @@ export default function CampaignBlueprintView({
   const go = (key: string) => {
     if (key === 'content') onNavigateToModule?.('creative-lab', 'create');
     else if (key === 'leads') onNavigateToModule?.('leads', 'lead-automation');
-    else if (key === 'social') onNavigateToModule?.('social-hub', 'connect');
+    else if (key === 'social') onNavigateToModule?.('settings', 'channels');
     else if (key === 'schedule') onNavigateToModule?.('social-hub', 'calendar');
     else if (key === 'launch') onStartCampaign?.();
   };
