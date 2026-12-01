@@ -56,9 +56,7 @@ export default function QuickGenerateForm({
 
   return (
     <div
-      className={`border rounded-[8px] p-5 transition-colors shadow-sm ${
-        'bg-surface border-line'
-      }`}
+      className=""
     >
       <form onSubmit={handleSubmit} className="space-y-3.5">
         <div className="flex items-center justify-between">

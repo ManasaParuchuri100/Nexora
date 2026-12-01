@@ -162,7 +162,7 @@ export default function OutputWorkspace({
   if (!currentVariation && variations.length === 0) {
     return (
       <div
-        className="border border-line-subtle rounded-[12px] p-8 sm:p-12 transition-colors flex flex-col items-center justify-center text-center min-h-[440px] shadow-card bg-surface"
+        className="flex flex-col items-center justify-center text-center min-h-[440px]"
       >
         <div
           className="w-12 h-12 rounded-2xl flex items-center justify-center mb-5 text-lg bg-brand-soft text-brand"
@@ -199,18 +199,14 @@ export default function OutputWorkspace({
 
   return (
     <div
-      className={`border rounded-[10px] p-6 transition-colors shadow-card space-y-6 ${
-        'bg-surface border-line'
-      }`}
+      className="space-y-6"
     >
       {/* Top Bar: Variations Tabs & Global Actions */}
       <div
-        className={`flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b ${
-          'border-line'
-        } gap-3`}
+        className="flex flex-wrap items-center justify-between pb-4 border-b border-line-subtle gap-x-4 gap-y-3"
       >
         {/* Variation Version Tabs */}
-        <div className="flex items-center space-x-1.5 overflow-x-auto pb-1 sm:pb-0">
+        <div className="flex flex-wrap items-center gap-1.5">
           {variations.map((v, idx) => {
             const isSelected = idx === activeVariationIndex;
             return (

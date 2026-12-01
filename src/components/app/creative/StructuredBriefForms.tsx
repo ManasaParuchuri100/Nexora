@@ -101,7 +101,7 @@ export default function StructuredBriefForms({
 
   return (
     <div
-      className="border border-line-subtle rounded-[12px] p-7 transition-colors shadow-card space-y-6 bg-surface"
+      className="space-y-6"
     >
       {/* Top action header: Category title + subtle Load example / Clear */}
       <div

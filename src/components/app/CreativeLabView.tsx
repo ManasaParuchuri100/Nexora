@@ -14,7 +14,7 @@ import Pagination from './Pagination';
 import { PageHeader, StatusBadge } from '../ui';
 import ContentTabs from './ContentTabs';
 import { Field, NxModal } from './followups/FollowUpKit';
-import BrandContextBanner, { DEFAULT_BRAND_CONTEXT, BrandContext } from './creative/BrandContextBanner';
+import { DEFAULT_BRAND_CONTEXT, BrandContext } from './creative/BrandContextBanner';
 import CategoryNav, { CategoryType, MAIN_CATEGORIES, getMainCategoryForSub } from './creative/CategoryNav';
 import QuickGenerateForm from './creative/QuickGenerateForm';
 import StructuredBriefForms, { StructuredFormsState } from './creative/StructuredBriefForms';
@@ -1356,96 +1356,95 @@ Audio: Solo cello harmonics and tactile room tone
       {!isAssetsView ? (
         /* CREATE EXPERIENCE */
         <div className="space-y-4">
-          {/* Top Control Bar: Mode Toggle + Campaign + Brand Context */}
-          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-            <div className="flex items-center gap-6 shrink-0" role="tablist" aria-label="Creation mode">
-              {([['quick', 'Quick prompt', Sparkles], ['structured', 'Structured brief', Layers]] as const).map(([id, label, Icon]) => (
-                <button key={id} type="button" role="tab" aria-selected={createMode === id} onClick={() => setCreateMode(id)}
-                  className={`min-h-0! p-0! py-1.5! bg-transparent! border-0! rounded-none! text-[14px] inline-flex items-center gap-2 cursor-pointer transition-colors ${createMode === id ? 'text-brand font-semibold' : 'text-ink-3 font-medium hover:text-ink'}`}>
-                  <Icon className="w-4 h-4" />
-                  <span>{label}</span>
-                </button>
-              ))}
-            </div>
+          {/* One studio card: controls on top, brief on the left, drafts on the right */}
+          <div className="nx-panel">
+            {/* Controls: creation mode, campaign link, format */}
+            <div className="px-6 sm:px-8 pt-5 pb-4 border-b border-line-subtle space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+                <div className="flex items-center gap-6 shrink-0" role="tablist" aria-label="Creation mode">
+                  {([['quick', 'Quick prompt', Sparkles], ['structured', 'Structured brief', Layers]] as const).map(([id, label, Icon]) => (
+                    <button key={id} type="button" role="tab" aria-selected={createMode === id} onClick={() => setCreateMode(id)}
+                      className={`min-h-0! p-0! py-1.5! bg-transparent! border-0! rounded-none! text-[14px] inline-flex items-center gap-2 cursor-pointer transition-colors ${createMode === id ? 'text-brand font-semibold' : 'text-ink-3 font-medium hover:text-ink'}`}>
+                      <Icon className="w-4 h-4" />
+                      <span>{label}</span>
+                    </button>
+                  ))}
+                </div>
 
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 min-w-0">
-              {campaigns.length > 0 && (
-                <label className="flex items-center gap-2 text-[13px] text-ink-3 shrink-0">
-                  Campaign
-                  <select
-                    value={campaignId}
-                    onChange={e => setCampaignId(e.target.value)}
-                    aria-label="Link to campaign"
-                    className="max-w-[200px] bg-transparent! border-0! w-auto! text-ink font-medium text-[13px] min-h-0! h-8 pl-1 pr-2 cursor-pointer"
-                  >
-                    <option value="">None</option>
-                    {campaigns.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
-                  </select>
-                </label>
-              )}
-              <div className="min-w-0 lg:max-w-md">
-                <BrandContextBanner
-                  context={brandContext}
-                  onUpdateContext={setBrandContext}
-                />
+                {campaigns.length > 0 && (
+                  <label className="flex items-center gap-2 text-[13px] text-ink-3 shrink-0">
+                    Campaign
+                    <select
+                      value={campaignId}
+                      onChange={e => setCampaignId(e.target.value)}
+                      aria-label="Link to campaign"
+                      className="max-w-[200px] bg-transparent! border-0! w-auto! text-ink font-medium text-[13px] min-h-0! h-8 pl-1 pr-2 cursor-pointer"
+                    >
+                      <option value="">None</option>
+                      {campaigns.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
+                    </select>
+                  </label>
+                )}
               </div>
-            </div>
-          </div>
 
-          {/* 3 Core Asset Categories (Text, Images, Videos + Sub-format dropdown) */}
-          <CategoryNav
-            selectedCategory={selectedCategory}
-            onSelectCategory={(cat) => {
-              setSelectedCategory(cat);
-              setVariations([]);
-            }}
-          />
-
-          {/* MAIN GENERATION WORKFLOW GRID (Input vs Output Workspace) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-            {/* Left Column: Input Form (Quick or Structured) */}
-            <div className="lg:col-span-6 space-y-4">
-              {createMode === 'quick' ? (
-                <QuickGenerateForm
-                  onQuickGenerate={(prompt, count, detectedCat) => {
-                    setSelectedCategory(detectedCat);
-                    handleGenerate(prompt, count, detectedCat);
-                  }}
-                  isGenerating={isGenerating}
-                />
-              ) : (
-                <StructuredBriefForms
-                  category={selectedCategory}
-                  formsState={formsState}
-                  onUpdateState={setFormsState}
-                  variationsCount={variationsCount}
-                  onSelectVariationsCount={setVariationsCount}
-                  onGenerate={() => handleGenerate()}
-                  onLoadExample={handleLoadExample}
-                  onClearForm={handleClearForm}
-                  isGenerating={isGenerating}
-                />
-              )}
-            </div>
-
-            {/* Right Column: Output Workspace (Versions, Edit, Refine, Export, Image Render) */}
-            <div className="lg:col-span-6 sticky top-4">
-              <OutputWorkspace
-                category={selectedCategory}
-                variations={variations}
-                activeVariationIndex={activeVariationIndex}
-                onSelectVariation={setActiveVariationIndex}
-                onUpdateVariationContent={handleUpdateVariationContent}
-                onUpdateVariationImage={handleUpdateVariationImage}
-                onRegenerate={() => handleGenerate()}
-                onRefine={handleRefine}
-                isGenerating={isGenerating}
-                onSchedule={
-                  onSchedulePost && variations[activeVariationIndex] && getMainCategoryForSub(selectedCategory) === 'text'
-                    ? () => setScheduling(true)
-                    : undefined
-                }
+              {/* 3 Core Asset Categories (Text, Images, Videos + Sub-format dropdown) */}
+              <CategoryNav
+                selectedCategory={selectedCategory}
+                onSelectCategory={(cat) => {
+                  setSelectedCategory(cat);
+                  setVariations([]);
+                }}
               />
+            </div>
+
+            {/* MAIN GENERATION WORKFLOW GRID (Input vs Output Workspace) */}
+            <div className="grid grid-cols-1 lg:grid-cols-2">
+              {/* Left Column: Input Form (Quick or Structured) */}
+              <div className="p-6 sm:p-8 lg:border-r border-line-subtle">
+                {createMode === 'quick' ? (
+                  <QuickGenerateForm
+                    onQuickGenerate={(prompt, count, detectedCat) => {
+                      setSelectedCategory(detectedCat);
+                      handleGenerate(prompt, count, detectedCat);
+                    }}
+                    isGenerating={isGenerating}
+                  />
+                ) : (
+                  <StructuredBriefForms
+                    category={selectedCategory}
+                    formsState={formsState}
+                    onUpdateState={setFormsState}
+                    variationsCount={variationsCount}
+                    onSelectVariationsCount={setVariationsCount}
+                    onGenerate={() => handleGenerate()}
+                    onLoadExample={handleLoadExample}
+                    onClearForm={handleClearForm}
+                    isGenerating={isGenerating}
+                  />
+                )}
+              </div>
+
+              {/* Right Column: Output Workspace (Versions, Edit, Refine, Export, Image Render) */}
+              <div className="p-6 sm:p-8 bg-surface-raised/50 rounded-b-[10px] lg:rounded-bl-none lg:rounded-r-[10px] border-t lg:border-t-0 border-line-subtle">
+                <div className="lg:sticky lg:top-4">
+                  <OutputWorkspace
+                    category={selectedCategory}
+                    variations={variations}
+                    activeVariationIndex={activeVariationIndex}
+                    onSelectVariation={setActiveVariationIndex}
+                    onUpdateVariationContent={handleUpdateVariationContent}
+                    onUpdateVariationImage={handleUpdateVariationImage}
+                    onRegenerate={() => handleGenerate()}
+                    onRefine={handleRefine}
+                    isGenerating={isGenerating}
+                    onSchedule={
+                      onSchedulePost && variations[activeVariationIndex] && getMainCategoryForSub(selectedCategory) === 'text'
+                        ? () => setScheduling(true)
+                        : undefined
+                    }
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </div>

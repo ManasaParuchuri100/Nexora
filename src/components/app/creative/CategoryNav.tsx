@@ -112,7 +112,7 @@ export default function CategoryNav({
   };
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 border-y border-line-subtle py-2.5">
+    <div className="flex flex-wrap items-center justify-between gap-3">
       {/* 3 Core Category Tabs: Text, Images, Videos */}
       <div className="flex items-center gap-6" role="tablist" aria-label="Content format">
         {MAIN_CATEGORIES.map((main) => {
