@@ -14,6 +14,7 @@ import Pagination from './Pagination';
 import { PageHeader, StatusBadge } from '../ui';
 import ContentTabs from './ContentTabs';
 import { Field, NxModal } from './followups/FollowUpKit';
+import ReviewAndSchedule, { ReviewStage } from './creative/ReviewAndSchedule';
 import { DEFAULT_BRAND_CONTEXT, BrandContext } from './creative/BrandContextBanner';
 import CategoryNav, { CategoryType, MAIN_CATEGORIES, getMainCategoryForSub } from './creative/CategoryNav';
 import QuickGenerateForm from './creative/QuickGenerateForm';
@@ -114,6 +115,9 @@ export default function CreativeLabView({
   const [campaignId, setCampaignId] = useState('');
   const [lastAssetId, setLastAssetId] = useState<string | null>(null);
   const [scheduling, setScheduling] = useState(false);
+  // After generating: review (accept or regenerate) -> accepted (pick channel, date, time) -> scheduled
+  const [reviewStage, setReviewStage] = useState<ReviewStage>('review');
+  const [scheduledSummary, setScheduledSummary] = useState('');
   const [libQuery, setLibQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('All');
   const [historyOpen, setHistoryOpen] = useState<string | null>(null);
@@ -1199,6 +1203,7 @@ Audio: Solo cello harmonics and tactile room tone
       const generated = generateVariationsForCategory(cat, count, customPrompt);
       setVariations(generated);
       setActiveVariationIndex(0);
+      setReviewStage('review');
       setIsGenerating(false);
 
       // Save primary asset to the archive
@@ -1315,6 +1320,38 @@ Audio: Solo cello harmonics and tactile room tone
     setTimeout(() => setCopiedId(null), 2000);
   };
 
+  const confirmSchedule = (channel: string, when: Date) => {
+    const v = variations[activeVariationIndex];
+    if (!v) return;
+    const label = when.toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+    onSchedulePost?.({
+      id: `post-${Date.now()}`,
+      title: `${selectedCategory} — ${brandContext.productName}`,
+      content: v.content,
+      platforms: [channel],
+      scheduledAt: when.toISOString(),
+      scheduledTime: label,
+      status: 'Scheduled',
+      tags: campaign ? [campaign.name] : undefined,
+      author: 'You',
+      createdAt: 'Just now',
+    });
+    if (lastAssetId) onUpdateAsset?.(lastAssetId, { status: 'Scheduled' });
+    setScheduledSummary(`${v.versionLabel.replace(/VERSION\s0?/, 'V')} will publish on ${channel}, ${label}.`);
+    setReviewStage('scheduled');
+    setScheduling(false);
+  };
+
+  const acceptDraft = () => {
+    if (lastAssetId) onUpdateAsset?.(lastAssetId, { status: 'Approved' });
+    setReviewStage('accepted');
+  };
+
+  // Picking another version, or editing the text, means the draft needs accepting again.
+  useEffect(() => {
+    setReviewStage(stage => (stage === 'accepted' ? 'review' : stage));
+  }, [activeVariationIndex]);
+
   return (
     <div className="w-full animate-fadeIn space-y-[16px]">
       <PageHeader
@@ -1333,23 +1370,7 @@ Audio: Solo cello harmonics and tactile room tone
           title={`${selectedCategory} · ${variations[activeVariationIndex].versionLabel}`}
           defaultChannel={selectedCategory === 'Social Post' ? formsState.socialForm.platform : selectedCategory === 'Email Copy' ? 'Email' : 'LinkedIn'}
           onClose={() => setScheduling(false)}
-          onConfirm={(channel, when) => {
-            const v = variations[activeVariationIndex];
-            onSchedulePost?.({
-              id: `post-${Date.now()}`,
-              title: `${selectedCategory} — ${brandContext.productName}`,
-              content: v.content,
-              platforms: [channel],
-              scheduledAt: when.toISOString(),
-              scheduledTime: when.toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }),
-              status: 'Scheduled',
-              tags: campaign ? [campaign.name] : undefined,
-              author: 'You',
-              createdAt: 'Just now',
-            });
-            if (lastAssetId) onUpdateAsset?.(lastAssetId, { status: 'Scheduled' });
-            setScheduling(false);
-          }}
+          onConfirm={confirmSchedule}
         />
       )}
 
@@ -1443,6 +1464,20 @@ Audio: Solo cello harmonics and tactile room tone
                         : undefined
                     }
                   />
+                  {variations[activeVariationIndex] && (
+                    <ReviewAndSchedule
+                      versionLabel={variations[activeVariationIndex].versionLabel.replace(/VERSION\s0?/, 'V')}
+                      defaultChannel={selectedCategory === 'Social Post' ? formsState.socialForm.platform : selectedCategory === 'Email Copy' ? 'Email' : 'LinkedIn'}
+                      stage={reviewStage}
+                      isGenerating={isGenerating}
+                      scheduledSummary={scheduledSummary}
+                      onAccept={acceptDraft}
+                      onRegenerate={() => handleGenerate()}
+                      onSchedule={confirmSchedule}
+                      onViewCalendar={() => onNavigateSub('calendar')}
+                      onCreateAnother={() => { setVariations([]); setReviewStage('review'); }}
+                    />
+                  )}
                 </div>
               </div>
             </div>
