@@ -2,137 +2,181 @@ import React, { useState } from 'react';
 import { NavCategory, SubCategory } from '../../types';
 import { useConversations } from '../../data/conversations';
 import { PageHeader } from '../ui';
+import { Card, Switch, TabProps, channelDot } from './agent/shared';
+import { MESSAGE_CHANNELS, composePreview, useAgent, useConnectedChannels } from './agent/agentData';
+import ToneTab from './agent/ToneTab';
+import ChannelsTab from './agent/ChannelsTab';
+import FollowUpsTab from './agent/FollowUpsTab';
+import SafeguardsTab from './agent/SafeguardsTab';
+import ActivityTab from './agent/ActivityTab';
 
 interface AgentViewProps {
   onNavigate: (category: NavCategory, subCategory?: SubCategory) => void;
+  onNotify?: (title: string, desc: string) => void;
 }
 
-const RESPONSIBILITIES: Array<{ title: string; detail: string; status: 'Enabled' | 'Review required' }> = [
-  { title: 'Respond to incoming enquiries', detail: 'Use approved answers from business knowledge', status: 'Enabled' },
-  { title: 'Qualify and score leads', detail: 'Capture requirements, budget, timeline and intent', status: 'Enabled' },
-  { title: 'Follow up with consent', detail: 'Use configured cadence and channel permissions', status: 'Review required' },
-  { title: 'Hand off to a person', detail: 'Pause for pricing exceptions, uncertainty or request', status: 'Enabled' },
-];
+type AgentTab = 'overview' | 'tone' | 'channels' | 'followups' | 'safeguards' | 'activity';
 
-export default function AgentView({ onNavigate }: AgentViewProps) {
+function Overview({ cfg, setCfg, onNavigate, go }: TabProps & { go: (t: AgentTab) => void }) {
   const [conversations] = useConversations();
-  const [isAgentOn, setIsAgentOn] = useState(true);
-  const [safeguards, setSafeguards] = useState([
-    { id: 'faq', label: 'AI can answer approved FAQs', on: true },
-    { id: 'qualify', label: 'AI can qualify leads', on: true },
-    { id: 'publish', label: 'AI can publish marketing posts', on: false },
-    { id: 'budget', label: 'AI can change advertising budgets', on: false },
-  ]);
-
+  const info = useConnectedChannels();
   const total = Math.max(1, conversations.length);
-  const aiHandlingCount = conversations.filter(c => c.status === 'ai_handling').length;
-  const needsYouCount = conversations.filter(c => c.status === 'needs_you').length;
-  const pausedCount = conversations.filter(c => Boolean(c.aiAlert?.isPaused)).length;
-  const aiShare = Math.round(((total - needsYouCount) / total) * 100);
+  const aiHandling = conversations.filter(c => c.status === 'ai_handling').length;
+  const needsYou = conversations.filter(c => c.status === 'needs_you').length;
+  const paused = conversations.filter(c => Boolean(c.aiAlert?.isPaused)).length;
+  const aiShare = Math.round(((total - needsYou) / total) * 100);
+  const live = MESSAGE_CHANNELS.filter(c => cfg.channels[c].enabled && info(c).status === 'Connected');
+  const sample = composePreview(cfg, live[0] === 'Email' ? 'Email' : 'WhatsApp', 'followup');
+  const activeSeqs = cfg.sequences.filter(s => s.enabled);
 
-  const metrics = [
-    {
-      label: 'Agent state',
-      value: isAgentOn ? 'Active' : 'Paused',
-      delta: isAgentOn ? 'Approved knowledge only' : 'New messages wait for you',
-      tone: isAgentOn ? '' : 'neutral',
-      onClick: () => setIsAgentOn(v => !v),
-    },
-    {
-      label: 'AI-handled conversations',
-      value: `${aiShare}%`,
-      delta: `${aiHandlingCount} in autopilot right now`,
-      tone: '',
-      onClick: () => onNavigate('inbox', 'inbox'),
-    },
-    {
-      label: 'Human handoffs',
-      value: String(needsYouCount),
-      delta: `${pausedCount} paused by AI · every handoff is logged`,
-      tone: '',
-      onClick: () => onNavigate('inbox', 'waiting-human'),
-    },
+  const stats = [
+    { label: 'Messages sent', value: '184', delta: '↑ 12% vs last week', tone: '', onClick: () => go('activity') },
+    { label: 'Reply rate', value: '42%', delta: '↑ 5 points vs last week', tone: '', onClick: () => go('activity') },
+    { label: 'AI-handled conversations', value: `${aiShare}%`, delta: `${aiHandling} in autopilot right now`, tone: '', onClick: () => onNavigate('inbox', 'inbox') },
+    { label: 'Human handoffs', value: String(needsYou), delta: `${paused} paused by AI`, tone: needsYou > 0 ? 'warn' : '', onClick: () => onNavigate('inbox', 'waiting-human') },
+    { label: 'Waiting for approval', value: String(cfg.queue.length), delta: cfg.queue.length ? 'Review before they send' : 'All clear', tone: cfg.queue.length ? 'warn' : '', onClick: () => go('activity') },
   ];
 
   return (
-    <div className="w-full animate-fadeIn">
-      <PageHeader
-        eyebrow="Intelligence / Engagement Agent"
-        title="Engagement Agent"
-        subtitle="Understand exactly what the agent knows, does and escalates."
-        actions={
-          <button type="button" className="nx-btn primary" onClick={() => onNavigate('inbox', 'inbox')}>
-            Test the agent →
-          </button>
-        }
-      />
+    <div className="grid gap-[16px]">
+      {/* Status */}
+      <section className="nx-panel flex flex-wrap items-center gap-x-6 gap-y-3 px-6 py-5">
+        <span className={`w-3 h-3 rounded-full shrink-0 ${cfg.on ? 'bg-ok' : 'bg-ink-3'}`} aria-hidden="true" />
+        <div className="flex-1 min-w-[240px]">
+          <p className="m-0 text-[16px] font-semibold text-ink">{cfg.on ? 'The agent is active' : 'The agent is paused'}</p>
+          <p className="m-0 mt-0.5 text-[13px] text-ink-3">
+            {cfg.on
+              ? `Replying and following up on ${live.length ? live.join(', ') : 'no channels yet'}, in a ${cfg.tone.toLowerCase()} tone.`
+              : 'New messages wait for a person. No follow-ups are sent.'}
+          </p>
+        </div>
+      </section>
 
-      <div className="nx-grid nx-thirds">
-        {metrics.map(m => (
-          <button
-            key={m.label}
-            type="button"
-            onClick={m.onClick}
-            className="nx-panel nx-metric min-h-[121px]! rounded-[10px]!"
-          >
+      <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4">
+        {stats.map(m => (
+          <button key={m.label} type="button" onClick={m.onClick} className="nx-panel nx-metric text-left">
             <div className="nx-label">{m.label}</div>
-            <div className="nx-number">{m.value}</div>
+            <div className="nx-number tabular-nums">{m.value}</div>
             <div className={`nx-delta ${m.tone}`}>{m.delta}</div>
           </button>
         ))}
       </div>
 
-      <div className="nx-grid nx-two mt-[16px]">
-        <section className="nx-panel nx-pad">
-          <div className="nx-sectionhead">
-            <div>
-              <h2>Agent responsibilities</h2>
-              <p>The agent focuses on reliable lead engagement.</p>
-            </div>
-          </div>
-          <div className="border-t border-line">
-            {RESPONSIBILITIES.map((r, i) => (
-              <div key={r.title} className="nx-row">
-                <div className="nx-alerticon text-[16px]">{i + 1}</div>
-                <div className="flex-1 min-w-0">
-                  <strong>{r.title}</strong>
-                  <p>{r.detail}</p>
+      <div className="grid gap-[16px] lg:grid-cols-2">
+        <Card title="How it talks" sub={`${cfg.tone} · ${cfg.formality} · ${cfg.length} messages · emoji ${cfg.emoji.toLowerCase()}`} action={<button type="button" className="nx-btn ghost sm" onClick={() => go('tone')}>Edit tone →</button>}>
+          <p className="text-[12px] text-ink-3 m-0 mb-2">Sample follow-up</p>
+          <div className="rounded-[12px] bg-brand-soft p-4 text-[14px] leading-[1.65] text-ink whitespace-pre-wrap">{sample}</div>
+          {cfg.instructions.trim() && (
+            <>
+              <p className="text-[12px] text-ink-3 mt-4 mb-1.5">Your rules</p>
+              <ul className="m-0 pl-4 list-disc text-[13px] text-ink-2 space-y-0.5">
+                {cfg.instructions.split('\n').filter(Boolean).slice(0, 3).map((r, i) => <li key={i}>{r}</li>)}
+              </ul>
+            </>
+          )}
+        </Card>
+
+        <Card title="Where it sends" sub={live.length ? `${live.length} channel${live.length === 1 ? '' : 's'} on` : 'No channel is on yet'} action={<button type="button" className="nx-btn ghost sm" onClick={() => go('channels')}>Manage →</button>}>
+          <div className="border-t border-line-subtle">
+            {MESSAGE_CHANNELS.map(c => {
+              const meta = info(c);
+              const on = cfg.channels[c].enabled && meta.status === 'Connected';
+              return (
+                <div key={c} className="flex items-center gap-3 py-3 border-b border-line-subtle last:border-0">
+                  <span className={`w-2 h-2 rounded-full shrink-0 ${channelDot(meta.status)}`} aria-hidden="true" />
+                  <div className="flex-1 min-w-0">
+                    <p className="m-0 text-[14px] font-medium text-ink">{c}</p>
+                    <p className="m-0 text-[12px] text-ink-3 truncate">{meta.status === 'Connected' ? meta.handle : meta.status}</p>
+                  </div>
+                  <span className={`text-[13px] ${on ? 'text-ok font-medium' : 'text-ink-3'}`}>{on ? 'Sending' : meta.status === 'Connected' ? 'Off' : 'Not set up'}</span>
                 </div>
-                <span className={`nx-tag ${r.status === 'Enabled' ? 'green' : 'amber'}`}>{r.status}</span>
+              );
+            })}
+          </div>
+        </Card>
+      </div>
+
+      <div className="grid gap-[16px] lg:grid-cols-2">
+        <Card title="Follow-up sequences" sub={`${activeSeqs.length} of ${cfg.sequences.length} running. ${cfg.approvalDefault === 'ask' ? 'Messages wait for your approval.' : 'Messages send automatically.'}`} action={<button type="button" className="nx-btn ghost sm" onClick={() => go('followups')}>Edit →</button>}>
+          <div className="border-t border-line-subtle">
+            {cfg.sequences.map(s => (
+              <div key={s.id} className="flex items-center gap-3 py-3 border-b border-line-subtle last:border-0">
+                <div className="flex-1 min-w-0">
+                  <p className="m-0 text-[14px] font-medium text-ink">{s.name}</p>
+                  <p className="m-0 text-[12px] text-ink-3">{s.steps.length} steps · {Array.from(new Set(s.steps.map(x => x.channel))).join(', ')}</p>
+                </div>
+                <Switch on={s.enabled} onChange={v => setCfg(p => ({ ...p, sequences: p.sequences.map(x => (x.id === s.id ? { ...x, enabled: v } : x)) }))} label={`${s.name} enabled`} />
               </div>
             ))}
           </div>
-        </section>
+        </Card>
 
-        <section className="nx-panel nx-pad">
-          <div className="nx-sectionhead">
-            <div>
-              <h2>Human control & safeguards</h2>
-              <p>Automation must be observable and reversible.</p>
-            </div>
+        <Card title="Up next" sub="The next messages the agent has lined up." action={<button type="button" className="nx-btn ghost sm" onClick={() => go('activity')}>Open activity →</button>}>
+          <div className="border-t border-line-subtle">
+            {cfg.queue.length === 0 && <p className="text-[13px] text-ink-3 py-6 text-center m-0">Nothing is waiting for approval.</p>}
+            {cfg.queue.map(q => (
+              <div key={q.id} className="py-3 border-b border-line-subtle last:border-0">
+                <p className="m-0 text-[14px] text-ink"><strong>{q.lead}</strong> <span className="text-ink-3">· {q.kind} on {q.channel}</span></p>
+                <p className="m-0 mt-0.5 text-[12px] text-ink-3">{q.when} · waiting for approval</p>
+              </div>
+            ))}
           </div>
-          {safeguards.map(s => (
-            <div key={s.id} className="nx-kv">
-              <span>{s.label}</span>
-              <button
-                type="button"
-                role="switch"
-                aria-checked={s.on}
-                aria-label={s.label}
-                className={`nx-toggle ${s.on ? 'on' : ''}`}
-                onClick={() => setSafeguards(prev => prev.map(x => (x.id === s.id ? { ...x, on: !x.on } : x)))}
-              />
-            </div>
-          ))}
-          <div className="nx-split" />
-          <h3 className="font-display text-[14px] font-semibold text-ink m-0">Escalation conditions</h3>
-          <p className="text-[12px] text-ink-3 my-3">
-            Customer asks for a human · AI is uncertain · pricing exception · sensitive request
-          </p>
-          <button type="button" className="nx-btn sm" onClick={() => onNavigate('settings', 'ai-automation')}>
-            Edit rules →
-          </button>
-        </section>
+        </Card>
+      </div>
+    </div>
+  );
+}
+
+export default function AgentView({ onNavigate, onNotify }: AgentViewProps) {
+  const [cfg, setCfg] = useAgent();
+  const [tab, setTab] = useState<AgentTab>('overview');
+  const tabs: Array<{ id: AgentTab; label: string; count?: number }> = [
+    { id: 'overview', label: 'Overview' },
+    { id: 'tone', label: 'Tone and style' },
+    { id: 'channels', label: 'Channels' },
+    { id: 'followups', label: 'Follow-ups' },
+    { id: 'safeguards', label: 'Safeguards' },
+    { id: 'activity', label: 'Activity', count: cfg.queue.length || undefined },
+  ];
+  const props: TabProps = { cfg, setCfg, onNavigate, onNotify };
+
+  return (
+    <div className="w-full animate-fadeIn space-y-[18px] pb-12">
+      <PageHeader
+        compact
+        title="Engagement Agent"
+        subtitle="Set how the agent talks, where it sends and when it follows up."
+        actions={
+          <>
+            <label className="inline-flex items-center gap-2.5 text-[13px] text-ink-2">
+              {cfg.on ? 'Active' : 'Paused'}
+              <Switch on={cfg.on} onChange={v => { setCfg(p => ({ ...p, on: v })); onNotify?.(v ? 'Agent active' : 'Agent paused', v ? 'The agent is replying and following up again.' : 'New messages will wait for a person.'); }} label="Agent active" />
+            </label>
+            <button type="button" className="nx-btn primary" onClick={() => onNavigate('inbox', 'inbox')}>Test the agent →</button>
+          </>
+        }
+      />
+
+      <div className="flex items-center gap-7 border-b border-line-subtle overflow-x-auto" role="tablist" aria-label="Engagement agent sections">
+        {tabs.map(t => {
+          const on = tab === t.id;
+          return (
+            <button key={t.id} type="button" role="tab" id={`agent-tab-${t.id}`} aria-selected={on} aria-controls={`agent-panel-${t.id}`} onClick={() => setTab(t.id)}
+              className={`min-h-0! p-0! py-3! bg-transparent! border-0! rounded-none! border-b-2! text-[14px] cursor-pointer whitespace-nowrap flex items-center gap-1.5 transition-colors ${on ? 'border-b-brand! text-ink font-semibold' : 'border-b-transparent! text-ink-3 font-medium hover:text-ink'}`}>
+              {t.label}
+              {t.count !== undefined && <span className="text-xs tabular-nums font-normal text-warn">{t.count}</span>}
+            </button>
+          );
+        })}
+      </div>
+
+      <div role="tabpanel" id={`agent-panel-${tab}`} aria-labelledby={`agent-tab-${tab}`}>
+        {tab === 'overview' && <Overview {...props} go={setTab} />}
+        {tab === 'tone' && <ToneTab {...props} />}
+        {tab === 'channels' && <ChannelsTab {...props} />}
+        {tab === 'followups' && <FollowUpsTab {...props} />}
+        {tab === 'safeguards' && <SafeguardsTab {...props} />}
+        {tab === 'activity' && <ActivityTab {...props} />}
       </div>
     </div>
   );

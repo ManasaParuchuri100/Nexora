@@ -499,7 +499,7 @@ export default function NexoraApp({
 
             {/* Engagement Agent */}
             {activeCategory === 'agent' && (
-              <AgentView onNavigate={handleSelectNav} />
+              <AgentView onNavigate={handleSelectNav} onNotify={showToast} />
             )}
 
             {/* 4. CONTENT (Create, Schedule, Library) */}
