@@ -93,25 +93,25 @@ export const DEFAULT_AGENT: AgentConfig = {
   },
   sequences: [
     {
-      id: 'seq-silent', name: 'Lead goes quiet', trigger: 'A lead stops replying', anchor: 'after', enabled: true, approval: 'ask',
+      id: 'seq-silent', name: 'Re-engage inactive leads', trigger: 'Lead has not replied', anchor: 'after', enabled: true, approval: 'ask',
       steps: [
-        { id: 's1', value: 1, unit: 'days', channel: 'WhatsApp', goal: 'Friendly check-in' },
+        { id: 's1', value: 1, unit: 'days', channel: 'WhatsApp', goal: 'Check-in' },
         { id: 's2', value: 3, unit: 'days', channel: 'Email', goal: 'Share pricing and examples' },
-        { id: 's3', value: 7, unit: 'days', channel: 'WhatsApp', goal: 'Final nudge' },
+        { id: 's3', value: 7, unit: 'days', channel: 'WhatsApp', goal: 'Final follow-up' },
       ],
     },
     {
-      id: 'seq-quote', name: 'After a quote is sent', trigger: 'A quote or pricing sheet is sent', anchor: 'after', enabled: true, approval: 'ask',
+      id: 'seq-quote', name: 'Quote follow-up', trigger: 'Quote or pricing sheet sent', anchor: 'after', enabled: true, approval: 'ask',
       steps: [
-        { id: 'q1', value: 2, unit: 'days', channel: 'Email', goal: 'Ask if they have questions' },
-        { id: 'q2', value: 5, unit: 'days', channel: 'WhatsApp', goal: 'Offer a quick call' },
+        { id: 'q1', value: 2, unit: 'days', channel: 'Email', goal: 'Invite questions' },
+        { id: 'q2', value: 5, unit: 'days', channel: 'WhatsApp', goal: 'Offer a call' },
       ],
     },
     {
-      id: 'seq-call', name: 'Before a booked call', trigger: 'A call is booked', anchor: 'before', enabled: true, approval: 'auto',
+      id: 'seq-call', name: 'Call reminders', trigger: 'Call scheduled', anchor: 'before', enabled: true, approval: 'auto',
       steps: [
-        { id: 'c1', value: 1, unit: 'days', channel: 'WhatsApp', goal: 'Confirm the time' },
-        { id: 'c2', value: 1, unit: 'hours', channel: 'WhatsApp', goal: 'Send the joining link' },
+        { id: 'c1', value: 1, unit: 'days', channel: 'WhatsApp', goal: 'Confirm call time' },
+        { id: 'c2', value: 1, unit: 'hours', channel: 'WhatsApp', goal: 'Share joining link' },
       ],
     },
   ],
@@ -140,7 +140,7 @@ export const DEFAULT_AGENT: AgentConfig = {
 };
 
 export function useAgent() {
-  return usePersisted<AgentConfig>('nexora_agent_v1', DEFAULT_AGENT);
+  return usePersisted<AgentConfig>('nexora_agent_v2', DEFAULT_AGENT);
 }
 
 /** Channels as connected in Settings. Read-only here. */
@@ -212,4 +212,4 @@ export function composePreview(cfg: Pick<AgentConfig, 'tone' | 'formality' | 'le
   return `${hello}\n${body}`;
 }
 
-export const GOALS = ['Friendly check-in', 'Share pricing and examples', 'Ask if they have questions', 'Offer a quick call', 'Final nudge', 'Confirm the time', 'Send the joining link'];
+export const GOALS = ['Check-in', 'Share pricing and examples', 'Invite questions', 'Offer a call', 'Final follow-up', 'Confirm call time', 'Share joining link'];

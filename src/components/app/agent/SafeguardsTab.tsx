@@ -11,7 +11,7 @@ const RESPONSIBILITIES: Array<{ title: string; detail: string; review?: boolean 
 export default function SafeguardsTab({ cfg, setCfg, onNavigate }: TabProps) {
   return (
     <div className="nx-grid nx-two">
-      <Card title="What the agent does" sub="The agent focuses on reliable lead engagement.">
+      <Card title="Agent responsibilities" sub="The scope of the agent's automated activity.">
         <div className="border-t border-line">
           {RESPONSIBILITIES.map((r, i) => (
             <div key={r.title} className="nx-row">
@@ -26,7 +26,7 @@ export default function SafeguardsTab({ cfg, setCfg, onNavigate }: TabProps) {
         </div>
       </Card>
 
-      <Card title="Human control and safeguards" sub="Automation must be observable and reversible.">
+      <Card title="Oversight and safeguards" sub="Automation remains visible and reversible.">
         {cfg.safeguards.map(s => (
           <div key={s.id} className="nx-kv">
             <span>{s.label}</span>
@@ -34,12 +34,12 @@ export default function SafeguardsTab({ cfg, setCfg, onNavigate }: TabProps) {
           </div>
         ))}
         <div className="nx-split" />
-        <h3 className="font-display text-[14px] font-semibold text-ink m-0">Opt-outs and consent</h3>
-        <p className="text-[13px] text-ink-3 my-2">The agent stops messaging anyone who writes STOP, UNSUBSCRIBE or asks not to be contacted. This is always on.</p>
+        <h3 className="font-display text-[14px] font-semibold text-ink m-0">Consent and opt-outs</h3>
+        <p className="text-[13px] text-ink-3 my-2">The agent stops contacting anyone who replies STOP or UNSUBSCRIBE, or asks not to be contacted. This setting is always on.</p>
         <div className="nx-split" />
-        <h3 className="font-display text-[14px] font-semibold text-ink m-0">Escalation conditions</h3>
+        <h3 className="font-display text-[14px] font-semibold text-ink m-0">Escalation rules</h3>
         <p className="text-[13px] text-ink-3 my-2">Customer asks for a human · AI is uncertain · pricing exception · sensitive request</p>
-        <button type="button" className="nx-btn sm" onClick={() => onNavigate('settings', 'ai-automation')}>Edit rules →</button>
+        <button type="button" className="nx-btn sm" onClick={() => onNavigate('settings', 'ai-automation')}>Edit escalation rules →</button>
       </Card>
     </div>
   );

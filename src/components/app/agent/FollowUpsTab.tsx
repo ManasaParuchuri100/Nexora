@@ -12,34 +12,34 @@ export default function FollowUpsTab({ cfg, setCfg, onNotify }: TabProps) {
   const addStep = (s: Sequence) => {
     if (s.steps.length >= 6) return;
     const last = s.steps[s.steps.length - 1];
-    upSeq(s.id, { steps: [...s.steps, { id: uid(), value: (last?.value ?? 1) + 2, unit: last?.unit ?? 'days', channel: last?.channel ?? 'WhatsApp', goal: 'Friendly check-in' }] });
+    upSeq(s.id, { steps: [...s.steps, { id: uid(), value: (last?.value ?? 1) + 2, unit: last?.unit ?? 'days', channel: last?.channel ?? 'WhatsApp', goal: 'Check-in' }] });
   };
   const removeStep = (s: Sequence, stepId: string) => upSeq(s.id, { steps: s.steps.filter(x => x.id !== stepId) });
 
   return (
     <div className="grid gap-[16px]">
-      <Card title="Follow-up rules" sub="Applies to every sequence below.">
+      <Card title="Automation rules" sub="Apply to all sequences below.">
         <div className="nx-create grid gap-x-10 gap-y-2 md:grid-cols-3">
           <div className="nx-field">
-            <label>Before sending</label>
+            <label>Approval</label>
             <div className="flex flex-wrap gap-[7px]" role="group" aria-label="Before sending">
-              {([['ask', 'Ask me first'], ['auto', 'Send automatically']] as const).map(([v, l]) => (
+              {([['ask', 'Require approval'], ['auto', 'Send automatically']] as const).map(([v, l]) => (
                 <button key={v} type="button" aria-pressed={cfg.approvalDefault === v} className={`nx-chip ${cfg.approvalDefault === v ? 'active' : ''}`} onClick={() => patch({ approvalDefault: v })}>{l}</button>
               ))}
             </div>
-            <p className="text-[12px] text-ink-3 mt-2 mb-0">Sequences can override this below.</p>
+            <p className="text-[12px] text-ink-3 mt-2 mb-0">Each sequence can override this setting.</p>
           </div>
           <div className="nx-field">
-            <label>Only send between</label>
+            <label>Sending window</label>
             <div className="flex items-center gap-2">
               <input type="time" value={cfg.workStart} onChange={e => patch({ workStart: e.target.value })} aria-label="Sending window start" />
               <span className="text-ink-3 text-[13px]">and</span>
               <input type="time" value={cfg.workEnd} onChange={e => patch({ workEnd: e.target.value })} aria-label="Sending window end" />
             </div>
-            <p className="text-[12px] text-ink-3 mt-2 mb-0">In the lead's local time.</p>
+            <p className="text-[12px] text-ink-3 mt-2 mb-0">Based on the lead's local time.</p>
           </div>
           <div className="nx-field">
-            <label>Most messages per lead each week</label>
+            <label>Weekly limit per lead</label>
             <select value={cfg.maxPerWeek} onChange={e => patch({ maxPerWeek: Number(e.target.value) })} aria-label="Most messages per lead each week">
               {[1, 2, 3, 4, 5, 7].map(n => <option key={n} value={n}>{n} {n === 1 ? 'message' : 'messages'}</option>)}
             </select>
@@ -53,16 +53,16 @@ export default function FollowUpsTab({ cfg, setCfg, onNotify }: TabProps) {
           <div className="flex flex-wrap items-center gap-x-4 gap-y-3 px-6 py-5 border-b border-line-subtle">
             <div className="flex-1 min-w-[220px]">
               <p className="m-0 text-[16px] font-semibold text-ink">{s.name}</p>
-              <p className="m-0 text-[13px] text-ink-3 mt-0.5">Starts when: {s.trigger}</p>
+              <p className="m-0 text-[13px] text-ink-3 mt-0.5">Trigger: {s.trigger}</p>
             </div>
             <label className="flex items-center gap-2 text-[13px] text-ink-3">
-              Messages
+              Delivery
               <select value={s.approval} onChange={e => upSeq(s.id, { approval: e.target.value as any })} aria-label={`${s.name} approval`} className="bg-transparent! border-0! w-auto! text-ink font-medium text-[13px] min-h-0! h-8 pl-1 pr-2 cursor-pointer">
-                <option value="ask">need my approval</option>
+                <option value="ask">require approval</option>
                 <option value="auto">send automatically</option>
               </select>
             </label>
-            <Switch on={s.enabled} onChange={v => { upSeq(s.id, { enabled: v }); onNotify?.(v ? 'Sequence on' : 'Sequence off', `${s.name} is ${v ? 'running' : 'paused'}.`); }} label={`${s.name} enabled`} />
+            <Switch on={s.enabled} onChange={v => { upSeq(s.id, { enabled: v }); onNotify?.(v ? 'Sequence activated' : 'Sequence paused', `${s.name} is now ${v ? 'active' : 'paused'}.`); }} label={`${s.name} enabled`} />
           </div>
 
           <ol className="list-none m-0 p-0 px-6 py-2">
@@ -75,9 +75,9 @@ export default function FollowUpsTab({ cfg, setCfg, onNotify }: TabProps) {
                     <option value="hours">hours</option>
                     <option value="days">days</option>
                   </select>
-                  <span className="text-[13px] text-ink-3">{s.anchor === 'after' ? 'later' : 'before the call'}</span>
+                  <span className="text-[13px] text-ink-3">{s.anchor === 'after' ? 'after' : 'before the call'}</span>
                 </div>
-                <span className="text-[13px] text-ink-3">on</span>
+                <span className="text-[13px] text-ink-3">via</span>
                 <select value={st.channel} onChange={e => upStep(s.id, st.id, { channel: e.target.value as MessageChannel })} aria-label={`Step ${i + 1} channel`} className="w-auto">
                   {MESSAGE_CHANNELS.map(c => <option key={c}>{c}</option>)}
                 </select>
@@ -89,8 +89,8 @@ export default function FollowUpsTab({ cfg, setCfg, onNotify }: TabProps) {
             ))}
           </ol>
           <div className="px-6 pb-5 pt-1">
-            <button type="button" className="nx-btn ghost sm" onClick={() => addStep(s)} disabled={s.steps.length >= 6}>+ Add a step</button>
-            {s.steps.length >= 6 && <span className="text-[12px] text-ink-3 ml-2">Up to 6 steps</span>}
+            <button type="button" className="nx-btn ghost sm" onClick={() => addStep(s)} disabled={s.steps.length >= 6}>Add step</button>
+            {s.steps.length >= 6 && <span className="text-[12px] text-ink-3 ml-2">Maximum 6 steps</span>}
           </div>
         </section>
       ))}

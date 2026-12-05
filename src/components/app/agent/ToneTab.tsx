@@ -3,7 +3,7 @@ import { Choice, Card, Switch, TabProps } from './shared';
 import { Emoji, Formality, Length, MESSAGE_CHANNELS, MessageChannel, Scenario, TONES, Tone, composePreview } from './agentData';
 
 const SCENARIOS: Array<{ id: Scenario; label: string }> = [
-  { id: 'first', label: 'First reply' },
+  { id: 'first', label: 'Initial response' },
   { id: 'followup', label: 'Follow-up' },
   { id: 'reminder', label: 'Call reminder' },
 ];
@@ -16,7 +16,7 @@ export default function ToneTab({ cfg, setCfg, onNotify }: TabProps) {
 
   return (
     <div className="nx-create grid gap-[16px] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] items-start">
-      <Card title="How the agent sounds" sub="These settings apply to every reply and follow-up, on every channel.">
+      <Card title="Communication style" sub="Applied to every reply and follow-up across all channels.">
         <div className="nx-field">
           <label>Tone</label>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5" role="group" aria-label="Tone">
@@ -42,30 +42,30 @@ export default function ToneTab({ cfg, setCfg, onNotify }: TabProps) {
         <Choice<Emoji> label="Emoji" options={['None', 'Light', 'Often']} value={cfg.emoji} onChange={v => patch({ emoji: v })} />
 
         <div className="nx-field">
-          <label>Signs off as</label>
+          <label>Email signature</label>
           <input value={cfg.signOff} onChange={e => patch({ signOff: e.target.value })} placeholder="e.g. Maya from Acme Studio" />
-          <p className="text-[12px] text-ink-3 mt-1.5 mb-0">Used at the end of emails. Chat messages stay short and skip the sign-off.</p>
+          <p className="text-[12px] text-ink-3 mt-1.5 mb-0">Appended to the end of emails. Chat messages remain concise and omit the signature.</p>
         </div>
 
         <div className="nx-field">
-          <label>Your own rules <span>· always and never</span></label>
-          <textarea rows={4} value={cfg.instructions} onChange={e => patch({ instructions: e.target.value })} placeholder="e.g. Never promise a discount. Always offer a call after pricing." />
-          <p className="text-[12px] text-ink-3 mt-1.5 mb-0">One rule per line. The agent follows these before anything else.</p>
+          <label>Custom instructions</label>
+          <textarea rows={4} value={cfg.instructions} onChange={e => patch({ instructions: e.target.value })} placeholder="e.g. Do not offer discounts. Escalate pricing exceptions to the team." />
+          <p className="text-[12px] text-ink-3 mt-1.5 mb-0">Add one instruction per line. The agent applies these before any other setting.</p>
         </div>
 
         <div className="flex items-center justify-between gap-4 py-2">
           <div>
-            <p className="m-0 text-[14px] font-medium text-ink">Reply in the customer's language</p>
-            <p className="m-0 text-[12px] text-ink-3">If someone writes in Hindi, the agent answers in Hindi.</p>
+            <p className="m-0 text-[14px] font-medium text-ink">Match the customer's language</p>
+            <p className="m-0 text-[12px] text-ink-3">Responds in the language the customer writes in.</p>
           </div>
-          <Switch on={cfg.matchLanguage} onChange={v => patch({ matchLanguage: v })} label="Reply in the customer's language" />
+          <Switch on={cfg.matchLanguage} onChange={v => patch({ matchLanguage: v })} label="Match the customer's language" />
         </div>
         <div className="flex justify-end pt-2">
-          <button type="button" className="nx-btn primary" onClick={() => onNotify?.('Tone saved', `The agent now sounds ${cfg.tone.toLowerCase()} and ${cfg.formality.toLowerCase()}.`)}>Save tone</button>
+          <button type="button" className="nx-btn primary" onClick={() => onNotify?.('Communication style saved', `Tone: ${cfg.tone}. Formality: ${cfg.formality}.`)}>Save changes</button>
         </div>
       </Card>
 
-      <Card title="Live preview" sub="A sample message with your current settings." className="lg:sticky lg:top-[88px]">
+      <Card title="Message preview" sub="A sample message based on the current settings." className="lg:sticky lg:top-[88px]">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-line-subtle mb-4" role="tablist" aria-label="Message type">
           {SCENARIOS.map(s => (
             <button key={s.id} type="button" role="tab" aria-selected={scenario === s.id} onClick={() => setScenario(s.id)}
@@ -75,7 +75,7 @@ export default function ToneTab({ cfg, setCfg, onNotify }: TabProps) {
           ))}
         </div>
         <div className="flex items-center gap-2 mb-3 text-[13px] text-ink-3">
-          Sent on
+          Channel
           <select value={channel} onChange={e => setChannel(e.target.value as MessageChannel)} aria-label="Preview channel" className="bg-transparent! border-0! w-auto! text-ink font-medium text-[13px] min-h-0! h-8 pl-1 pr-2 cursor-pointer">
             {MESSAGE_CHANNELS.map(c => <option key={c}>{c}</option>)}
           </select>
@@ -83,7 +83,7 @@ export default function ToneTab({ cfg, setCfg, onNotify }: TabProps) {
         <div className={`rounded-[12px] p-4 text-[14px] leading-[1.65] text-ink whitespace-pre-wrap ${channel === 'Email' ? 'bg-surface-raised border border-line-subtle' : 'bg-brand-soft'}`}>
           {text}
         </div>
-        <p className="text-[12px] text-ink-3 mt-3 mb-0">Sample for a lead named {`Rahul`}. Real messages use the lead's name, history and your approved knowledge.</p>
+        <p className="text-[12px] text-ink-3 mt-3 mb-0">Illustrative message. Live messages use the lead's name, conversation history and approved knowledge.</p>
       </Card>
     </div>
   );

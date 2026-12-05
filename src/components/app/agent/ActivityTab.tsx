@@ -25,7 +25,7 @@ export default function ActivityTab({ cfg, setCfg, onNotify }: TabProps) {
 
   return (
     <div className="grid gap-[16px]">
-      <Card title="Waiting for your approval" sub={cfg.queue.length ? 'The agent will not send these until you approve them.' : 'Nothing is waiting. Messages that need approval appear here.'}>
+      <Card title="Pending approval" sub={cfg.queue.length ? 'Messages are held until you approve them.' : 'No messages are pending approval.'}>
         {cfg.queue.length > 0 && (
           <div className="border-t border-line-subtle">
             {cfg.queue.map(q => (
@@ -59,7 +59,7 @@ export default function ActivityTab({ cfg, setCfg, onNotify }: TabProps) {
         )}
       </Card>
 
-      <Card title="Message log" sub="Everything the agent has sent, newest first.">
+      <Card title="Delivery log" sub="All messages sent by the agent, most recent first.">
         <div className="flex flex-wrap items-center gap-6 border-b border-line-subtle" role="tablist" aria-label="Filter messages">
           {filters.map(f => (
             <button key={f} type="button" role="tab" aria-selected={filter === f} onClick={() => setFilter(f)}

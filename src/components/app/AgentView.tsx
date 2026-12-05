@@ -34,7 +34,7 @@ function Overview({ cfg, setCfg, onNavigate, go }: TabProps & { go: (t: AgentTab
     { label: 'Reply rate', value: '42%', delta: '↑ 5 points vs last week', tone: '', onClick: () => go('activity') },
     { label: 'AI-handled conversations', value: `${aiShare}%`, delta: `${aiHandling} in autopilot right now`, tone: '', onClick: () => onNavigate('inbox', 'inbox') },
     { label: 'Human handoffs', value: String(needsYou), delta: `${paused} paused by AI`, tone: needsYou > 0 ? 'warn' : '', onClick: () => onNavigate('inbox', 'waiting-human') },
-    { label: 'Waiting for approval', value: String(cfg.queue.length), delta: cfg.queue.length ? 'Review before they send' : 'All clear', tone: cfg.queue.length ? 'warn' : '', onClick: () => go('activity') },
+    { label: 'Pending approval', value: String(cfg.queue.length), delta: cfg.queue.length ? 'Review before delivery' : 'No messages pending', tone: cfg.queue.length ? 'warn' : '', onClick: () => go('activity') },
   ];
 
   return (
@@ -43,11 +43,11 @@ function Overview({ cfg, setCfg, onNavigate, go }: TabProps & { go: (t: AgentTab
       <section className="nx-panel flex flex-wrap items-center gap-x-6 gap-y-3 px-6 py-5">
         <span className={`w-3 h-3 rounded-full shrink-0 ${cfg.on ? 'bg-ok' : 'bg-ink-3'}`} aria-hidden="true" />
         <div className="flex-1 min-w-[240px]">
-          <p className="m-0 text-[16px] font-semibold text-ink">{cfg.on ? 'The agent is active' : 'The agent is paused'}</p>
+          <p className="m-0 text-[16px] font-semibold text-ink">{cfg.on ? 'Agent status: Active' : 'Agent status: Paused'}</p>
           <p className="m-0 mt-0.5 text-[13px] text-ink-3">
             {cfg.on
-              ? `Replying and following up on ${live.length ? live.join(', ') : 'no channels yet'}, in a ${cfg.tone.toLowerCase()} tone.`
-              : 'New messages wait for a person. No follow-ups are sent.'}
+              ? `Responding and following up on ${live.length ? live.join(', ') : 'no channels yet'} in a ${cfg.tone.toLowerCase()} tone.`
+              : 'Inbound messages are routed to your team. No automated follow-ups are sent.'}
           </p>
         </div>
       </section>
@@ -63,12 +63,12 @@ function Overview({ cfg, setCfg, onNavigate, go }: TabProps & { go: (t: AgentTab
       </div>
 
       <div className="grid gap-[16px] lg:grid-cols-2">
-        <Card title="How it talks" sub={`${cfg.tone} · ${cfg.formality} · ${cfg.length} messages · emoji ${cfg.emoji.toLowerCase()}`} action={<button type="button" className="nx-btn ghost sm" onClick={() => go('tone')}>Edit tone →</button>}>
-          <p className="text-[12px] text-ink-3 m-0 mb-2">Sample follow-up</p>
+        <Card title="Communication style" sub={`${cfg.tone} tone · ${cfg.formality} · ${cfg.length} messages · emoji ${cfg.emoji.toLowerCase()}`} action={<button type="button" className="nx-btn ghost sm" onClick={() => go('tone')}>Edit style →</button>}>
+          <p className="text-[12px] text-ink-3 m-0 mb-2">Sample message</p>
           <div className="rounded-[12px] bg-brand-soft p-4 text-[14px] leading-[1.65] text-ink whitespace-pre-wrap">{sample}</div>
           {cfg.instructions.trim() && (
             <>
-              <p className="text-[12px] text-ink-3 mt-4 mb-1.5">Your rules</p>
+              <p className="text-[12px] text-ink-3 mt-4 mb-1.5">Custom instructions</p>
               <ul className="m-0 pl-4 list-disc text-[13px] text-ink-2 space-y-0.5">
                 {cfg.instructions.split('\n').filter(Boolean).slice(0, 3).map((r, i) => <li key={i}>{r}</li>)}
               </ul>
@@ -76,7 +76,7 @@ function Overview({ cfg, setCfg, onNavigate, go }: TabProps & { go: (t: AgentTab
           )}
         </Card>
 
-        <Card title="Where it sends" sub={live.length ? `${live.length} channel${live.length === 1 ? '' : 's'} on` : 'No channel is on yet'} action={<button type="button" className="nx-btn ghost sm" onClick={() => go('channels')}>Manage →</button>}>
+        <Card title="Delivery channels" sub={live.length ? `${live.length} active channel${live.length === 1 ? '' : 's'}` : 'No active channels'} action={<button type="button" className="nx-btn ghost sm" onClick={() => go('channels')}>Manage →</button>}>
           <div className="border-t border-line-subtle">
             {MESSAGE_CHANNELS.map(c => {
               const meta = info(c);
@@ -88,7 +88,7 @@ function Overview({ cfg, setCfg, onNavigate, go }: TabProps & { go: (t: AgentTab
                     <p className="m-0 text-[14px] font-medium text-ink">{c}</p>
                     <p className="m-0 text-[12px] text-ink-3 truncate">{meta.status === 'Connected' ? meta.handle : meta.status}</p>
                   </div>
-                  <span className={`text-[13px] ${on ? 'text-ok font-medium' : 'text-ink-3'}`}>{on ? 'Sending' : meta.status === 'Connected' ? 'Off' : 'Not set up'}</span>
+                  <span className={`text-[13px] ${on ? 'text-ok font-medium' : 'text-ink-3'}`}>{on ? 'Active' : meta.status === 'Connected' ? 'Inactive' : 'Not connected'}</span>
                 </div>
               );
             })}
@@ -97,7 +97,7 @@ function Overview({ cfg, setCfg, onNavigate, go }: TabProps & { go: (t: AgentTab
       </div>
 
       <div className="grid gap-[16px] lg:grid-cols-2">
-        <Card title="Follow-up sequences" sub={`${activeSeqs.length} of ${cfg.sequences.length} running. ${cfg.approvalDefault === 'ask' ? 'Messages wait for your approval.' : 'Messages send automatically.'}`} action={<button type="button" className="nx-btn ghost sm" onClick={() => go('followups')}>Edit →</button>}>
+        <Card title="Automated sequences" sub={`${activeSeqs.length} of ${cfg.sequences.length} active · ${cfg.approvalDefault === 'ask' ? 'Approval required before sending' : 'Sent automatically'}`} action={<button type="button" className="nx-btn ghost sm" onClick={() => go('followups')}>Edit →</button>}>
           <div className="border-t border-line-subtle">
             {cfg.sequences.map(s => (
               <div key={s.id} className="flex items-center gap-3 py-3 border-b border-line-subtle last:border-0">
@@ -111,13 +111,13 @@ function Overview({ cfg, setCfg, onNavigate, go }: TabProps & { go: (t: AgentTab
           </div>
         </Card>
 
-        <Card title="Up next" sub="The next messages the agent has lined up." action={<button type="button" className="nx-btn ghost sm" onClick={() => go('activity')}>Open activity →</button>}>
+        <Card title="Scheduled messages" sub="Messages queued for delivery." action={<button type="button" className="nx-btn ghost sm" onClick={() => go('activity')}>View activity →</button>}>
           <div className="border-t border-line-subtle">
-            {cfg.queue.length === 0 && <p className="text-[13px] text-ink-3 py-6 text-center m-0">Nothing is waiting for approval.</p>}
+            {cfg.queue.length === 0 && <p className="text-[13px] text-ink-3 py-6 text-center m-0">No messages are pending approval.</p>}
             {cfg.queue.map(q => (
               <div key={q.id} className="py-3 border-b border-line-subtle last:border-0">
                 <p className="m-0 text-[14px] text-ink"><strong>{q.lead}</strong> <span className="text-ink-3">· {q.kind} on {q.channel}</span></p>
-                <p className="m-0 mt-0.5 text-[12px] text-ink-3">{q.when} · waiting for approval</p>
+                <p className="m-0 mt-0.5 text-[12px] text-ink-3">{q.when} · pending approval</p>
               </div>
             ))}
           </div>
@@ -132,10 +132,10 @@ export default function AgentView({ onNavigate, onNotify }: AgentViewProps) {
   const [tab, setTab] = useState<AgentTab>('overview');
   const tabs: Array<{ id: AgentTab; label: string; count?: number }> = [
     { id: 'overview', label: 'Overview' },
-    { id: 'tone', label: 'Tone and style' },
+    { id: 'tone', label: 'Communication style' },
     { id: 'channels', label: 'Channels' },
-    { id: 'followups', label: 'Follow-ups' },
-    { id: 'safeguards', label: 'Safeguards' },
+    { id: 'followups', label: 'Automation' },
+    { id: 'safeguards', label: 'Controls' },
     { id: 'activity', label: 'Activity', count: cfg.queue.length || undefined },
   ];
   const props: TabProps = { cfg, setCfg, onNavigate, onNotify };
@@ -145,14 +145,14 @@ export default function AgentView({ onNavigate, onNotify }: AgentViewProps) {
       <PageHeader
         compact
         title="Engagement Agent"
-        subtitle="Set how the agent talks, where it sends and when it follows up."
+        subtitle="Configure communication style, delivery channels and follow-up automation."
         actions={
           <>
             <label className="inline-flex items-center gap-2.5 text-[13px] text-ink-2">
               {cfg.on ? 'Active' : 'Paused'}
-              <Switch on={cfg.on} onChange={v => { setCfg(p => ({ ...p, on: v })); onNotify?.(v ? 'Agent active' : 'Agent paused', v ? 'The agent is replying and following up again.' : 'New messages will wait for a person.'); }} label="Agent active" />
+              <Switch on={cfg.on} onChange={v => { setCfg(p => ({ ...p, on: v })); onNotify?.(v ? 'Agent active' : 'Agent paused', v ? 'The agent is responding and following up again.' : 'Inbound messages will be routed to your team.'); }} label="Agent active" />
             </label>
-            <button type="button" className="nx-btn primary" onClick={() => onNavigate('inbox', 'inbox')}>Test the agent →</button>
+            <button type="button" className="nx-btn primary" onClick={() => onNavigate('inbox', 'inbox')}>Test in inbox →</button>
           </>
         }
       />
