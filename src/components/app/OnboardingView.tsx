@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { NavCategory, SubCategory } from '../../types';
 import { Badge, PageHeader } from '../ui';
 import { SetupItem, SetupStatus, getSetupStatus, setActivated } from '../../data/setup';
-import CompetitorTracking from './onboarding/CompetitorTracking';
+import CompetitorTracking, { useCompetitors, useCompetitorTracking } from './onboarding/CompetitorTracking';
 
 interface Props {
   isFirstRun?: boolean;
@@ -22,6 +22,9 @@ const ACTION: Record<SetupItem['id'], { label: string; go?: [NavCategory, SubCat
 export default function OnboardingView({ isFirstRun = false, onNavigateTo, onStartSetup, onNotify }: Props) {
   // Read fresh on every render: it is cheap, and it picks up changes made in guided setup or Settings.
   const [, setVersion] = useState(0);
+  const [competitorOpen, setCompetitorOpen] = useState(false);
+  const [competitors, setCompetitors] = useCompetitors();
+  const [tracking, setTracking] = useCompetitorTracking();
   const status: SetupStatus = getSetupStatus(isFirstRun);
   const allReady = status.items.slice(0, 4).every(i => i.done);
   const pct = Math.round((status.done / status.total) * 100);
@@ -37,6 +40,22 @@ export default function OnboardingView({ isFirstRun = false, onNavigateTo, onSta
     onNotify?.('Nexora paused', 'The AI stopped replying. Customers wait for a person.');
   };
 
+  // Tracking needs at least one page, so it switches off when the list is emptied.
+  React.useEffect(() => { if (tracking && competitors.length === 0) setTracking(false); }, [tracking, competitors.length]);
+
+  const toggleTracking = () => {
+    if (tracking) {
+      setTracking(false);
+      onNotify?.('Competitor tracking off', 'Your competitor list is kept. Turn tracking back on at any time.');
+    } else if (competitors.length === 0) {
+      setCompetitorOpen(true);
+      onNotify?.('Add a competitor first', 'Pick at least one page to track, then activate tracking.');
+    } else {
+      setTracking(true);
+      onNotify?.('Competitor tracking on', `Tracking ${competitors.length} ${competitors.length === 1 ? 'competitor' : 'competitors'}.`);
+    }
+  };
+
   return (
     <div className="w-full animate-fadeIn space-y-[16px] pb-12">
       <PageHeader
@@ -50,7 +69,7 @@ export default function OnboardingView({ isFirstRun = false, onNavigateTo, onSta
         }
       />
 
-      <CompetitorTracking onNotify={onNotify} />
+      <CompetitorTracking open={competitorOpen} setOpen={setCompetitorOpen} list={competitors} setList={setCompetitors} onNotify={onNotify} />
 
       <div className="grid gap-[16px] lg:grid-cols-[minmax(0,1fr)_300px] items-start">
         <section className="nx-panel nx-pad">
@@ -68,7 +87,8 @@ export default function OnboardingView({ isFirstRun = false, onNavigateTo, onSta
               const action = ACTION[item.id];
               const isReady = item.id === 'ready';
               return (
-                <div key={item.id} className="nx-row">
+                <React.Fragment key={item.id}>
+                <div className="nx-row">
                   <span className={`nx-alerticon ${item.done ? 'green' : 'muted'}`} aria-hidden="true">{item.done ? '✓' : i + 1}</span>
                   <div className="flex-1 min-w-0">
                     <strong>{item.label}</strong>
@@ -90,6 +110,26 @@ export default function OnboardingView({ isFirstRun = false, onNavigateTo, onSta
                     </button>
                   )}
                 </div>
+                {item.id === 'channels' && (
+                  <div className="nx-row" data-testid="competitor-row">
+                    <span className={`nx-alerticon ${tracking ? 'green' : 'muted'}`} aria-hidden="true">{tracking ? '✓' : '+'}</span>
+                    <div className="flex-1 min-w-0">
+                      <strong>Competitor tracking <span className="text-[12px] font-normal text-ink-3 ml-1">Optional</span></strong>
+                      <p>
+                        {tracking
+                          ? `Active. Benchmarking ${competitors.length} ${competitors.length === 1 ? 'competitor' : 'competitors'}.`
+                          : competitors.length
+                          ? `Off. ${competitors.length} ${competitors.length === 1 ? 'competitor is' : 'competitors are'} saved.`
+                          : 'Compare your followers and post performance with competitors.'}
+                      </p>
+                    </div>
+                    <button type="button" className="nx-btn sm ghost" onClick={() => setCompetitorOpen(true)}>{competitors.length ? 'Edit' : 'Add'}</button>
+                    <button type="button" className={`nx-btn sm ${tracking ? '' : 'primary'}`} onClick={toggleTracking} aria-pressed={tracking}>
+                      {tracking ? 'Deactivate' : 'Activate'}
+                    </button>
+                  </div>
+                )}
+                </React.Fragment>
               );
             })}
           </div>

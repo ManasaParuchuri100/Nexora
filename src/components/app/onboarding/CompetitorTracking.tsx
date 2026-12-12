@@ -28,10 +28,13 @@ export function useCompetitors() {
 }
 
 /** The dismissible "Add a competitor" prompt, and the dialog it opens. */
-export default function CompetitorTracking({ onNotify }: { onNotify?: (title: string, desc: string) => void }) {
-  const [list, setList] = useCompetitors();
+/** Whether competitor tracking is switched on. Separate from the list, so it can be paused without losing it. */
+export function useCompetitorTracking() {
+  return usePersisted<boolean>('nexora_competitor_tracking_v1', false);
+}
+
+export default function CompetitorTracking({ open, setOpen, list, setList, onNotify }: { open: boolean; setOpen: (v: boolean) => void; list: Competitor[]; setList: (next: Competitor[] | ((prev: Competitor[]) => Competitor[])) => void; onNotify?: (title: string, desc: string) => void }) {
   const [dismissed, setDismissed] = usePersisted<boolean>('nexora_competitor_prompt_dismissed_v1', false);
-  const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
 
   const added = new Set(list.map(c => c.name.toLowerCase()));
