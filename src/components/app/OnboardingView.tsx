@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { NavCategory, SubCategory } from '../../types';
 import { Badge, PageHeader } from '../ui';
 import { SetupItem, SetupStatus, getSetupStatus, setActivated } from '../../data/setup';
+import CompetitorTracking from './onboarding/CompetitorTracking';
 
 interface Props {
   isFirstRun?: boolean;
@@ -48,6 +49,8 @@ export default function OnboardingView({ isFirstRun = false, onNavigateTo, onSta
           </button>
         }
       />
+
+      <CompetitorTracking onNotify={onNotify} />
 
       <div className="grid gap-[16px] lg:grid-cols-[minmax(0,1fr)_300px] items-start">
         <section className="nx-panel nx-pad">
