@@ -120,7 +120,7 @@ export default function OnboardingView({ isFirstRun = false, onNavigateTo, onSta
                           ? `Active. Benchmarking ${competitors.length} ${competitors.length === 1 ? 'competitor' : 'competitors'}.`
                           : competitors.length
                           ? `Off. ${competitors.length} ${competitors.length === 1 ? 'competitor is' : 'competitors are'} saved.`
-                          : 'Compare your followers and post performance with competitors.'}
+                          : 'Track your follower and post performance against your competitors.'}
                       </p>
                     </div>
                     <button type="button" className="nx-btn sm ghost" onClick={() => setCompetitorOpen(true)}>{competitors.length ? 'Edit' : 'Add'}</button>

@@ -27,14 +27,13 @@ export function useCompetitors() {
   return usePersisted<Competitor[]>('nexora_competitors_v1', []);
 }
 
-/** The dismissible "Add a competitor" prompt, and the dialog it opens. */
+/** The "Edit competitors" dialog. It is opened from the Competitor tracking row in the setup checklist. */
 /** Whether competitor tracking is switched on. Separate from the list, so it can be paused without losing it. */
 export function useCompetitorTracking() {
   return usePersisted<boolean>('nexora_competitor_tracking_v1', false);
 }
 
 export default function CompetitorTracking({ open, setOpen, list, setList, onNotify }: { open: boolean; setOpen: (v: boolean) => void; list: Competitor[]; setList: (next: Competitor[] | ((prev: Competitor[]) => Competitor[])) => void; onNotify?: (title: string, desc: string) => void }) {
-  const [dismissed, setDismissed] = usePersisted<boolean>('nexora_competitor_prompt_dismissed_v1', false);
   const [query, setQuery] = useState('');
 
   const added = new Set(list.map(c => c.name.toLowerCase()));
@@ -56,27 +55,6 @@ export default function CompetitorTracking({ open, setOpen, list, setList, onNot
 
   return (
     <>
-      {(!dismissed || list.length > 0) && (
-        <section className="nx-panel flex items-start justify-between gap-4 px-6 py-4" aria-label="Competitor tracking">
-          <div className="min-w-0">
-            <h2 className="font-display text-[16px] font-semibold text-ink m-0">{list.length ? 'Competitors' : 'Add a competitor'}</h2>
-            <p className="text-[14px] text-ink-2 mt-1 mb-0">
-              {list.length
-                ? `Tracking ${list.length} ${list.length === 1 ? 'page' : 'pages'}: ${list.slice(0, 3).map(c => c.name).join(', ')}${list.length > 3 ? ` and ${list.length - 3} more` : ''}. `
-                : 'Track your follower and post performance against your competitors. '}
-              <button type="button" onClick={() => setOpen(true)} className="min-h-0! p-0! bg-transparent! border-0! text-brand font-semibold hover:underline cursor-pointer">
-                {list.length ? 'Edit' : 'Add'}
-              </button>
-            </p>
-          </div>
-          {list.length === 0 && (
-            <button type="button" aria-label="Dismiss" onClick={() => setDismissed(true)} className="min-h-0! p-1.5 rounded-lg text-ink-3 hover:text-ink hover:bg-surface-hover cursor-pointer shrink-0">
-              <X className="w-5 h-5" />
-            </button>
-          )}
-        </section>
-      )}
-
       {open && (
         <NxModal
           title="Edit competitors"
