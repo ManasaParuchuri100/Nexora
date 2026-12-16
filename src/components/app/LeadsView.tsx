@@ -884,7 +884,7 @@ export default function LeadsView({
                   id: 'Hot', 
                   label: (
                     <span className="inline-flex items-center gap-1">
-                      <Flame className="w-3.5 h-3.5 text-hot" />
+                      <Flame className="w-3.5 h-3.5 text-brand" />
                       Hot
                     </span>
                   ), 
@@ -1475,7 +1475,7 @@ export default function LeadsView({
                         <button
                           type="button"
                           onClick={() => handleSort('lead')}
-                          className="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-ink cursor-pointer font-medium uppercase text-[11px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded"
+                          className="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-ink cursor-pointer font-medium uppercase text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded"
                         >
                           <span>Lead</span>
                           {renderSortIcon('lead')}
@@ -1487,7 +1487,7 @@ export default function LeadsView({
                         <button
                           type="button"
                           onClick={() => handleSort('stage')}
-                          className="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-ink cursor-pointer font-medium uppercase text-[11px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded"
+                          className="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-ink cursor-pointer font-medium uppercase text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded"
                         >
                           <span>Stage</span>
                           {renderSortIcon('stage')}
@@ -1499,7 +1499,7 @@ export default function LeadsView({
                         <button
                           type="button"
                           onClick={() => handleSort('score')}
-                          className="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-ink cursor-pointer font-medium uppercase text-[11px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded"
+                          className="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-ink cursor-pointer font-medium uppercase text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded"
                         >
                           <span>Score</span>
                           {renderSortIcon('score')}
@@ -1511,7 +1511,7 @@ export default function LeadsView({
                         <button
                           type="button"
                           onClick={() => handleSort('followup')}
-                          className="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-ink cursor-pointer font-medium uppercase text-[11px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded"
+                          className="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-ink cursor-pointer font-medium uppercase text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded"
                         >
                           <span>Follow-up</span>
                           {renderSortIcon('followup')}
@@ -1525,7 +1525,7 @@ export default function LeadsView({
                         <button
                           type="button"
                           onClick={() => handleSort('owner')}
-                          className="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-ink cursor-pointer font-medium uppercase text-[11px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded"
+                          className="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-ink cursor-pointer font-medium uppercase text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded"
                         >
                           <span>Owner</span>
                           {renderSortIcon('owner')}
@@ -1537,7 +1537,7 @@ export default function LeadsView({
                         <button
                           type="button"
                           onClick={() => handleSort('value')}
-                          className="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-ink cursor-pointer font-medium uppercase text-[11px] ml-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded"
+                          className="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-ink cursor-pointer font-medium uppercase text-[12px] ml-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded"
                         >
                           <span>Value</span>
                           {renderSortIcon('value')}
@@ -1701,11 +1701,11 @@ export default function LeadsView({
                             <td className="px-6 py-[18px]">
                               <div className="flex items-center gap-2">
                                 <span
-                                  className={`font-semibold tabular-nums text-[14px] ${leadTemp === 'HOT' ? 'text-hot' : leadTemp === 'WARM' ? 'text-warn' : 'text-ink-3'}`}
-                                  title={`${leadTemp === 'HOT' ? 'Hot' : leadTemp === 'WARM' ? 'Warm' : 'Cold'} lead`}
-                                  aria-label={`Score ${lead.score}, ${leadTemp === 'HOT' ? 'hot' : leadTemp === 'WARM' ? 'warm' : 'cold'}`}
+                                  className={`font-semibold tabular-nums text-[14px] ${leadTemp === 'HOT' ? 'text-brand' : leadTemp === 'WARM' ? 'text-ink-2' : 'text-ink-3'}`}
+                                  title={lead.score > 0 ? `${leadTemp === 'HOT' ? 'Hot' : leadTemp === 'WARM' ? 'Warm' : 'Cold'} lead` : 'Unscored: no activity to score yet'}
+                                  aria-label={lead.score > 0 ? `Score ${lead.score}, ${leadTemp === 'HOT' ? 'hot' : leadTemp === 'WARM' ? 'warm' : 'cold'}` : 'Unscored'}
                                 >
-                                  {lead.score}
+                                  {lead.score > 0 ? lead.score : '—'}
                                 </span>
                               </div>
                             </td>
@@ -1938,7 +1938,7 @@ export default function LeadsView({
                                     <span>Needs human</span>
                                   </Badge>
                                 ) : isHot ? (
-                                  <span className="inline-flex items-center gap-1 text-hot font-medium">
+                                  <span className="inline-flex items-center gap-1 text-brand font-medium">
                                     <Flame className="w-3 h-3" />
                                     <span>Hot</span>
                                   </span>

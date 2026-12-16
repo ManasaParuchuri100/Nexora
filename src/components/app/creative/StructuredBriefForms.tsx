@@ -209,7 +209,7 @@ export default function StructuredBriefForms({
                   emailForm: { ...emailForm, recipientPersona: e.target.value }
                 })
               }
-              placeholder="e.g. Design Directors & Studio Founders"
+              placeholder="e.g. Homebuyers enquiring about 2 BHK apartments"
               className={`w-full text-xs px-3 py-2 rounded-[8px] border focus:outline-none transition-colors ${
                 'bg-surface-raised border-line text-ink focus:border-line-strong'
               }`}
@@ -233,7 +233,7 @@ export default function StructuredBriefForms({
                   emailForm: { ...emailForm, keyProposition: e.target.value }
                 })
               }
-              placeholder="Exclusive invitation to experience Nexora v2.0 with zero-notification CRM..."
+              placeholder="e.g. Book a Saturday site visit and see the show flat"
               className={`w-full text-xs p-3 rounded-[8px] border focus:outline-none resize-none leading-relaxed transition-colors ${
                 'bg-surface-raised border-line text-ink focus:border-line-strong'
               }`}
@@ -257,7 +257,7 @@ export default function StructuredBriefForms({
                   emailForm: { ...emailForm, cta: e.target.value }
                 })
               }
-              placeholder="e.g. Schedule a 15-min Private Walkthrough"
+              placeholder="e.g. Reply with the time that suits you"
               className={`w-full text-xs px-3 py-2 rounded-[8px] border focus:outline-none transition-colors ${
                 'bg-surface-raised border-line text-ink focus:border-line-strong'
               }`}

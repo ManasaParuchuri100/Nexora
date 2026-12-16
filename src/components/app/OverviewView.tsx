@@ -406,12 +406,12 @@ export default function OverviewView({
   const needsYouRows = [
     {
       id: 'needs-you-row-1',
-      show: inboxCounts.waitingForHuman > 0,
-      title: `${inboxCounts.waitingForHuman} conversation${inboxCounts.waitingForHuman === 1 ? '' : 's'} waiting for a person`,
-      detail: `Longest wait: ${inboxCounts.oldestWaitingMinutes >= 60 ? `${Math.floor(inboxCounts.oldestWaitingMinutes / 60)} h` : `${inboxCounts.oldestWaitingMinutes}m`}`,
+      show: inboxCounts.needsYou > 0,
+      title: `${inboxCounts.needsYou} conversation${inboxCounts.needsYou === 1 ? '' : 's'} need${inboxCounts.needsYou === 1 ? 's' : ''} you`,
+      detail: `${inboxCounts.waitingForHuman} waiting for a person · longest wait ${inboxCounts.oldestWaitingMinutes >= 60 ? `${Math.floor(inboxCounts.oldestWaitingMinutes / 60)} h` : `${inboxCounts.oldestWaitingMinutes}m`}`,
       icon: Clock,
       iconBg: 'bg-danger-soft text-danger',
-      onClick: () => onNavigate('inbox', 'waiting-human')
+      onClick: () => onNavigate('inbox', 'inbox')
     },
     {
       id: 'needs-you-row-2',
@@ -525,7 +525,7 @@ export default function OverviewView({
     },
   ];
 
-  const rowActionLabels = ['Review conversations', 'Review follow-ups', 'Send pricing', 'Book the call'];
+  const rowActionLabels = ['Review conversations', 'Review follow-ups', 'Review pricing requests', 'Book the call'];
   const rowTone = (iconBg: string) =>
     iconBg.includes('danger') ? 'red' : iconBg.includes('warn') ? 'amber' : iconBg.includes('ok') ? 'green' : '';
 
@@ -539,52 +539,8 @@ export default function OverviewView({
         title={`${getGreeting()}.`}
         subtitle="A clear view of what needs attention and what is driving growth."
         actions={
-          <div className="relative flex items-center gap-[9px]">
+          <div className="flex items-center gap-[9px]">
             {!isFirstRun && <span className="nx-demo">Demo data</span>}
-            <button
-              type="button"
-              id="custom-date-btn"
-              className="nx-btn"
-              onClick={() => setIsRangeMenuOpen(v => !v)}
-              aria-haspopup="menu"
-              aria-expanded={isRangeMenuOpen}
-            >
-              {rangeLabel} ▾
-            </button>
-            {isRangeMenuOpen && (
-              <div
-                role="menu"
-                className="absolute right-0 top-full mt-2 w-48 bg-surface border border-line rounded-[10px] shadow-pop py-1.5 z-40 animate-fadeIn"
-              >
-                {([
-                  ['today', 'Today'],
-                  ['7d', 'Last 7 days'],
-                  ['30d', 'Last 30 days'],
-                  ['custom', 'Custom range…'],
-                ] as const).map(([id, label]) => (
-                  <button
-                    key={id}
-                    type="button"
-                    role="menuitem"
-                    onClick={() => {
-                      setIsRangeMenuOpen(false);
-                      if (id === 'custom') {
-                        setDatePreset('custom');
-                        setIsCalendarOpen(true);
-                      } else {
-                        setDatePreset(id);
-                        setIsCalendarOpen(false);
-                      }
-                    }}
-                    className={`w-full min-h-0! rounded-none! text-left px-3.5 py-2 text-[14px] hover:bg-surface-hover cursor-pointer ${
-                      datePreset === id ? 'text-brand font-bold' : 'text-ink'
-                    }`}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-            )}
           </div>
         }
       />
@@ -692,14 +648,62 @@ export default function OverviewView({
                   </button>
                 </div>
               </div>
-              <span className="nx-tag amber hidden sm:inline-flex">High intent</span>
+              <span className="hidden sm:inline text-[13px] font-semibold text-brand whitespace-nowrap">High intent · 92</span>
             </div>
           )}
 
           {/* Metrics */}
-          <div className="mt-2 mb-[-4px]">
-            <h2 className="text-[16px] font-semibold text-ink m-0">Marketing outcomes</h2>
-            <p className="text-[12px] text-ink-3 mt-1 mb-0">{rangeLabel}, compared with the previous period. Green is up, red needs attention.</p>
+          <div className="mt-2 mb-[-4px] flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 className="text-[18px] font-semibold text-ink m-0">Marketing outcomes</h2>
+              <p className="text-[13px] text-ink-3 mt-1 mb-0">{rangeLabel}, compared with the previous period. Green is up, red needs attention.</p>
+            </div>
+          <div className="relative flex items-center gap-[9px]">
+            <button
+              type="button"
+              id="custom-date-btn"
+              className="nx-btn"
+              onClick={() => setIsRangeMenuOpen(v => !v)}
+              aria-haspopup="menu"
+              aria-expanded={isRangeMenuOpen}
+            >
+              {rangeLabel} ▾
+            </button>
+            {isRangeMenuOpen && (
+              <div
+                role="menu"
+                className="absolute right-0 top-full mt-2 w-48 bg-surface border border-line rounded-[10px] shadow-pop py-1.5 z-40 animate-fadeIn"
+              >
+                {([
+                  ['today', 'Today'],
+                  ['7d', 'Last 7 days'],
+                  ['30d', 'Last 30 days'],
+                  ['custom', 'Custom range…'],
+                ] as const).map(([id, label]) => (
+                  <button
+                    key={id}
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setIsRangeMenuOpen(false);
+                      if (id === 'custom') {
+                        setDatePreset('custom');
+                        setIsCalendarOpen(true);
+                      } else {
+                        setDatePreset(id);
+                        setIsCalendarOpen(false);
+                      }
+                    }}
+                    className={`w-full min-h-0! rounded-none! text-left px-3.5 py-2 text-[14px] hover:bg-surface-hover cursor-pointer ${
+                      datePreset === id ? 'text-brand font-bold' : 'text-ink'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
           </div>
           <div className="nx-grid nx-metrics">
             {metricCards.map(m => (

@@ -57,7 +57,7 @@ function Recommendations({ onNavigateTo, onNotify }: Pick<Props, 'onNavigateTo' 
   return (
     <div className="grid gap-[16px]">
       <p className="text-[13px] text-ink-3 m-0 max-w-[720px]">
-        Nexora watches public sources and your own data, then proposes what to do next. Nothing runs until you approve it.
+        Nexora watches public sources and your own data, then proposes what to do next. Nothing runs until you approve it. Figures and competitor names here are sample data.
       </p>
       {visible.length === 0 && (
         <EmptyState title="No open recommendations" description="New ones appear as Nexora spots a change that matters to your business." />

@@ -259,11 +259,11 @@ function Overview({ d, onGo }: { d: AnalyticsData; onGo: Go }) {
           <div className="nx-split" />
           <p className="text-[12px] text-ink-3 m-0 mb-2">Lead temperature</p>
           <div className="flex h-2 rounded-full overflow-hidden mb-3" aria-hidden="true">
-            {d.temperature.map((t, i) => <span key={t.label} style={{ width: `${t.pct}%`, background: ['var(--status-hot)', 'var(--warning)', 'var(--text-disabled)'][i] }} />)}
+            {d.temperature.map((t, i) => <span key={t.label} style={{ width: `${t.pct}%`, background: ['var(--primary)', 'var(--text-muted)', 'var(--text-disabled)'][i] }} />)}
           </div>
           {d.temperature.map((t, i) => (
             <div key={t.label} className="flex items-center justify-between text-[13px] py-1">
-              <span className="inline-flex items-center gap-2 text-ink-2"><span className="w-2 h-2 rounded-full" style={{ background: ['var(--status-hot)', 'var(--warning)', 'var(--text-disabled)'][i] }} />{t.label}</span>
+              <span className="inline-flex items-center gap-2 text-ink-2"><span className="w-2 h-2 rounded-full" style={{ background: ['var(--primary)', 'var(--text-muted)', 'var(--text-disabled)'][i] }} />{t.label}</span>
               <span className="tabular-nums text-ink"><strong>{t.count}</strong> <span className="text-ink-3">· {t.pct}%</span></span>
             </div>
           ))}
@@ -273,7 +273,7 @@ function Overview({ d, onGo }: { d: AnalyticsData; onGo: Go }) {
       {/* Funnel + speed */}
       <div className="grid gap-[16px] lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <Panel title="Funnel conversion" sub="How many new leads reach each stage, and where they drop out.">
-          <div className="grid grid-cols-[84px_minmax(0,1fr)_40px_46px_52px] sm:grid-cols-[110px_minmax(0,1fr)_44px_52px_60px] items-center gap-x-2 sm:gap-x-3 text-[11px] uppercase tracking-[0.06em] font-medium text-ink-3 pb-2 border-b border-line-subtle">
+          <div className="grid grid-cols-[84px_minmax(0,1fr)_40px_46px_52px] sm:grid-cols-[110px_minmax(0,1fr)_44px_52px_60px] items-center gap-x-2 sm:gap-x-3 text-[12px] uppercase tracking-[0.06em] font-medium text-ink-3 pb-2 border-b border-line-subtle">
             <span>Stage</span><span /><span className="text-right">Leads</span><span className="text-right">Rate</span><span className="text-right">Lost</span>
           </div>
           {d.funnel.map((f, i) => (
@@ -370,7 +370,7 @@ function LeadsTab({ d, onGo }: { d: AnalyticsData; onGo: Go }) {
       <div className="nx-grid nx-two">
         <Panel title="Lead temperature" sub="How warm the leads in this period are.">
           {d.temperature.map((t, i) => (
-            <BarRow key={t.label} label={t.label} value={t.count} max={Math.max(...d.temperature.map(x => x.count))} color={['var(--status-hot)', 'var(--warning)', 'var(--text-disabled)'][i]} note={`${t.pct}%`} />
+            <BarRow key={t.label} label={t.label} value={t.count} max={Math.max(...d.temperature.map(x => x.count))} color={['var(--primary)', 'var(--text-muted)', 'var(--text-disabled)'][i]} note={`${t.pct}%`} />
           ))}
         </Panel>
         <Panel title="Time in stage" sub="Median days a lead stays in each stage.">

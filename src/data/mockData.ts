@@ -795,7 +795,7 @@ export const INITIAL_TRENDING_TOPICS: TrendingTopic[] = [
   }
 ];
 
-export const INITIAL_CAMPAIGNS: Campaign[] = [
+const SAMPLE_CAMPAIGNS: Campaign[] = [
   {
     id: 'camp-1',
     name: 'Quiet Horizon / Q2 Narrative',
@@ -1173,6 +1173,35 @@ export const INITIAL_CAMPAIGNS: Campaign[] = [
     })
   }
 ];
+/**
+ * The sample campaigns were written around mid June 2026. Shift every campaign date by the same
+ * number of days so the sample always reads as "now": an Active campaign is in flight and an
+ * Upcoming one has not started, whenever the demo is opened.
+ */
+const SAMPLE_ANCHOR = new Date('2026-06-15T00:00:00').getTime();
+function shiftDate(text: string | undefined, days: number): string | undefined {
+  if (!text) return text;
+  const d = new Date(text);
+  if (Number.isNaN(d.getTime())) return text;
+  d.setDate(d.getDate() + days);
+  return d.toLocaleDateString('en-US', { month: 'long', day: '2-digit', year: 'numeric' });
+}
+function rebaseCampaignDates(list: Campaign[]): Campaign[] {
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const days = Math.round((today.getTime() - SAMPLE_ANCHOR) / 86400000);
+  const walk = (v: any): any => {
+    if (Array.isArray(v)) return v.map(walk);
+    if (v && typeof v === 'object') {
+      const out: any = {};
+      for (const k of Object.keys(v)) out[k] = (k === 'startDate' || k === 'endDate') && typeof v[k] === 'string' ? shiftDate(v[k], days) : walk(v[k]);
+      return out;
+    }
+    return v;
+  };
+  return walk(list);
+}
+export const INITIAL_CAMPAIGNS: Campaign[] = rebaseCampaignDates(SAMPLE_CAMPAIGNS);
+
 
 export const INITIAL_GENERATED_ASSETS: GeneratedAsset[] = [
   {

@@ -42,8 +42,10 @@ export default function ActionModals({
   const [leadName, setLeadName] = useState('');
   const [leadCompany, setLeadCompany] = useState('');
   const [leadEmail, setLeadEmail] = useState('');
-  const [leadSource, setLeadSource] = useState<Lead['source']>('LinkedIn');
-  const [leadValue, setLeadValue] = useState('$10,000');
+  const [leadPhone, setLeadPhone] = useState('');
+  const [leadSource, setLeadSource] = useState<Lead['source']>('Manual');
+  const [leadValue, setLeadValue] = useState('');
+  const [leadError, setLeadError] = useState('');
 
   // Campaign form
   const [campaignName, setCampaignName] = useState('');
@@ -74,21 +76,28 @@ export default function ActionModals({
   const handleCreateLeadSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!leadName.trim()) return;
+    if (!leadPhone.trim() && !leadEmail.trim()) {
+      setLeadError('Add a phone number or an email so the lead can be reached.');
+      return;
+    }
 
+    // Only what the person typed is saved. Nothing is invented: no placeholder company, value or score.
     const newLead: Lead = {
       id: `lead-${Date.now()}`,
       name: leadName.trim(),
-      company: leadCompany.trim() || 'Independent Atelier',
-      email: leadEmail.trim() || 'inquiry@nexora.studio',
+      company: leadCompany.trim(),
+      email: leadEmail.trim() || undefined,
+      phone: leadPhone.trim() || undefined,
       source: leadSource,
       status: 'New',
-      value: leadValue,
+      value: leadValue.trim(),
       lastActivity: 'Just added · Manual entry',
-      score: 85
+      score: 0
     };
 
     onAddLead(newLead);
-    onNotify('Lead Captured', `${leadName} was added to the Live Leads pipeline.`);
+    onNotify('Lead added', `${leadName} was added to your leads.`);
+    setLeadName(''); setLeadCompany(''); setLeadEmail(''); setLeadPhone(''); setLeadValue(''); setLeadSource('Manual'); setLeadError('');
     onClose();
   };
 
@@ -101,8 +110,8 @@ export default function ActionModals({
       name: campaignName.trim(),
       objective: `Drive targeted conversions across ${campaignChannel}`,
       channel: campaignChannel,
-      status: 'Active',
-      impressions: '1,200',
+      status: 'Draft',
+      impressions: '0',
       leads: 0,
       conversion: '0.0%',
       budget: campaignBudget,
@@ -113,7 +122,7 @@ export default function ActionModals({
     };
 
     onAddCampaign(newCampaign);
-    onNotify('Campaign Launched', `"${campaignName}" is now actively distributing across ${campaignChannel}.`);
+    onNotify('Campaign draft created', `"${campaignName}" was saved as a draft. Review it before it goes live.`);
     onClose();
   };
 
@@ -213,7 +222,7 @@ export default function ActionModals({
                 <label className={`block text-[12px] font-semibold uppercase tracking-wider mb-1.5 ${
                   isLight ? 'text-slate-600' : 'text-ink-2'
                 }`}>
-                  Company / Organization
+                  Company (optional)
                 </label>
                 <input
                   type="text"
@@ -230,10 +239,34 @@ export default function ActionModals({
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
+                  <label className={`block text-[12px] font-semibold uppercase tracking-wider mb-1.5 ${isLight ? 'text-slate-600' : 'text-ink-2'}`}>Phone</label>
+                  <input
+                    type="tel"
+                    placeholder="+91 98765 43210"
+                    value={leadPhone}
+                    onChange={(e) => { setLeadPhone(e.target.value); setLeadError(''); }}
+                    className={`w-full px-3 py-2 rounded-lg border text-xs focus:outline-none focus:border-teal-600 transition-colors ${isLight ? 'bg-slate-50 border-slate-200 text-slate-900 focus:bg-white' : 'bg-surface-raised border-line text-ink'}`}
+                  />
+                </div>
+                <div>
+                  <label className={`block text-[12px] font-semibold uppercase tracking-wider mb-1.5 ${isLight ? 'text-slate-600' : 'text-ink-2'}`}>Email</label>
+                  <input
+                    type="email"
+                    placeholder="name@company.com"
+                    value={leadEmail}
+                    onChange={(e) => { setLeadEmail(e.target.value); setLeadError(''); }}
+                    className={`w-full px-3 py-2 rounded-lg border text-xs focus:outline-none focus:border-teal-600 transition-colors ${isLight ? 'bg-slate-50 border-slate-200 text-slate-900 focus:bg-white' : 'bg-surface-raised border-line text-ink'}`}
+                  />
+                </div>
+              </div>
+              {leadError && <p className="text-[13px] text-danger m-0" role="alert">{leadError}</p>}
+
+              <div className="grid grid-cols-2 gap-4">
+                <div>
                   <label className={`block text-[12px] font-semibold uppercase tracking-wider mb-1.5 ${
                     isLight ? 'text-slate-600' : 'text-ink-2'
                   }`}>
-                    Acquisition Channel
+                    Source
                   </label>
                   <select
                     value={leadSource}
@@ -244,10 +277,11 @@ export default function ActionModals({
                         : 'bg-surface-raised border-line text-ink'
                     }`}
                   >
-                    <option value="LinkedIn">LinkedIn</option>
+                    <option value="Manual">Manual or unknown</option>
                     <option value="WhatsApp">WhatsApp</option>
                     <option value="Instagram">Instagram</option>
                     <option value="Website">Website</option>
+                    <option value="LinkedIn">LinkedIn</option>
                     <option value="Referral">Referral</option>
                   </select>
                 </div>
@@ -256,10 +290,11 @@ export default function ActionModals({
                   <label className={`block text-[12px] font-semibold uppercase tracking-wider mb-1.5 ${
                     isLight ? 'text-slate-600' : 'text-ink-2'
                   }`}>
-                    Estimated Retainer Value
+                    Estimated value (optional)
                   </label>
                   <input
                     type="text"
+                    placeholder="e.g. ₹2,50,000"
                     value={leadValue}
                     onChange={(e) => setLeadValue(e.target.value)}
                     className={`w-full px-3 py-2 rounded-lg border text-xs focus:outline-none focus:border-teal-600 transition-colors ${

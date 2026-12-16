@@ -133,13 +133,13 @@ export default function CreativeLabView({
   const [formsState, setFormsState] = useState<StructuredFormsState>({
     emailForm: {
       campaignType: 'Direct VIP Outreach',
-      recipientPersona: 'Design Directors & Studio Founders',
+      recipientPersona: '',
       subjectAngle: 'Low-key Curiosity (lowercase)',
-      keyProposition: 'Exclusive invitation to experience Nexora v2.0 with zero-notification CRM and hairline design interfaces.',
-      cta: 'Schedule a 15-min Private Walkthrough',
+      keyProposition: '',
+      cta: '',
       brandTone: 'Deliberate & Architectural',
-      senderPersona: 'Julian Vance · Atelier Director',
-      preheader: 'Why modern studios are muting notification badges for hairline precision.'
+      senderPersona: '',
+      preheader: ''
     },
     socialForm: {
       platform: 'X (Twitter)',
@@ -223,13 +223,13 @@ export default function CreativeLabView({
         ...prev,
         emailForm: {
           campaignType: 'Direct VIP Outreach',
-          recipientPersona: 'Design Directors & Studio Founders',
+          recipientPersona: 'Homebuyers enquiring about 2 BHK apartments',
           subjectAngle: 'Low-key Curiosity (lowercase)',
-          keyProposition: 'Exclusive invitation to experience Nexora v2.0 with zero-notification CRM and hairline design interfaces.',
-          cta: 'Schedule a 15-min Private Walkthrough',
+          keyProposition: 'Book a Saturday site visit and walk through the show flat with our sales team.',
+          cta: 'Reply with the time that suits you',
           brandTone: 'Deliberate & Architectural',
-          senderPersona: 'Julian Vance · Atelier Director',
-          preheader: 'Why modern studios are muting notification badges for hairline precision.'
+          senderPersona: 'Riya · Sales',
+          preheader: 'Your Saturday site visit is one reply away.'
         }
       }));
     } else if (selectedCategory === 'Social Post') {

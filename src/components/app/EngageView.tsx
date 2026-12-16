@@ -50,6 +50,9 @@ interface EngageViewProps {
   onNotify?: (title: string, desc: string, action?: { label: string; onClick: () => void }) => void;
   isFirstRun?: boolean;
   onNavigateSettings?: () => void;
+  /** The lead whose conversation to open, when arriving from the Leads page. */
+  focusLead?: Lead | null;
+  onFocusHandled?: () => void;
 }
 
 export type InboxFilterTab = 'needs_you' | 'all' | 'ai_handling' | 'closed';
@@ -89,7 +92,9 @@ export default function EngageView({
   onSelectLead,
   onNotify,
   isFirstRun = false,
-  onNavigateSettings
+  onNavigateSettings,
+  focusLead,
+  onFocusHandled
 }: EngageViewProps) {
   const [conversations, setConversations] = useConversations();
   const followUps = useFollowUps();
@@ -244,6 +249,26 @@ export default function EngageView({
     setConversations(prev => prev.map(c => c.id === id ? { ...c, unread: false } : c));
     setMobileView('chat');
   };
+
+  // Arriving from a lead: open that lead's own conversation, not whichever thread is first.
+  useEffect(() => {
+    if (!focusLead) return;
+    const norm = (v?: string) => (v ?? '').trim().toLowerCase();
+    const match = conversations.find(c => c.leadReferenceId === focusLead.id)
+      || conversations.find(c => norm(c.name) === norm(focusLead.name) && norm(c.company) === norm(focusLead.company))
+      || conversations.find(c => norm(c.name) === norm(focusLead.name));
+    if (match) {
+      setActiveTab('all');
+      setSpecialFilter('all');
+      setChannelFilter('All');
+      setSearchQuery('');
+      handleSelectConversation(match.id);
+    } else {
+      onNotify?.('No conversation yet', `${focusLead.name || focusLead.company} has not messaged you on a connected channel.`);
+    }
+    onFocusHandled?.();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [focusLead]);
 
   // Reply handler: logic fix sets status to 'waiting_on_customer', clears waitingForHuman and askedForPricing
   const handleSendMessage = () => {

@@ -308,7 +308,9 @@ export default function NexoraApp({
     );
   };
 
+  const [inboxFocusLead, setInboxFocusLead] = useState<Lead | null>(null);
   const handleNavigateInbox = (lead: Lead) => {
+    setInboxFocusLead(lead);
     handleSelectNav('inbox', 'inbox');
   };
 
@@ -476,6 +478,8 @@ export default function NexoraApp({
                 onNotify={showToast}
                 isFirstRun={isFirstRun}
                 onNavigateSettings={() => handleSelectNav('settings', 'channels')}
+                focusLead={inboxFocusLead}
+                onFocusHandled={() => setInboxFocusLead(null)}
               />
               </>
             )}

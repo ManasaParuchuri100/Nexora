@@ -52,19 +52,13 @@ function getCampaignTimelineState(campaign: Campaign): 'active' | 'upcoming' | '
   if (campaign.status === 'Completed' || campaign.progress === 100) {
     return 'concluded';
   }
-  if (campaign.status === 'Active') {
-    return 'active';
-  }
-  if (campaign.status === 'Planning' || campaign.status === 'Draft') {
-    return 'upcoming';
-  }
-  
-  const now = new Date('2026-06-15');
+  const now = new Date();
   const start = parseCampaignDate(campaign.startDate);
   const end = parseCampaignDate(campaign.endDate);
-  
-  if (start && start > now) return 'upcoming';
+  // A campaign past its end date has ended, whatever its status label says.
   if (end && end < now) return 'concluded';
+  if (campaign.status === 'Planning' || campaign.status === 'Draft') return 'upcoming';
+  if (start && start > now) return 'upcoming';
   return 'active';
 }
 
@@ -414,7 +408,7 @@ export default function CampaignsView({
             {
               label: 'Leads generated',
               value: campaigns.reduce((sum, c) => sum + (c.leads || 0), 0),
-              delta: 'Across attributed campaigns',
+              delta: 'All time, across attributed campaigns',
               tab: 'All' as const,
               openLeads: true,
             },
@@ -606,7 +600,7 @@ export default function CampaignsView({
       {/* 4. Campaigns Table */}
       <div className="border-t border-line-subtle -mx-3 overflow-x-auto">
         {/* Table Header with interactive sort triggers */}
-        <div className="min-w-[860px] grid grid-cols-12 gap-4 px-3 py-3.5 text-[11px] uppercase tracking-[0.06em] font-medium text-ink-3 border-b border-line-subtle">
+        <div className="min-w-[860px] grid grid-cols-12 gap-4 px-3 py-3.5 text-[12px] uppercase tracking-[0.06em] font-medium text-ink-3 border-b border-line-subtle">
           <div 
             onClick={handleToggleSortName}
             className="col-span-4 flex items-center gap-1.5 cursor-pointer hover:text-ink transition-colors select-none"

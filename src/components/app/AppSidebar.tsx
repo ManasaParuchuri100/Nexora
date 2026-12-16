@@ -150,14 +150,11 @@ export default function AppSidebar({
             </span>
           ) : (
             <>
-              <span className="text-[10px] leading-none font-extrabold tracking-[3px] text-brand uppercase">
-                {BRAND_COMPANY}
-              </span>
-              <span className="font-display text-[25px] leading-[35px] font-extrabold tracking-[-1.2px] text-ink uppercase mt-1">
+              <span className="font-display text-[26px] leading-[32px] font-extrabold tracking-[-1.2px] text-ink uppercase">
                 {BRAND_NAME}<span className="text-brand">.</span>
               </span>
-              <span className="text-[10px] tracking-[2px] text-ink-3 uppercase">
-                {BRAND_TAGLINE}
+              <span className="text-[12px] leading-[16px] text-ink-3">
+                by {BRAND_COMPANY}
               </span>
             </>
           )}
@@ -193,7 +190,7 @@ export default function AppSidebar({
             {rail ? (
               sIndex > 0 && <div className="border-t border-line mx-2 my-2" />
             ) : (
-              <div className="text-[10px] font-extrabold uppercase tracking-[1.8px] text-muted-decor px-[13px] pt-[14px] pb-[7px]">
+              <div className="text-[11px] font-bold uppercase tracking-[1.4px] text-muted-decor px-[13px] pt-[14px] pb-[7px]">
                 {section.title}
               </div>
             )}
@@ -334,13 +331,6 @@ export default function AppSidebar({
           <HelpCircle strokeWidth={1.8} className="w-[17px] h-[17px] shrink-0 text-ink-3" />
           {!rail && <span>Help</span>}
         </button>
-
-        {/* Current workspace (read-only; switch it from the top bar) */}
-        {!rail && (
-          <div className="mt-3 px-[13px] text-[12px] text-ink-3 truncate" title="Switch workspace from the top bar">
-            Workspace: <span className="text-ink-2 font-medium">{workspaceName}</span>{isDemoWorkspace ? ' · Demo' : ''}
-          </div>
-        )}
 
         {/* User Card */}
         <div className={`mt-3 flex items-center rounded-[10px] border border-line bg-surface-raised ${rail ? 'flex-col gap-1.5 p-1.5' : 'justify-between px-2.5 py-2'}`}>
