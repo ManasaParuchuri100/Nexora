@@ -152,6 +152,15 @@ export default function NexoraApp({
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
+  // Opening a page by its address (for example /analytics) lands on that page.
+  useEffect(() => {
+    const parts = window.location.pathname.replace(/^\//, '').split('/');
+    const known = ['overview', 'inbox', 'leads', 'campaigns', 'content', 'agent', 'market', 'analytics', 'settings', 'setup'];
+    if (!parts[0] || !known.includes(parts[0])) return;
+    handleSelectNav((parts[0] === 'setup' ? 'onboarding' : parts[0]) as NavCategory, (parts[1] || undefined) as SubCategory | undefined);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // Sidebar: 232px, or a 72px rail. Narrow desktops and tablets start collapsed until a choice is saved.
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(() => {
     try {

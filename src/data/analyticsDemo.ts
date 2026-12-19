@@ -320,3 +320,60 @@ export function toCsv(data: AnalyticsData, tab: 'overview' | 'leads' | 'channels
   }
   return { name: base, rows: [['When', 'Type', 'Event'], ...data.activity.map(a => [a.when, a.type, a.text])] };
 }
+
+/* ---------------------------------------------------------------- */
+/*  Visit outcomes: booked visits, who came, and what each campaign cost per attended visit  */
+/* ---------------------------------------------------------------- */
+export type VisitOutcome = 'Booked' | 'Attended' | 'No-show' | 'Won';
+export const VISIT_OUTCOMES: VisitOutcome[] = ['Booked', 'Attended', 'No-show', 'Won'];
+
+export interface VisitBooking { id: string; lead: string; campaign: string; outcome: VisitOutcome }
+
+/** Sample spend per campaign, in INR. Real spend comes from the ad accounts. */
+export const VISIT_SPEND = 12000;
+export const VISIT_CAMPAIGNS = ['Diwali offer', 'Reactivate 2025'];
+
+export const INITIAL_VISITS: VisitBooking[] = [
+  { id: 'v1', lead: 'Rahul Sharma', campaign: 'Diwali offer', outcome: 'Won' },
+  { id: 'v2', lead: 'Neha Gupta', campaign: 'Diwali offer', outcome: 'No-show' },
+  { id: 'v3', lead: 'Elena Rostova', campaign: 'Diwali offer', outcome: 'No-show' },
+  { id: 'v4', lead: 'Marcus Vance', campaign: 'Reactivate 2025', outcome: 'Attended' },
+  { id: 'v5', lead: 'Priya Menon', campaign: 'Reactivate 2025', outcome: 'Won' },
+  { id: 'v6', lead: 'Vikram Mehta', campaign: 'Reactivate 2025', outcome: 'Won' },
+];
+
+export interface VisitStats {
+  booked: number;
+  attended: number; // came to the visit, including those who then bought
+  missed: number;
+  won: number;
+  upcoming: number;
+  /** Share of visits that have happened which were attended. Upcoming bookings are left out. */
+  attendance: number | null;
+  spend: number;
+  perAttended: number | null;
+  perCustomer: number | null;
+}
+
+export function visitStats(visits: VisitBooking[], campaign?: string): VisitStats {
+  const rows = campaign ? visits.filter(v => v.campaign === campaign) : visits;
+  const won = rows.filter(v => v.outcome === 'Won').length;
+  const attended = rows.filter(v => v.outcome === 'Attended' || v.outcome === 'Won').length;
+  const missed = rows.filter(v => v.outcome === 'No-show').length;
+  const upcoming = rows.filter(v => v.outcome === 'Booked').length;
+  const campaigns = campaign ? 1 : new Set(rows.map(v => v.campaign)).size;
+  const spend = VISIT_SPEND * campaigns;
+  return {
+    booked: rows.length,
+    attended,
+    missed,
+    won,
+    upcoming,
+    attendance: attended + missed ? Math.round((attended / (attended + missed)) * 100) : null,
+    spend,
+    perAttended: attended ? Math.round(spend / attended) : null,
+    perCustomer: won ? Math.round(spend / won) : null,
+  };
+}
+
+export const rupees = (n: number | null) => (n === null ? 'No data yet' : `₹${n.toLocaleString('en-IN')}`);

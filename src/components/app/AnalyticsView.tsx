@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { CalendarRange, Download } from 'lucide-react';
 import { NavCategory, StatMetric, SubCategory } from '../../types';
 import { AIInsight, EmptyState, PageHeader } from '../ui';
-import { AnalyticsData, Point, RANGES, RangeId, getAnalytics, toCsv } from '../../data/analyticsDemo';
+import { AnalyticsData, INITIAL_VISITS, Point, RANGES, RangeId, VISIT_CAMPAIGNS, VISIT_OUTCOMES, VisitBooking, VisitOutcome, getAnalytics, rupees, toCsv, visitStats } from '../../data/analyticsDemo';
 
 interface AnalyticsViewProps {
   activeSubCategory: SubCategory;
@@ -176,7 +176,8 @@ function Panel({ title, sub, children }: { title: string; sub?: string; children
 /* ---------------------------------------------------------------- */
 type Go = (cat: NavCategory, sub?: SubCategory) => void;
 
-function Overview({ d, onGo }: { d: AnalyticsData; onGo: Go }) {
+function Overview({ d, onGo, visits }: { d: AnalyticsData; onGo: Go; visits: VisitBooking[] }) {
+  const vs = visitStats(visits);
   const total = d.summary.total;
   const prevTotal = d.summary.prevTotal;
   const best = [...d.sources].sort((a, b) => b.conv - a.conv)[0];
@@ -212,13 +213,14 @@ function Overview({ d, onGo }: { d: AnalyticsData; onGo: Go }) {
 
       {/* Key ratios */}
       <section className="nx-panel" aria-label="Key ratios">
-        <dl className="m-0 grid grid-cols-2 lg:grid-cols-5 divide-x divide-line-subtle [&>div]:px-6 [&>div]:py-5">
+        <dl className="m-0 grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 divide-x divide-line-subtle [&>div]:px-6 [&>div]:py-5">
           {[
             { l: 'Qualification rate', v: `${d.ratios.qualifyRate}%`, n: 'of new leads become qualified' },
             { l: 'Win rate', v: `${d.ratios.winRate}%`, n: 'of qualified leads are won' },
             { l: 'Average deal value', v: d.ratios.avgDeal, n: 'across won deals' },
             { l: 'Open pipeline', v: d.ratios.pipeline, n: 'in contacted and proposal stages' },
             { l: 'Sales cycle', v: `${d.ratios.cycleDays} days`, n: 'from first message to won' },
+            { l: 'Visit attendance', v: vs.attendance === null ? '—' : `${vs.attendance}%`, n: `${vs.attended} of ${vs.attended + vs.missed} visits attended · ${rupees(vs.perAttended)} per visit` },
           ].map(r => (
             <div key={r.l} className="min-w-0">
               <dt className="text-[12px] text-ink-3">{r.l}</dt>
@@ -318,9 +320,80 @@ function Overview({ d, onGo }: { d: AnalyticsData; onGo: Go }) {
   );
 }
 
+function VisitOutcomes({ visits, setVisits, onGo }: { visits: VisitBooking[]; setVisits: (v: VisitBooking[]) => void; onGo: Go }) {
+  const [campaign, setCampaign] = useState<string | null>(null);
+  const [view, setView] = useState<'all' | 'missed'>('all');
+  const rows = visits.filter(v => (!campaign || v.campaign === campaign) && (view === 'all' || v.outcome === 'No-show'));
+  const missed = visitStats(visits, campaign ?? undefined).missed;
+  const setOutcome = (id: string, outcome: VisitOutcome) => setVisits(visits.map(v => (v.id === id ? { ...v, outcome } : v)));
+
+  return (
+    <Panel title="Visit outcomes" sub="Booked visits by campaign. Change an outcome and attendance and cost per attended visit update.">
+      <div className="grid gap-4 md:grid-cols-2 mb-5">
+        {VISIT_CAMPAIGNS.map((c, i) => {
+          const st = visitStats(visits, c);
+          const on = campaign === c;
+          return (
+            <button
+              key={c}
+              type="button"
+              aria-pressed={on}
+              onClick={() => setCampaign(on ? null : c)}
+              className={`text-left rounded-[10px]! border p-5 cursor-pointer transition-colors ${on ? 'border-brand bg-brand-soft' : 'border-line-subtle bg-surface hover:bg-surface-hover'}`}
+            >
+              <div className="flex items-center justify-between gap-3">
+                <span className="inline-flex items-center gap-2 text-[14px] font-semibold text-ink"><span className="w-2.5 h-2.5 rounded-full" style={{ background: SERIES[i % SERIES.length] }} />{c}</span>
+                <span className="text-[12px] text-ink-3">{on ? 'Filtering' : 'Select to filter'}</span>
+              </div>
+              <p className="m-0 mt-3 text-[28px] font-semibold tracking-[-0.02em] text-ink tabular-nums">
+                {st.attendance === null ? '—' : `${st.attendance}%`} <span className="text-[13px] font-normal text-ink-3">attendance</span>
+              </p>
+              <div className="h-[6px] rounded-full bg-surface-raised overflow-hidden my-3" aria-hidden="true">
+                <div className="h-full rounded-full bg-brand" style={{ width: `${st.attendance ?? 0}%` }} />
+              </div>
+              <p className="m-0 text-[13px] text-ink-2">{st.booked} booked · {st.attended} attended · {st.missed} missed · {st.won} won{st.upcoming ? ` · ${st.upcoming} upcoming` : ''}</p>
+              <div className="nx-split" />
+              <div className="nx-kv"><span>Spend</span><strong className="text-ink">{rupees(st.spend)}</strong></div>
+              <div className="nx-kv"><span>Cost per attended visit</span><strong className="text-ink">{rupees(st.perAttended)}</strong></div>
+              <div className="nx-kv"><span>Cost per customer</span><strong className="text-ink">{rupees(st.perCustomer)}</strong></div>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-line-subtle" role="tablist" aria-label="Visit list">
+        {([['all', 'All bookings'], ['missed', `Review missed visits (${missed})`]] as const).map(([id, label]) => (
+          <button key={id} type="button" role="tab" aria-selected={view === id} onClick={() => setView(id)}
+            className={`min-h-0! p-0! py-2.5! bg-transparent! border-0! rounded-none! border-b-2! text-[13px] cursor-pointer ${view === id ? 'border-b-brand! text-ink font-semibold' : 'border-b-transparent! text-ink-3 font-medium hover:text-ink'}`}>
+            {label}
+          </button>
+        ))}
+        <button type="button" className="min-h-0! p-0! bg-transparent! border-0! text-[13px] text-brand font-medium hover:underline cursor-pointer ml-auto" onClick={() => { setVisits(INITIAL_VISITS); setCampaign(null); setView('all'); }}>
+          Reset example
+        </button>
+      </div>
+
+      {rows.map(v => (
+        <div key={v.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 py-3.5 border-b border-line-subtle last:border-0">
+          <div className="flex-1 min-w-[180px]">
+            <button type="button" className="min-h-0! p-0! bg-transparent! border-0! text-[14px] font-semibold text-brand hover:underline cursor-pointer" onClick={() => onGo('leads', 'all-leads')}>{v.lead} ↗</button>
+            <p className="m-0 text-[12px] text-ink-3">{v.campaign}</p>
+          </div>
+          <select value={v.outcome} onChange={e => setOutcome(v.id, e.target.value as VisitOutcome)} aria-label={`Outcome for ${v.lead}`} className="w-auto">
+            {VISIT_OUTCOMES.map(o => <option key={o}>{o}</option>)}
+          </select>
+          <button type="button" className="nx-btn sm" onClick={() => onGo('inbox', 'inbox')}>Open chat</button>
+        </div>
+      ))}
+      {rows.length === 0 && <p className="text-[13px] text-ink-3 py-6 text-center m-0">No missed visits. Everyone who booked came.</p>}
+      <p className="text-[12px] text-ink-3 mt-3 mb-0">Attendance leaves out upcoming bookings, and Won includes attendance. Spend is a sample of {rupees(visitStats(visits, VISIT_CAMPAIGNS[0]).spend)} per campaign. These examples stay separate from the totals above, and changes last until you reload.</p>
+    </Panel>
+  );
+}
+
 const inrShort = (n: number) => (n >= 100000 ? `₹${(n / 100000).toFixed(1)}L` : `₹${n.toLocaleString('en-IN')}`);
 
-function LeadsTab({ d, onGo }: { d: AnalyticsData; onGo: Go }) {
+function LeadsTab({ d, onGo, visits, setVisits }: { d: AnalyticsData; onGo: Go; visits: VisitBooking[]; setVisits: (v: VisitBooking[]) => void }) {
   const maxTime = Math.max(...d.timeInStage.map(t => t.days));
   const biggestLoss = [...d.lost].sort((a, b) => b.count - a.count)[0];
   const lostTotal = d.lost.reduce((a, l) => a + l.count, 0);
@@ -366,6 +439,8 @@ function LeadsTab({ d, onGo }: { d: AnalyticsData; onGo: Go }) {
           </tfoot>
         </table>
       </section>
+
+ <VisitOutcomes visits={visits} setVisits={setVisits} onGo={onGo} />
 
       <div className="nx-grid nx-two">
         <Panel title="Lead temperature" sub="How warm the leads in this period are.">
@@ -507,6 +582,8 @@ export default function AnalyticsView({
 
   const [tab, setTab] = useState<AnalyticsTab>(initialTab);
   const [rangeId, setRangeId] = useState<RangeId>('30d');
+  // Visit outcomes the person can change. Kept here so the Overview ratio follows the Leads tab.
+  const [visits, setVisits] = useState<VisitBooking[]>(INITIAL_VISITS);
   const data = useMemo(() => getAnalytics(rangeId), [rangeId]);
   const go: Go = (cat, sub) => onNavigateTo?.(cat, sub);
 
@@ -576,8 +653,8 @@ export default function AnalyticsView({
         />
       ) : (
         <div role="tabpanel" id={`analytics-panel-${tab}`} aria-labelledby={`analytics-tab-${tab}`}>
-          {tab === 'overview' && <Overview d={data} onGo={go} />}
-          {tab === 'leads' && <LeadsTab d={data} onGo={go} />}
+          {tab === 'overview' && <Overview d={data} onGo={go} visits={visits} />}
+          {tab === 'leads' && <LeadsTab d={data} onGo={go} visits={visits} setVisits={setVisits} />}
           {tab === 'channels' && <ChannelsTab d={data} />}
           {tab === 'activity' && <ActivityTab d={data} onGo={go} />}
         </div>
