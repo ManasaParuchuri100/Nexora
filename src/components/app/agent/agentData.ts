@@ -123,9 +123,9 @@ export const DEFAULT_AGENT: AgentConfig = {
     { id: 'budget', label: 'AI can change advertising budgets', on: false },
   ],
   queue: [
-    { id: 'p1', lead: 'Neha Gupta', channel: 'WhatsApp', kind: 'Follow-up', when: 'Today, 4:00 PM', text: 'Hi Neha, just checking in on the pricing sheet I sent. Happy to answer any questions or set up a quick call. 🙂' },
-    { id: 'p2', lead: 'Rahul Sharma', channel: 'Email', kind: 'Follow-up', when: 'Tomorrow, 9:00 AM', text: 'Hi Rahul,\n\nFollowing up on the enterprise CRM quote. If a short walkthrough would help, I can hold a slot this week.\n\nBest regards,\nMaya from Acme Studio' },
-    { id: 'p3', lead: 'Marcus Vance', channel: 'WhatsApp', kind: 'Reminder', when: 'Tomorrow, 10:30 AM', text: 'Hi Marcus, a reminder that we have a call booked at 11:30 AM tomorrow. Here is the joining link whenever you need it.' },
+    { id: 'p1', lead: 'Neha Gupta', channel: 'Instagram', kind: 'Follow-up', when: 'Today, 4:00 PM', text: 'Hi Neha, just checking in on the pricing sheet I sent. Happy to answer any questions or set up a quick call. 🙂' },
+    { id: 'p2', lead: 'Rahul Sharma', channel: 'WhatsApp', kind: 'Follow-up', when: 'Tomorrow, 9:00 AM', text: 'Hi Rahul, following up on the enterprise CRM quote. If a short walkthrough would help, I can hold a slot this week.' },
+    { id: 'p3', lead: 'Marcus Vance', channel: 'LinkedIn', kind: 'Reminder', when: 'Tomorrow, 10:30 AM', text: 'Hi Marcus, a reminder that we have a call booked at 11:30 AM tomorrow. Here is the joining link whenever you need it.' },
   ],
   log: [
     { id: 'l1', when: '10:42', lead: 'Rahul Sharma', channel: 'WhatsApp', kind: 'Reply', text: 'Thanks for reaching out! I can share pricing for the enterprise plan. Could you tell me your team size?', status: 'Replied' },
@@ -140,7 +140,7 @@ export const DEFAULT_AGENT: AgentConfig = {
 };
 
 export function useAgent() {
-  return usePersisted<AgentConfig>('nexora_agent_v2', DEFAULT_AGENT);
+  return usePersisted<AgentConfig>('nexora_agent_v3', DEFAULT_AGENT);
 }
 
 /** Channels as connected in Settings. Read-only here. */

@@ -585,6 +585,10 @@ export function setGlobalConversations(
   emitChange();
 }
 
+export function getConversations(): ConversationItem[] {
+  return conversationsStore;
+}
+
 function subscribe(listener: () => void) {
   listeners.add(listener);
   return () => {

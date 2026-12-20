@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Card, TabProps } from './shared';
+import { setGlobalConversations, getConversations } from '../../../data/conversations';
 import { LogItem, LogStatus, QueueItem } from './agentData';
 
 const STATUS_TONE: Record<LogStatus, string> = {
@@ -16,9 +17,27 @@ export default function ActivityTab({ cfg, setCfg, onNotify }: TabProps) {
   const [draft, setDraft] = useState('');
 
   const resolve = (q: QueueItem, status: LogStatus, text = q.text) => {
-    const entry: LogItem = { id: `l-${Date.now()}`, when: 'Just now', lead: q.lead, channel: q.channel, kind: q.kind, text, status };
+    if (status === 'Skipped') {
+      setCfg(prev => ({ ...prev, queue: prev.queue.filter(x => x.id !== q.id), log: [{ id: `l-${Date.now()}`, when: 'Just now', lead: q.lead, channel: q.channel, kind: q.kind, text, status }, ...prev.log] }));
+      onNotify?.('Message skipped', `The ${q.kind.toLowerCase()} to ${q.lead} will not be sent.`);
+      return;
+    }
+    // Sending puts the message into the customer's conversation, so it shows in the Inbox and lead history.
+    const convo = getConversations().find(c => c.name.toLowerCase() === q.lead.toLowerCase() && c.channel === q.channel);
+    if (convo?.optedOut) {
+      onNotify?.('Not sent', `${q.lead} opted out of messages. Skip this one instead.`);
+      return;
+    }
+    if (convo) {
+      setGlobalConversations(prev => prev.map(c => c.id !== convo.id ? c : {
+        ...c,
+        snippet: text,
+        messages: [...c.messages, { id: `m-${Date.now()}`, sender: 'ai' as const, senderName: 'AI', text, time: 'Just now' }],
+      }));
+    }
+    const entry: LogItem = { id: `l-${Date.now()}`, when: 'Just now', lead: q.lead, channel: q.channel, kind: q.kind, text, status: 'Sent' };
     setCfg(prev => ({ ...prev, queue: prev.queue.filter(x => x.id !== q.id), log: [entry, ...prev.log] }));
-    onNotify?.(status === 'Sent' ? 'Message sent' : 'Message skipped', status === 'Sent' ? `${q.kind} to ${q.lead} on ${q.channel} was sent.` : `The ${q.kind.toLowerCase()} to ${q.lead} will not be sent.`);
+    onNotify?.('Message sent', convo ? `${q.kind} to ${q.lead} was added to their ${convo.channel} conversation in the Inbox.` : `${q.kind} to ${q.lead} on ${q.channel} was sent.`);
   };
   const filters: Array<'All' | LogStatus> = ['All', 'Replied', 'Delivered', 'Sent', 'Held for quiet hours', 'Skipped'];
   const rows = cfg.log.filter(l => filter === 'All' || l.status === filter);
