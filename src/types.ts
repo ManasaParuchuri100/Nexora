@@ -39,6 +39,7 @@ export type NavCategory =
 
 export type SubCategory = 
   | 'unattended'
+  | 'activity'
   // 1. Overview subcategories
   | 'dashboard'
   // 2. Inbox subcategories

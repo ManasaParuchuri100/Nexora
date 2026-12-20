@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { NavCategory, SubCategory } from '../../types';
 import { useConversations } from '../../data/conversations';
 import { PageHeader } from '../ui';
@@ -13,6 +13,8 @@ import ActivityTab from './agent/ActivityTab';
 interface AgentViewProps {
   onNavigate: (category: NavCategory, subCategory?: SubCategory) => void;
   onNotify?: (title: string, desc: string) => void;
+  /** Opens a specific tab, for example the activity log from the Inbox approvals notice. */
+  initialTab?: string;
 }
 
 type AgentTab = 'overview' | 'tone' | 'channels' | 'followups' | 'safeguards' | 'activity';
@@ -127,9 +129,10 @@ function Overview({ cfg, setCfg, onNavigate, go }: TabProps & { go: (t: AgentTab
   );
 }
 
-export default function AgentView({ onNavigate, onNotify }: AgentViewProps) {
+export default function AgentView({ onNavigate, onNotify, initialTab }: AgentViewProps) {
   const [cfg, setCfg] = useAgent();
-  const [tab, setTab] = useState<AgentTab>('overview');
+  const [tab, setTab] = useState<AgentTab>(initialTab === 'activity' ? 'activity' : 'overview');
+  useEffect(() => { if (initialTab === 'activity') setTab('activity'); }, [initialTab]);
   const tabs: Array<{ id: AgentTab; label: string; count?: number }> = [
     { id: 'overview', label: 'Overview' },
     { id: 'tone', label: 'Communication style' },

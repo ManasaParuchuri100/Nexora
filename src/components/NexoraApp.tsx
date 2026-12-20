@@ -502,7 +502,7 @@ export default function NexoraApp({
                   </button>
                 </div>
               </div>
-              <ApprovalsNotice onReview={() => handleSelectNav('agent')} />
+              <ApprovalsNotice onReview={() => handleSelectNav('agent', 'activity')} />
               <EngageView
                 activeSubCategory={activeSubCategory}
                 leads={liveLeads}
@@ -538,7 +538,7 @@ export default function NexoraApp({
 
             {/* Engagement Agent */}
             {activeCategory === 'agent' && (
-              <AgentView onNavigate={handleSelectNav} onNotify={showToast} />
+              <AgentView onNavigate={handleSelectNav} onNotify={showToast} initialTab={activeSubCategory} />
             )}
 
             {/* 4. CONTENT (Create, Schedule, Library) */}
