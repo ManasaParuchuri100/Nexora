@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { X } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { 
@@ -38,6 +38,7 @@ import CampaignsView from './app/CampaignsView';
 import AnalyticsView from './app/AnalyticsView';
 import MarketIntelligenceView from './app/MarketIntelligenceView';
 import OnboardingView from './app/OnboardingView';
+import { AiPauseSwitch, ApprovalsNotice } from './app/inbox/InboxAgentControls';
 import OnboardingFlow from './OnboardingFlow';
 import { getSetupStatus } from '../data/setup';
 import SettingsView from './app/SettingsView';
@@ -79,6 +80,8 @@ export default function NexoraApp({
   // Application Data States
   const [metrics, setMetrics] = useState<StatMetric[]>(INITIAL_METRICS);
   const [leads, setLeads] = useState<Lead[]>(INITIAL_LEADS);
+  // Everything except the Leads page itself works with live (not archived) leads.
+  const liveLeads = useMemo(() => leads.filter(l => !l.archived), [leads]);
   const [trendingTopics, setTrendingTopics] = useState<TrendingTopic[]>(INITIAL_TRENDING_TOPICS);
   const [campaigns, setCampaigns] = useState<Campaign[]>(INITIAL_CAMPAIGNS);
   const [assets, setAssets] = useState<GeneratedAsset[]>(INITIAL_GENERATED_ASSETS);
@@ -285,24 +288,41 @@ export default function NexoraApp({
     setActiveModal('lead-details');
   };
 
-  const handleDeleteLeads = (ids: string[]) => {
+  // Archive, not delete: the lead, its conversations and its follow-ups all stay and can be restored.
+  const handleArchiveLeads = (ids: string[]) => {
+    if (!ids.length) return;
+    setLeads(prev => prev.map(l => (ids.includes(l.id) ? { ...l, archived: true } : l)));
+    showToast(
+      'Archived',
+      `${ids.length} lead${ids.length > 1 ? 's' : ''} archived. Conversations and follow-ups are kept.`,
+      {
+        label: 'Undo',
+        onClick: () => {
+          setLeads(prev => prev.map(l => (ids.includes(l.id) ? { ...l, archived: false } : l)));
+          showToast('Restored', `Restored ${ids.length} lead${ids.length > 1 ? 's' : ''}.`);
+        }
+      },
+      8000
+    );
+  };
+
+  const handleRestoreLeads = (ids: string[]) => {
+    if (!ids.length) return;
+    setLeads(prev => prev.map(l => (ids.includes(l.id) ? { ...l, archived: false } : l)));
+    showToast('Restored', `Restored ${ids.length} lead${ids.length > 1 ? 's' : ''}.`);
+  };
+
+  // Permanent removal is only offered from the Archived view.
+  const handlePurgeLeads = (ids: string[]) => {
     if (!ids.length) return;
     const deletedLeadsList = leads.filter(l => ids.includes(l.id));
     const deletedConvosList = conversations.filter(c => ids.includes(c.id) || (c.leadReferenceId && ids.includes(c.leadReferenceId)));
     const deletedTasksList = ids.flatMap(id => getFollowUpsForLead(id));
-
-    // Remove leads
     setLeads(prev => prev.filter(l => !ids.includes(l.id)));
-    // Remove linked conversations
     setGlobalConversations(prev => prev.filter(c => !ids.includes(c.id) && (!c.leadReferenceId || !ids.includes(c.leadReferenceId))));
-    // Delete follow-up tasks
-    ids.forEach(id => {
-      getFollowUpsForLead(id).forEach(task => deleteFollowUp(task.id));
-    });
-
-    // 8-second Undo toast
+    ids.forEach(id => { getFollowUpsForLead(id).forEach(task => deleteFollowUp(task.id)); });
     showToast(
-      'Leads Deleted',
+      'Deleted permanently',
       `Removed ${ids.length} lead${ids.length > 1 ? 's' : ''}.`,
       {
         label: 'Undo',
@@ -455,7 +475,7 @@ export default function NexoraApp({
             {activeCategory === 'overview' && (
               <OverviewView
                 metrics={metrics}
-                leads={leads}
+                leads={liveLeads}
                 campaigns={campaigns}
                 trendingTopics={trendingTopics}
                 onNavigate={handleSelectNav}
@@ -475,13 +495,17 @@ export default function NexoraApp({
                   <h1 className="text-[22px] leading-[1.25] font-semibold tracking-[-0.02em] text-ink m-0">Inbox</h1>
                   <p className="text-[13px] text-ink-3 m-0 hidden sm:block">One conversation, one lead record, one clear owner.</p>
                 </div>
-                <button type="button" className="nx-btn sm" onClick={() => handleSelectNav('settings', 'channels')}>
-                  Manage channels
-                </button>
+                <div className="flex items-center gap-4">
+                  <AiPauseSwitch onNotify={showToast} />
+                  <button type="button" className="nx-btn sm" onClick={() => handleSelectNav('settings', 'channels')}>
+                    Manage channels
+                  </button>
+                </div>
               </div>
+              <ApprovalsNotice onReview={() => handleSelectNav('agent')} />
               <EngageView
                 activeSubCategory={activeSubCategory}
-                leads={leads}
+                leads={liveLeads}
                 onNavigateSub={(sub) => handleSelectNav('inbox', sub)}
                 onSelectLead={handleSelectLead}
                 onNotify={showToast}
@@ -503,7 +527,9 @@ export default function NexoraApp({
                 onSelectLead={handleSelectLead}
                 onAddLeadModal={() => setActiveModal('lead')}
                 onUpdateLead={handleUpdateLead}
-                onDeleteLeads={handleDeleteLeads}
+                onDeleteLeads={handleArchiveLeads}
+                onRestoreLeads={handleRestoreLeads}
+                onPurgeLeads={handlePurgeLeads}
                 onNavigateInbox={handleNavigateInbox}
                 onNotify={showToast}
                 isFirstRun={isFirstRun}

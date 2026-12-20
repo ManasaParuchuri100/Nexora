@@ -203,7 +203,7 @@ const DEFAULT_RULES: Rule[] = [
   { id: 'r2', trigger: 'A lead becomes Hot', action: 'Notify a salesperson', approval: false, enabled: true, lastFired: '22 min ago' },
   { id: 'r3', trigger: 'A lead is silent for 2 days', action: 'Create a follow-up', approval: true, enabled: true, lastFired: '1 h ago' },
 ];
-interface Handoff { onRequest: boolean; highValue: boolean; lowConfidence: boolean; threshold: string; notify: string }
+interface Handoff { onRequest: boolean; highValue: boolean; lowConfidence: boolean; threshold: string; notify: string; fallbackOwner?: string }
 const DEFAULT_HANDOFF: Handoff = { onRequest: true, highValue: true, lowConfidence: true, threshold: '50000', notify: 'Sales team' };
 
 export function AutomationSection({ onNotify }: { onNotify?: Notify }) {
@@ -263,7 +263,12 @@ export function AutomationSection({ onNotify }: { onNotify?: Notify }) {
             {['Sales team', 'Admins', 'Owner'].map(o => <option key={o}>{o}</option>)}
           </select>
         </div>
-        <p className="text-[12px] text-ink-3 mt-2 mb-0">Changes here are saved as you make them.</p>
+        <div className="flex items-center gap-2 text-[13px] pt-3 flex-wrap">When an enquiry has no owner, assign it to
+          <select value={handoff.fallbackOwner || 'Rahul — Sales'} onChange={e => setHandoff({ ...handoff, fallbackOwner: e.target.value })} aria-label="Fallback owner" className="w-[190px]">
+            {['Rahul — Sales', 'Sarah — Solutions', 'Priya — AE', 'Mateo Petty'].map(o => <option key={o}>{o}</option>)}
+          </select>
+        </div>
+        <p className="text-[12px] text-ink-3 mt-2 mb-0">Used by the Unattended view in Leads. Changes here are saved as you make them.</p>
       </div>
 
       {editing && (

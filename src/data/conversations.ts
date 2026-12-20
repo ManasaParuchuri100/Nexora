@@ -48,6 +48,8 @@ export interface ConversationItem {
   waitingForHuman?: boolean;
   /** True once a person has taken over: the AI stays paused until it is handed back. */
   humanControl?: boolean;
+  /** The customer asked not to be contacted. Replies and follow-ups are blocked. */
+  optedOut?: boolean;
 }
 
 /** Who is replying to this customer right now. */

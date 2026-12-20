@@ -38,6 +38,7 @@ export type NavCategory =
   | 'assistant';
 
 export type SubCategory = 
+  | 'unattended'
   // 1. Overview subcategories
   | 'dashboard'
   // 2. Inbox subcategories
@@ -177,6 +178,8 @@ export interface Lead {
   tag?: LeadTag;
   description?: string;
   assignee?: LeadAssignee;
+  /** Archived leads are hidden from every list and can be restored. */
+  archived?: boolean;
   date?: string;
   attachmentsCount?: number;
   messagesCount?: number;

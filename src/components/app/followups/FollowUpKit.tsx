@@ -49,6 +49,7 @@ import {
   scheduleCall,
   rescheduleCall,
   cancelCall,
+  confirmCall,
 } from '../../../data/followUps';
 import { PlatformLogo, PLATFORM_LABELS, PLATFORM_COLORS } from '../../ui';
 
@@ -1080,7 +1081,26 @@ export function FollowUpRow({
   const primary = (() => {
     if (task.completedAt) return null;
     if (isCall) {
-      if (bucket === 'overdue' || startsSoon) return { label: 'Log call', primary: true, run: () => onOpenModal({ type: 'outcome', task }) };
+      if (bucket === 'overdue' || startsSoon) {
+        return {
+          label: 'Attended',
+          primary: true,
+          run: () => {
+            completeFollowUp(task.id, { outcome: 'call_connected', note: 'Attended', scheduleNext: false });
+            onNotify?.('Marked attended', `${task.title}. Move the lead forward from its profile.`);
+          },
+        };
+      }
+      if (!task.meeting?.confirmed) {
+        return {
+          label: 'Confirm',
+          primary: true,
+          run: () => {
+            const eventId = confirmCall(task.id);
+            onNotify?.('Booking confirmed', `${task.title} is on the calendar${eventId ? ` (event ${eventId})` : ''}.`);
+          },
+        };
+      }
       return { label: 'Reschedule', primary: false, run: () => onOpenModal({ type: 'call', editing: task }) };
     }
     if (replied) return { label: 'Open conversation', primary: true, run: () => lead && (onOpenConversation ?? onOpenLead)?.(lead) };
@@ -1152,6 +1172,11 @@ export function FollowUpRow({
 
         <div className="flex items-center gap-[6px] flex-wrap mt-2">
           {isCall && <CallChip task={task} onNotify={onNotify} />}
+          {isCall && !task.completedAt && (
+            task.meeting?.confirmed
+              ? <span className="nx-tag green">Confirmed{task.meeting.eventId ? ` · ${task.meeting.eventId}` : ''}</span>
+              : <span className="nx-tag amber">Link sent · not confirmed</span>
+          )}
           {!compact && lead && (
             <span className={`nx-tag ${temperature === 'HOT' ? 'red' : temperature === 'WARM' ? 'amber' : ''}`}>
               {temperature.charAt(0) + temperature.slice(1).toLowerCase()} · {lead.score}
@@ -1174,7 +1199,7 @@ export function FollowUpRow({
           )}
           {task.completedAt && task.outcome && (
             <span className={`nx-tag ${task.outcome === 'replied' || task.outcome === 'meeting_booked' || task.outcome === 'call_connected' ? 'green' : task.outcome === 'not_interested' || task.outcome === 'no_show' ? 'red' : ''}`}>
-              {task.outcome === 'call_connected' ? 'Call held' : OUTCOME_LABELS[task.outcome]}
+              {task.outcome === 'call_connected' ? (task.meeting ? 'Attended' : 'Call held') : OUTCOME_LABELS[task.outcome]}
             </span>
           )}
         </div>
@@ -1188,6 +1213,18 @@ export function FollowUpRow({
       </div>
 
       <div className="flex items-center gap-[7px] shrink-0 self-center relative" ref={menuRef}>
+        {isCall && !task.completedAt && (bucket === 'overdue' || startsSoon) && (
+          <button
+            type="button"
+            className="nx-btn sm"
+            onClick={() => {
+              const res = completeFollowUp(task.id, { outcome: 'no_show', note: 'Did not attend' });
+              onNotify?.('Marked no-show', res.next ? 'A rebooking message is waiting for your approval in Follow-ups.' : 'No rebooking task was created.');
+            }}
+          >
+            No-show
+          </button>
+        )}
         {primary && (
           <button type="button" className={`nx-btn sm ${primary.primary ? 'primary' : ''}`} onClick={primary.run}>
             {primary.label}{primary.primary ? ' →' : ''}

@@ -30,6 +30,7 @@ import {
 } from 'lucide-react';
 import { Lead, SubCategory } from '../../types';
 import { ConversationItem, useConversations, handlerOf } from '../../data/conversations';
+import { proposedReplyFor } from '../../lib/inboxSafety';
 import { useFollowUps, getBucket, formatDue, customCallTitle } from '../../data/followUps';
 import { FollowUpModals, AnyFollowUpModal, CallChip } from './followups/FollowUpKit';
 import { BRAND_NAME } from '../../config/brand';
@@ -274,6 +275,10 @@ export default function EngageView({
   const handleSendMessage = () => {
     const trimmed = replyInput.trim();
     if (!trimmed && attachedFiles.length === 0) return;
+    if (currentConvo?.optedOut && composerMode === 'reply') {
+      onNotify?.('Message blocked', `${currentConvo.name} opted out. Add an internal note instead.`);
+      return;
+    }
 
     const textToSend = trimmed || (attachedFiles.length > 0 ? `Sent attachment: ${attachedFiles.map(f => f.name).join(', ')}` : '');
     const isNote = composerMode === 'note';
@@ -846,6 +851,7 @@ export default function EngageView({
                       {currentConvo.name}
                     </span>
                     <span className="nx-tag teal hidden 2xl:inline-flex">{currentConvo.stage}</span>
+                    {currentConvo.optedOut && <span className="nx-tag red">Opted out</span>}
                     <span className={`nx-tag hidden 2xl:inline-flex ${currentConvo.score >= 90 ? 'green' : currentConvo.score >= 80 ? 'amber' : 'red'}`}>
                       Score {currentConvo.score}
                     </span>
@@ -1002,7 +1008,24 @@ export default function EngageView({
                         <div className="mt-1">
                           {currentConvo.aiAlert?.reason || 'The customer needs a person before this thread can continue.'} Nobody is replying yet. Assigned to {currentConvo.assignedTo}.
                         </div>
-                        <div className="flex items-center gap-2 mt-1.5 flex-wrap">
+                        {(() => {
+                          const pr = proposedReplyFor(currentConvo);
+                          return (
+                            <div className="mt-2 rounded-lg bg-surface border border-line-subtle p-3 text-ink">
+                              <div className="text-[11px] font-semibold uppercase tracking-wider text-ink-3">Proposed reply · not sent</div>
+                              <p className="m-0 mt-1 text-[13px] leading-[1.6] whitespace-pre-wrap">{pr.text}</p>
+                              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-ink-3">
+                                <span>Source: {pr.source.title} · updated {pr.source.updated}</span>
+                                {pr.source.stale && <span className="text-warn font-medium">Out of date, so a person must review it</span>}
+                                <span>Approved by: nobody yet</span>
+                              </div>
+                              <Button className="mt-2" variant="secondary" size="sm" onClick={() => { setReplyInput(pr.text); setComposerMode('reply'); setComposerOpen(true); }}>
+                                Use this reply
+                              </Button>
+                            </div>
+                          );
+                        })()}
+                        <div className="flex items-center gap-2 mt-2 flex-wrap">
                           <Button variant="primary" size="sm" onClick={handleTakeover}>
                             Take over
                           </Button>
@@ -1101,6 +1124,11 @@ export default function EngageView({
             </div>
 
             {/* Composer */}
+            {currentConvo.optedOut && (
+              <div className="px-5 py-2 text-[12px] bg-danger-soft text-danger shrink-0" role="status">
+                {currentConvo.name} opted out of messages. Replies and follow-ups are blocked. You can still add internal notes.
+              </div>
+            )}
             <div className="px-4 py-3 border-t border-line-subtle bg-surface space-y-2 shrink-0">
               {!composerOpen ? (
                 <button
@@ -1241,7 +1269,7 @@ export default function EngageView({
                     variant="primary"
                     size="sm"
                     onClick={handleSendMessage}
-                    disabled={!replyInput.trim() && attachedFiles.length === 0}
+                    disabled={(!replyInput.trim() && attachedFiles.length === 0) || (currentConvo.optedOut === true && composerMode === 'reply')}
                     leadingIcon={<Send className="w-3.5 h-3.5" />}
                   >
                     Send
@@ -1417,6 +1445,22 @@ export default function EngageView({
                 </ul>
               </div>
             )}
+
+            {/* Contact preference: an opted-out customer is never messaged */}
+            <div className="flex items-start justify-between gap-3 pt-4 border-t border-line-subtle">
+              <div>
+                <span className="font-semibold text-ink-3 uppercase text-xs tracking-wider block">Contact preference</span>
+                <p className="m-0 mt-1 text-[12px] text-ink-3">{currentConvo.optedOut ? 'Opted out. Replies and follow-ups are blocked.' : 'Can be messaged.'}</p>
+              </div>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={!!currentConvo.optedOut}
+                aria-label="Customer opted out of messages"
+                className={`nx-toggle ${currentConvo.optedOut ? 'on' : ''}`}
+                onClick={() => setConversations(prev => prev.map(c => (c.id === currentConvo.id ? { ...c, optedOut: !c.optedOut } : c)))}
+              />
+            </div>
 
             {/* 6. Next action & Lead Profile CTAs */}
             <div className="space-y-2 pt-4 border-t border-line-subtle">

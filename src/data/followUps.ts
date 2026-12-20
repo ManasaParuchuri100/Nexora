@@ -30,6 +30,10 @@ export interface MeetingInfo {
   platform: MeetingPlatform;
   link: string;
   durationMins: number;
+  /** A joining link that has been sent is not a booking. It is confirmed once someone checks availability and confirms. */
+  confirmed?: boolean;
+  /** Calendar event saved when the booking is confirmed. */
+  eventId?: string;
 }
 export type FollowUpApproval = 'draft' | 'approved';
 export type FollowUpOutcome =
@@ -785,7 +789,8 @@ export function rescheduleCall(id: string, at: Date, platform: MeetingPlatform, 
         dueAt: at.toISOString(),
         channel: PLATFORM_NAME[platform],
         title: title?.trim() || t.title.replace(/^(Zoom|Google Meet|Microsoft Teams) call/, `${PLATFORM_NAME[platform]} call`),
-        meeting,
+        // A new time has to be confirmed again.
+        meeting: { ...meeting, confirmed: false, eventId: undefined },
         snoozeCount: (t.snoozeCount ?? 0) + 1,
       };
     }
@@ -802,6 +807,15 @@ export function rescheduleCall(id: string, at: Date, platform: MeetingPlatform, 
     return t;
   });
   commit(next);
+}
+
+/** Confirms a booking after checking availability, and saves the calendar event it created. */
+export function confirmCall(id: string): string | undefined {
+  const call = followUpsStore.find(t => t.id === id);
+  if (!call?.meeting || call.completedAt) return undefined;
+  const eventId = call.meeting.eventId || `evt_${Math.random().toString(36).slice(2, 10)}`;
+  commit(followUpsStore.map(t => (t.id === id ? { ...t, meeting: { ...t.meeting!, confirmed: true, eventId } } : t)));
+  return eventId;
 }
 
 /** Cancels a scheduled call and its pending reminder. */

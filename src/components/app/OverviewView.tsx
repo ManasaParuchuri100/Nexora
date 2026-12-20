@@ -18,7 +18,8 @@ import {
   MessageSquare,
   FileText,
   UserCheck,
-  Megaphone
+  Megaphone,
+  UserX,
 } from 'lucide-react';
 import { StatMetric, Lead, Campaign, TrendingTopic, NavCategory, SubCategory } from '../../types';
 import { useInboxCounts, getTopPricingConversation } from '../../data/conversations';
@@ -402,6 +403,9 @@ export default function OverviewView({
     };
   }, [datePreset, customRange]);
 
+  // Leads nobody owns, or that have no next step.
+  const unattendedCount = leads.filter(l => !l.archived && (!l.assignee?.name || !allFollowUps.some(t => t.leadId === l.id && !t.completedAt))).length;
+
   // Needs you rows configuration
   const needsYouRows = [
     {
@@ -439,6 +443,15 @@ export default function OverviewView({
       icon: CalendarIcon,
       iconBg: 'bg-ok-soft text-ok',
       onClick: () => onNavigate('inbox', 'ready-to-book')
+    },
+    {
+      id: 'needs-you-row-5',
+      show: unattendedCount > 0,
+      title: `${unattendedCount} lead${unattendedCount === 1 ? '' : 's'} with no owner or no next step`,
+      detail: 'Give each an owner and a follow-up so no enquiry is missed',
+      icon: UserX,
+      iconBg: 'bg-warn-soft text-warn',
+      onClick: () => onNavigate('leads', 'unattended')
     }
   ].filter(r => r.show);
 
@@ -525,7 +538,7 @@ export default function OverviewView({
     },
   ];
 
-  const rowActionLabels = ['Review conversations', 'Review follow-ups', 'Review pricing requests', 'Book the call'];
+  const rowActionLabels = ['Review conversations', 'Review follow-ups', 'Review pricing requests', 'Book the call', 'Review unattended leads'];
   const rowTone = (iconBg: string) =>
     iconBg.includes('danger') ? 'red' : iconBg.includes('warn') ? 'amber' : iconBg.includes('ok') ? 'green' : '';
 

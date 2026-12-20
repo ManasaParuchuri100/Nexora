@@ -53,6 +53,7 @@ import {
   formatINR 
 } from '../../lib/pipeline';
 import { deriveTemperature } from '../../lib/leadIntel';
+import { readSaved } from './settings/store';
 import { formatRelative } from '../../lib/time';
 import { 
   useFollowUps, 
@@ -76,6 +77,8 @@ export interface LeadsViewProps {
   onAddLeadModal: () => void;
   onUpdateLead?: (updated: Lead) => void;
   onDeleteLeads?: (ids: string[]) => void;
+  onRestoreLeads?: (ids: string[]) => void;
+  onPurgeLeads?: (ids: string[]) => void;
   onNavigateInbox?: (lead: Lead) => void;
   onNotify?: (title: string, desc: string, action?: { label: string; onClick: () => void }) => void;
   isFirstRun?: boolean;
@@ -151,17 +154,31 @@ function formatStageValue(total: number): string {
 
 export default function LeadsView({
   activeSubCategory,
-  leads,
+  leads: allLeads,
   selectedLead,
   onNavigateSub,
   onSelectLead,
   onAddLeadModal,
   onUpdateLead,
   onDeleteLeads,
+  onRestoreLeads,
+  onPurgeLeads,
   onNavigateInbox,
   onNotify,
   isFirstRun = false
 }: LeadsViewProps) {
+  // Archived leads are kept out of every list except the Archived view.
+  const leads = useMemo(() => allLeads.filter(l => !l.archived), [allLeads]);
+  const archivedLeads = useMemo(() => allLeads.filter(l => l.archived), [allLeads]);
+  const fallbackOwner = readSaved<{ fallbackOwner?: string }>('nexora_handoff_v1').fallbackOwner || 'Rahul — Sales';
+
+  /** Why a lead needs someone's attention: nobody owns it, or nothing is planned next. */
+  const attentionReasons = (l: Lead): string[] => {
+    const out: string[] = [];
+    if (!l.assignee?.name) out.push('No owner');
+    if (!getNextFollowUp(l.id)) out.push('No next step');
+    return out;
+  };
   // Skeleton loading for 400ms on first render
   const [isLoading, setIsLoading] = useState(true);
   useEffect(() => {
@@ -182,6 +199,11 @@ export default function LeadsView({
     } else {
       setTopTab('leads');
     }
+  }, [activeSubCategory]);
+
+  // Arriving from Overview with the Unattended view
+  useEffect(() => {
+    if (activeSubCategory === 'unattended') setActiveViewChip('Unattended');
   }, [activeSubCategory]);
 
   // Layout switcher: 'table' vs 'board'
@@ -315,7 +337,7 @@ export default function LeadsView({
 
   // Filtered and Sorted Leads
   const filteredLeads = useMemo(() => {
-    let list = leads.filter(l => {
+    let list = (activeViewChip === 'Archived' ? archivedLeads : leads).filter(l => {
       const stage = getLeadStage(l);
       const temp = deriveTemperature(l.score, l.temperatureOverride);
 
@@ -323,6 +345,7 @@ export default function LeadsView({
       if (activeViewChip === 'Hot' && temp !== 'HOT') {
         return false;
       }
+      if (activeViewChip === 'Unattended' && attentionReasons(l).length === 0) return false;
       if (activeViewChip === 'Needs follow-up') {
         const nextTask = getNextFollowUp(l.id);
         if (!nextTask) return false;
@@ -532,10 +555,12 @@ export default function LeadsView({
   };
 
   const handleBulkDelete = () => {
-    if (onDeleteLeads) {
+    if (activeViewChip === 'Archived') {
+      onPurgeLeads?.(selectedIds);
+    } else if (onDeleteLeads) {
       onDeleteLeads(selectedIds);
     } else if (onNotify) {
-      onNotify('Leads Deleted', `Removed ${selectedIds.length} selected leads.`);
+      onNotify('Leads archived', `Archived ${selectedIds.length} selected leads.`);
     }
     setSelectedIds([]);
     setIsConfirmingDelete(false);
@@ -904,7 +929,18 @@ export default function LeadsView({
                     const bucket = getBucket(task);
                     return bucket === 'overdue' || bucket === 'today';
                   }).length 
-                }
+                },
+                {
+                  id: 'Unattended',
+                  label: (
+                    <span className="inline-flex items-center gap-1">
+                      <AlertTriangle className="w-3.5 h-3.5 text-warn" />
+                      Unattended
+                    </span>
+                  ),
+                  count: leads.filter(l => attentionReasons(l).length > 0).length
+                },
+                ...(archivedLeads.length > 0 ? [{ id: 'Archived', label: <span>Archived</span>, count: archivedLeads.length }] : [])
               ].map(tab => {
                 const isActive = activeViewChip === tab.id;
                 return (
@@ -1324,10 +1360,10 @@ export default function LeadsView({
               {isConfirmingDelete ? (
                 <div className="flex items-center gap-2 animate-fadeIn">
                   <span className="text-xs font-medium text-danger">
-                    Delete {selectedIds.length} lead{selectedIds.length > 1 ? 's' : ''}? This can be undone.
+                    {activeViewChip === 'Archived' ? 'Delete' : 'Archive'} {selectedIds.length} lead{selectedIds.length > 1 ? 's' : ''}? {activeViewChip === 'Archived' ? 'Their conversations and follow-ups are deleted too.' : 'You can restore them from Archived.'}
                   </span>
                   <Button size="sm" variant="danger" onClick={handleBulkDelete}>
-                    Confirm Delete
+                    {activeViewChip === 'Archived' ? 'Delete permanently' : 'Confirm archive'}
                   </Button>
                   <Button size="sm" variant="ghost" onClick={() => setIsConfirmingDelete(false)}>
                     Cancel
@@ -1416,8 +1452,13 @@ export default function LeadsView({
                     leadingIcon={<Trash2 className="w-3.5 h-3.5" />}
                     onClick={() => setIsConfirmingDelete(true)}
                   >
-                    Delete
+                    {activeViewChip === 'Archived' ? 'Delete permanently' : 'Archive'}
                   </Button>
+                  {activeViewChip === 'Archived' && (
+                    <Button size="sm" variant="secondary" onClick={() => { onRestoreLeads?.(selectedIds); setSelectedIds([]); }}>
+                      Restore
+                    </Button>
+                  )}
                   <Button
                     size="sm"
                     variant="ghost"
@@ -1443,6 +1484,28 @@ export default function LeadsView({
               </button>
             </div>
           )}
+
+          {activeViewChip === 'Unattended' && (() => {
+            const unowned = leads.filter(l => !l.assignee?.name);
+            const noStep = leads.filter(l => !getNextFollowUp(l.id)).length;
+            return (
+              <div className="flex flex-wrap items-center justify-between gap-3 py-3 border-b border-line-subtle text-[13px] text-ink-2" role="status">
+                <span><strong className="text-ink">{unowned.length}</strong> without an owner · <strong className="text-ink">{noStep}</strong> without a next step</span>
+                {unowned.length > 0 && onUpdateLead && (
+                  <button
+                    type="button"
+                    className="nx-btn sm primary"
+                    onClick={() => {
+                      unowned.forEach(l => onUpdateLead({ ...l, assignee: { name: fallbackOwner, role: 'Sales' } }));
+                      onNotify?.('Owners assigned', `${unowned.length} lead${unowned.length === 1 ? '' : 's'} assigned to ${fallbackOwner}.`);
+                    }}
+                  >
+                    Assign {unowned.length} to {fallbackOwner}
+                  </button>
+                )}
+              </div>
+            );
+          })()}
 
           {/* ========================================================
               LAYOUT A: TABLE VIEW
@@ -1643,6 +1706,7 @@ export default function LeadsView({
                                   {hasSeparateContactName ? (
                                     <p className="text-[12px] text-ink-3 truncate leading-tight mt-1 mb-0">
                                       {lead.name} · {formatRelative(lead.lastActivityAt || lead.createdAt)}
+                                      {activeViewChip === 'Unattended' && <span className="text-warn"> · {attentionReasons(lead).join(', ')}</span>}
                                     </p>
                                   ) : (
                                     <p className="text-xs text-ink-3 italic">
