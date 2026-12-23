@@ -1,6 +1,6 @@
 import React from 'react';
 import { Card, Switch, TabProps } from './shared';
-import { GOALS, MESSAGE_CHANNELS, MessageChannel, Sequence, SequenceStep } from './agentData';
+import { GOALS, STEP_CHANNELS, StepChannel, Sequence, SequenceStep } from './agentData';
 
 const uid = () => Math.random().toString(36).slice(2, 8);
 
@@ -12,7 +12,7 @@ export default function FollowUpsTab({ cfg, setCfg, onNotify }: TabProps) {
   const addStep = (s: Sequence) => {
     if (s.steps.length >= 6) return;
     const last = s.steps[s.steps.length - 1];
-    upSeq(s.id, { steps: [...s.steps, { id: uid(), value: (last?.value ?? 1) + 2, unit: last?.unit ?? 'days', channel: last?.channel ?? 'WhatsApp', goal: 'Check-in' }] });
+    upSeq(s.id, { steps: [...s.steps, { id: uid(), value: (last?.value ?? 1) + 2, unit: last?.unit ?? 'days', channel: (last?.channel as StepChannel) ?? 'WhatsApp', goal: 'Check-in' }] });
   };
   const removeStep = (s: Sequence, stepId: string) => upSeq(s.id, { steps: s.steps.filter(x => x.id !== stepId) });
 
@@ -70,16 +70,17 @@ export default function FollowUpsTab({ cfg, setCfg, onNotify }: TabProps) {
               <li key={st.id} className="flex flex-wrap items-center gap-x-3 gap-y-2 py-3 border-b border-line-subtle last:border-0">
                 <span className="w-6 h-6 rounded-full bg-brand-soft text-brand text-[12px] font-semibold grid place-items-center shrink-0">{i + 1}</span>
                 <div className="flex items-center gap-2">
-                  <input type="number" min={1} max={60} value={st.value} onChange={e => upStep(s.id, st.id, { value: Math.max(1, Math.min(60, Number(e.target.value) || 1)) })} aria-label={`Step ${i + 1} delay`} className="w-[72px]" />
-                  <select value={st.unit} onChange={e => upStep(s.id, st.id, { unit: e.target.value as any })} aria-label={`Step ${i + 1} unit`} className="w-auto">
+                  <input type="number" min={1} max={st.unit === 'minutes' ? 59 : 60} value={st.value} onChange={e => upStep(s.id, st.id, { value: Math.max(1, Math.min(st.unit === 'minutes' ? 59 : 60, Number(e.target.value) || 1)) })} aria-label={`Step ${i + 1} delay`} className="w-[72px]" />
+                  <select value={st.unit} onChange={e => upStep(s.id, st.id, { unit: e.target.value as SequenceStep['unit'], value: e.target.value === 'minutes' ? Math.min(st.value, 59) : st.value })} aria-label={`Step ${i + 1} unit`} className="w-auto">
+                    <option value="minutes">minutes</option>
                     <option value="hours">hours</option>
                     <option value="days">days</option>
                   </select>
                   <span className="text-[13px] text-ink-3">{s.anchor === 'after' ? 'after' : 'before the call'}</span>
                 </div>
                 <span className="text-[13px] text-ink-3">via</span>
-                <select value={st.channel} onChange={e => upStep(s.id, st.id, { channel: e.target.value as MessageChannel })} aria-label={`Step ${i + 1} channel`} className="w-auto">
-                  {MESSAGE_CHANNELS.map(c => <option key={c}>{c}</option>)}
+                <select value={st.channel} onChange={e => upStep(s.id, st.id, { channel: e.target.value as StepChannel })} aria-label={`Step ${i + 1} channel`} className="w-auto">
+                  {STEP_CHANNELS.map(c => <option key={c}>{c}</option>)}
                 </select>
                 <select value={st.goal} onChange={e => upStep(s.id, st.id, { goal: e.target.value })} aria-label={`Step ${i + 1} message`} className="w-auto flex-1 min-w-[180px]">
                   {[...GOALS, ...(GOALS.includes(st.goal) ? [] : [st.goal])].map(g => <option key={g}>{g}</option>)}

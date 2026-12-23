@@ -17,6 +17,9 @@ export const TONES: Array<{ id: Tone; hint: string }> = [
 
 export const MESSAGE_CHANNELS = ['WhatsApp', 'Email', 'Instagram', 'LinkedIn', 'Facebook'] as const;
 export type MessageChannel = (typeof MESSAGE_CHANNELS)[number];
+/** Automated sequences send by WhatsApp or email only. */
+export const STEP_CHANNELS = ['WhatsApp', 'Email'] as const;
+export type StepChannel = (typeof STEP_CHANNELS)[number];
 
 export interface ChannelPref {
   enabled: boolean;
@@ -28,7 +31,7 @@ export interface ChannelPref {
   dailyLimit: string;
 }
 
-export interface SequenceStep { id: string; value: number; unit: 'hours' | 'days'; channel: MessageChannel; goal: string }
+export interface SequenceStep { id: string; value: number; unit: 'minutes' | 'hours' | 'days'; channel: StepChannel; goal: string }
 export interface Sequence {
   id: string;
   name: string;
