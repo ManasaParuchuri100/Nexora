@@ -331,6 +331,9 @@ export interface VisitBooking { id: string; lead: string; campaign: string; outc
 
 /** Sample spend per campaign, in INR. Real spend comes from the ad accounts. */
 export const VISIT_SPEND = 12000;
+/** Sample leads each campaign brought in, including ones that never booked a visit. */
+export const CAMPAIGN_LEADS: Record<string, number> = { 'Diwali offer': 14, 'Reactivate 2025': 9 };
+export const UNATTRIBUTED_LEADS = 6;
 export const VISIT_CAMPAIGNS = ['Diwali offer', 'Reactivate 2025'];
 
 export const INITIAL_VISITS: VisitBooking[] = [
@@ -353,6 +356,8 @@ export interface VisitStats {
   spend: number;
   perAttended: number | null;
   perCustomer: number | null;
+  leads: number;
+  perLead: number | null;
 }
 
 export function visitStats(visits: VisitBooking[], campaign?: string): VisitStats {
@@ -363,6 +368,7 @@ export function visitStats(visits: VisitBooking[], campaign?: string): VisitStat
   const upcoming = rows.filter(v => v.outcome === 'Booked').length;
   const campaigns = campaign ? 1 : new Set(rows.map(v => v.campaign)).size;
   const spend = VISIT_SPEND * campaigns;
+  const leads = campaign ? (CAMPAIGN_LEADS[campaign] ?? 0) : [...new Set(rows.map(v => v.campaign))].reduce((n, c) => n + (CAMPAIGN_LEADS[c] ?? 0), 0);
   return {
     booked: rows.length,
     attended,
@@ -373,6 +379,8 @@ export function visitStats(visits: VisitBooking[], campaign?: string): VisitStat
     spend,
     perAttended: attended ? Math.round(spend / attended) : null,
     perCustomer: won ? Math.round(spend / won) : null,
+    leads,
+    perLead: leads ? Math.round(spend / leads) : null,
   };
 }
 

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Switch } from '../agent/shared';
-import { useAgent } from '../agent/agentData';
+import { useAgent, SETTINGS_CHANNEL_DEFAULTS, SettingsChannel } from '../agent/agentData';
+import { usePersisted } from '../settings/store';
 
 /** Pause or resume the AI for the whole workspace without leaving the Inbox. */
 export function AiPauseSwitch({ onNotify }: { onNotify?: (title: string, desc: string) => void }) {
@@ -26,6 +27,23 @@ export function ApprovalsNotice({ onReview }: { onReview: () => void }) {
     <div className="shrink-0 flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 mb-3 rounded-[10px] bg-warn-soft text-[13px] text-ink" role="status">
       <span><strong>{n} agent {n === 1 ? 'message is' : 'messages are'} waiting for your approval.</strong> Nothing is sent until you approve it.</span>
       <button type="button" className="nx-btn sm" onClick={onReview}>Review approvals →</button>
+    </div>
+  );
+}
+
+/** Warns when a channel the agent uses is not working, with the last time it synced. */
+export function ChannelHealthNotice({ onReconnect }: { onReconnect: () => void }) {
+  const [cfg] = useAgent();
+  const [list] = usePersisted<Array<SettingsChannel & { lastSync?: string }>>('nexora_channels_v1', SETTINGS_CHANNEL_DEFAULTS);
+  const broken = list.filter(c => c.status !== 'Connected' && cfg.channels[c.name as keyof typeof cfg.channels]?.enabled);
+  if (!broken.length) return null;
+  return (
+    <div className="shrink-0 flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 mb-3 rounded-[10px] bg-danger-soft text-[13px] text-ink" role="alert">
+      <span>
+        <strong>{broken.map(c => c.name).join(' and ')} {broken.length === 1 ? 'is' : 'are'} not connected.</strong>{' '}
+        {broken.map(c => `${c.name}: last successful sync ${c.lastSync && c.lastSync !== '—' ? c.lastSync : 'never'}`).join(' · ')}. Messages on {broken.length === 1 ? 'it' : 'them'} will not be sent or received.
+      </span>
+      <button type="button" className="nx-btn sm" onClick={onReconnect}>Reconnect →</button>
     </div>
   );
 }

@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { CalendarRange, Download } from 'lucide-react';
 import { NavCategory, StatMetric, SubCategory } from '../../types';
 import { AIInsight, EmptyState, PageHeader } from '../ui';
-import { AnalyticsData, INITIAL_VISITS, Point, RANGES, RangeId, VISIT_CAMPAIGNS, VISIT_OUTCOMES, VisitBooking, VisitOutcome, getAnalytics, rupees, toCsv, visitStats } from '../../data/analyticsDemo';
+import { AnalyticsData, INITIAL_VISITS, Point, RANGES, RangeId, UNATTRIBUTED_LEADS, VISIT_CAMPAIGNS, VISIT_OUTCOMES, VisitBooking, VisitOutcome, getAnalytics, rupees, toCsv, visitStats } from '../../data/analyticsDemo';
 
 interface AnalyticsViewProps {
   activeSubCategory: SubCategory;
@@ -322,8 +322,8 @@ function Overview({ d, onGo, visits }: { d: AnalyticsData; onGo: Go; visits: Vis
 
 function VisitOutcomes({ visits, setVisits, onGo }: { visits: VisitBooking[]; setVisits: (v: VisitBooking[]) => void; onGo: Go }) {
   const [campaign, setCampaign] = useState<string | null>(null);
-  const [view, setView] = useState<'all' | 'missed'>('all');
-  const rows = visits.filter(v => (!campaign || v.campaign === campaign) && (view === 'all' || v.outcome === 'No-show'));
+  const [view, setView] = useState<'all' | 'attended' | 'missed'>('all');
+  const rows = visits.filter(v => (!campaign || v.campaign === campaign) && (view === 'all' || (view === 'missed' ? v.outcome === 'No-show' : v.outcome === 'Attended' || v.outcome === 'Won')));
   const missed = visitStats(visits, campaign ?? undefined).missed;
   const setOutcome = (id: string, outcome: VisitOutcome) => setVisits(visits.map(v => (v.id === id ? { ...v, outcome } : v)));
 
@@ -354,6 +354,7 @@ function VisitOutcomes({ visits, setVisits, onGo }: { visits: VisitBooking[]; se
               <p className="m-0 text-[13px] text-ink-2">{st.booked} booked · {st.attended} attended · {st.missed} missed · {st.won} won{st.upcoming ? ` · ${st.upcoming} upcoming` : ''}</p>
               <div className="nx-split" />
               <div className="nx-kv"><span>Spend</span><strong className="text-ink">{rupees(st.spend)}</strong></div>
+              <div className="nx-kv"><span>Cost per lead</span><strong className="text-ink">{rupees(st.perLead)}</strong></div>
               <div className="nx-kv"><span>Cost per attended visit</span><strong className="text-ink">{rupees(st.perAttended)}</strong></div>
               <div className="nx-kv"><span>Cost per customer</span><strong className="text-ink">{rupees(st.perCustomer)}</strong></div>
             </button>
@@ -361,8 +362,13 @@ function VisitOutcomes({ visits, setVisits, onGo }: { visits: VisitBooking[]; se
         })}
       </div>
 
+      <p className="text-[13px] text-ink-2 mt-0 mb-4">
+        A lead costs less than a visit that happened. Cost per lead is {rupees(visitStats(visits, campaign ?? undefined).perLead)} and cost per attended visit is {rupees(visitStats(visits, campaign ?? undefined).perAttended)}.
+        {' '}{UNATTRIBUTED_LEADS} leads have no campaign and are not counted above, so they stay visible here.
+        {' '}Select a campaign to see the {visitStats(visits, campaign ?? undefined).attended} attended records behind its figure.
+      </p>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-line-subtle" role="tablist" aria-label="Visit list">
-        {([['all', 'All bookings'], ['missed', `Review missed visits (${missed})`]] as const).map(([id, label]) => (
+        {([['all', 'All bookings'], ['attended', `Attended (${visitStats(visits, campaign ?? undefined).attended})`], ['missed', `Review missed visits (${missed})`]] as const).map(([id, label]) => (
           <button key={id} type="button" role="tab" aria-selected={view === id} onClick={() => setView(id)}
             className={`min-h-0! p-0! py-2.5! bg-transparent! border-0! rounded-none! border-b-2! text-[13px] cursor-pointer ${view === id ? 'border-b-brand! text-ink font-semibold' : 'border-b-transparent! text-ink-3 font-medium hover:text-ink'}`}>
             {label}

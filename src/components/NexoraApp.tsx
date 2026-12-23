@@ -38,7 +38,7 @@ import CampaignsView from './app/CampaignsView';
 import AnalyticsView from './app/AnalyticsView';
 import MarketIntelligenceView from './app/MarketIntelligenceView';
 import OnboardingView from './app/OnboardingView';
-import { AiPauseSwitch, ApprovalsNotice } from './app/inbox/InboxAgentControls';
+import { AiPauseSwitch, ApprovalsNotice, ChannelHealthNotice } from './app/inbox/InboxAgentControls';
 import OnboardingFlow from './OnboardingFlow';
 import { getSetupStatus } from '../data/setup';
 import SettingsView from './app/SettingsView';
@@ -502,6 +502,7 @@ export default function NexoraApp({
                   </button>
                 </div>
               </div>
+              <ChannelHealthNotice onReconnect={() => handleSelectNav('settings', 'channels')} />
               <ApprovalsNotice onReview={() => handleSelectNav('agent', 'activity')} />
               <EngageView
                 activeSubCategory={activeSubCategory}

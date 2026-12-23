@@ -9,6 +9,7 @@ import ChannelsTab from './agent/ChannelsTab';
 import FollowUpsTab from './agent/FollowUpsTab';
 import SafeguardsTab from './agent/SafeguardsTab';
 import ActivityTab from './agent/ActivityTab';
+import TestEnquiry from './agent/TestEnquiry';
 
 interface AgentViewProps {
   onNavigate: (category: NavCategory, subCategory?: SubCategory) => void;
@@ -97,6 +98,8 @@ function Overview({ cfg, setCfg, onNavigate, go }: TabProps & { go: (t: AgentTab
           </div>
         </Card>
       </div>
+
+      <TestEnquiry cfg={cfg} />
 
       <div className="grid gap-[16px] lg:grid-cols-2">
         <Card title="Automated sequences" sub={`${activeSeqs.length} of ${cfg.sequences.length} active · ${cfg.approvalDefault === 'ask' ? 'Approval required before sending' : 'Sent automatically'}`} action={<button type="button" className="nx-btn ghost sm" onClick={() => go('followups')}>Edit →</button>}>
