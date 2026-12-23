@@ -8,6 +8,7 @@ const STATUS_TONE: Record<LogStatus, string> = {
   Delivered: 'text-ink-2',
   Sent: 'text-ink-2',
   Skipped: 'text-ink-3',
+  Rejected: 'text-danger font-medium',
   'Held for quiet hours': 'text-warn font-medium',
 };
 
@@ -17,9 +18,9 @@ export default function ActivityTab({ cfg, setCfg, onNotify }: TabProps) {
   const [draft, setDraft] = useState('');
 
   const resolve = (q: QueueItem, status: LogStatus, text = q.text) => {
-    if (status === 'Skipped') {
+    if (status === 'Rejected') {
       setCfg(prev => ({ ...prev, queue: prev.queue.filter(x => x.id !== q.id), log: [{ id: `l-${Date.now()}`, when: 'Just now', lead: q.lead, channel: q.channel, kind: q.kind, text, status }, ...prev.log] }));
-      onNotify?.('Message skipped', `The ${q.kind.toLowerCase()} to ${q.lead} will not be sent.`);
+      onNotify?.('Message rejected', `The ${q.kind.toLowerCase()} to ${q.lead} will not be sent.`);
       return;
     }
     // Sending puts the message into the customer's conversation, so it shows in the Inbox and lead history.
@@ -39,7 +40,12 @@ export default function ActivityTab({ cfg, setCfg, onNotify }: TabProps) {
     setCfg(prev => ({ ...prev, queue: prev.queue.filter(x => x.id !== q.id), log: [entry, ...prev.log] }));
     onNotify?.('Message sent', convo ? `${q.kind} to ${q.lead} was added to their ${convo.channel} conversation in the Inbox.` : `${q.kind} to ${q.lead} on ${q.channel} was sent.`);
   };
-  const filters: Array<'All' | LogStatus> = ['All', 'Replied', 'Delivered', 'Sent', 'Held for quiet hours', 'Skipped'];
+  /** Skip leaves the message for later: it moves to the end of the queue and nothing is sent or logged. */
+  const skip = (q: QueueItem) => {
+    setCfg(prev => ({ ...prev, queue: [...prev.queue.filter(x => x.id !== q.id), q] }));
+    onNotify?.('Skipped for now', `The ${q.kind.toLowerCase()} to ${q.lead} is still waiting for approval.`);
+  };
+  const filters: Array<'All' | LogStatus> = ['All', 'Replied', 'Delivered', 'Sent', 'Held for quiet hours', 'Rejected', 'Skipped'];
   const rows = cfg.log.filter(l => filter === 'All' || l.status === filter);
 
   return (
@@ -68,7 +74,8 @@ export default function ActivityTab({ cfg, setCfg, onNotify }: TabProps) {
                     <>
                       <button type="button" className="nx-btn primary sm" onClick={() => resolve(q, 'Sent')}>Approve and send</button>
                       <button type="button" className="nx-btn sm" onClick={() => { setEditing(q.id); setDraft(q.text); }}>Edit</button>
-                      <button type="button" className="nx-btn ghost sm" onClick={() => resolve(q, 'Skipped')}>Skip</button>
+                      <button type="button" className="nx-btn sm" onClick={() => resolve(q, 'Rejected')}>Reject</button>
+                      <button type="button" className="nx-btn ghost sm" onClick={() => skip(q)}>Skip</button>
                     </>
                   )}
                 </div>

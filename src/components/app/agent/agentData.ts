@@ -43,7 +43,7 @@ export interface Sequence {
 }
 
 export interface QueueItem { id: string; lead: string; channel: MessageChannel; kind: 'Follow-up' | 'Reminder' | 'Reply'; when: string; text: string }
-export type LogStatus = 'Replied' | 'Delivered' | 'Sent' | 'Skipped' | 'Held for quiet hours';
+export type LogStatus = 'Replied' | 'Delivered' | 'Sent' | 'Skipped' | 'Rejected' | 'Held for quiet hours';
 export interface LogItem { id: string; when: string; lead: string; channel: MessageChannel; kind: string; text: string; status: LogStatus }
 
 export interface AgentConfig {
