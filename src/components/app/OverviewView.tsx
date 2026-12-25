@@ -97,9 +97,9 @@ function getDayGroup(timestamp: number): string {
 }
 
 const CAPABILITIES: Array<{ n: string; title: string; body: string; go: [NavCategory, SubCategory] }> = [
-  { n: '01', title: 'Organic discovery', body: 'Keywords, SEO, local visibility and GEO research', go: ['market', 'trends'] },
+  { n: '01', title: 'Organic discovery', body: 'Keywords, SEO, local visibility and GEO research', go: ['market', 'seo' as SubCategory] },
   { n: '02', title: 'Paid acquisition', body: 'Ad insights, campaign-quality experiments', go: ['campaigns', 'campaign-list'] },
-  { n: '03', title: 'Owned / outbound', body: 'Website, forms, CRM, messages and referrals', go: ['leads', 'all-leads'] },
+  { n: '03', title: 'Owned / outbound', body: 'Prospecting, forms, CRM, messages and referrals', go: ['prospecting', 'default'] },
   { n: '04', title: 'Engagement / conversion', body: 'AI responses, qualification, follow-up and handoff', go: ['agent', 'default'] },
 ];
 

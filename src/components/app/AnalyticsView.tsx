@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { CalendarRange, Download } from 'lucide-react';
 import { NavCategory, StatMetric, SubCategory } from '../../types';
 import { AIInsight, EmptyState, PageHeader } from '../ui';
+import RevenueTab from './analytics/RevenueTab';
 import { AnalyticsData, INITIAL_VISITS, Point, RANGES, RangeId, UNATTRIBUTED_LEADS, VISIT_CAMPAIGNS, VISIT_OUTCOMES, VisitBooking, VisitOutcome, getAnalytics, rupees, toCsv, visitStats } from '../../data/analyticsDemo';
 
 interface AnalyticsViewProps {
@@ -13,7 +14,7 @@ interface AnalyticsViewProps {
   onNotify?: (title: string, desc: string) => void;
 }
 
-export type AnalyticsTab = 'overview' | 'leads' | 'channels' | 'activity';
+export type AnalyticsTab = 'overview' | 'revenue' | 'leads' | 'channels' | 'activity';
 
 const ACTIVITY_LABEL: Record<string, string> = {
   lead: 'New lead',
@@ -582,6 +583,7 @@ export default function AnalyticsView({
   onNotify,
 }: AnalyticsViewProps) {
   const initialTab: AnalyticsTab =
+    activeSubCategory === ('revenue' as SubCategory) ? 'revenue' :
     activeSubCategory === 'leads' || activeSubCategory === 'lead-analytics' ? 'leads' :
     activeSubCategory === 'channels' || activeSubCategory === 'channel-performance' ? 'channels' :
     activeSubCategory === 'activity-log' || activeSubCategory === 'stats' ? 'activity' : 'overview';
@@ -594,7 +596,7 @@ export default function AnalyticsView({
   const go: Go = (cat, sub) => onNavigateTo?.(cat, sub);
 
   const exportCsv = () => {
-    const { name, rows } = toCsv(data, tab);
+    const { name, rows } = toCsv(data, tab === 'revenue' ? 'overview' : tab);
     const esc = (v: string | number) => `"${String(v).replace(/"/g, '""')}"`;
     const csv = rows.map(r => r.map(esc).join(',')).join('\n');
     const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
@@ -608,6 +610,7 @@ export default function AnalyticsView({
 
   const TABS: Array<{ id: AnalyticsTab; label: string }> = [
     { id: 'overview', label: 'Overview' },
+    { id: 'revenue', label: 'Revenue' },
     { id: 'leads', label: 'Leads' },
     { id: 'channels', label: 'Channels' },
     { id: 'activity', label: 'Activity' },
@@ -660,6 +663,7 @@ export default function AnalyticsView({
       ) : (
         <div role="tabpanel" id={`analytics-panel-${tab}`} aria-labelledby={`analytics-tab-${tab}`}>
           {tab === 'overview' && <Overview d={data} onGo={go} visits={visits} />}
+          {tab === 'revenue' && <RevenueTab />}
           {tab === 'leads' && <LeadsTab d={data} onGo={go} visits={visits} setVisits={setVisits} />}
           {tab === 'channels' && <ChannelsTab d={data} />}
           {tab === 'activity' && <ActivityTab d={data} onGo={go} />}

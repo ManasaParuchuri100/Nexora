@@ -17,7 +17,8 @@ import {
   Check,
   Plus,
   PanelLeftClose,
-  PanelLeftOpen
+  PanelLeftOpen,
+  Target
 } from 'lucide-react';
 import { NavCategory, SubCategory } from '../../types';
 import { BRAND_NAME, BRAND_COMPANY, BRAND_TAGLINE } from '../../config/brand';
@@ -49,11 +50,18 @@ export const NAV_SECTIONS: NavSection[] = [
     ],
   },
   {
-    title: 'Marketing',
+    title: 'Customers',
     items: [
+      { key: 'prospecting', label: 'Find customers', icon: Target, category: 'prospecting', sub: 'default', isActive: (cat) => cat === 'prospecting' },
       { key: 'inbox', label: 'Inbox', icon: InboxIcon, category: 'inbox', sub: 'inbox', isActive: (cat) => cat === 'inbox' || cat === 'engage' },
       // Leads holds All leads, Pipeline and Follow-ups as local tabs.
       { key: 'leads', label: 'Leads', icon: Users, category: 'leads', sub: 'all-leads', remember: true, isActive: (cat) => cat === 'leads' },
+      { key: 'agent', label: 'Engagement Agent', icon: Sparkles, category: 'agent', sub: 'default', isActive: (cat) => cat === 'agent' },
+    ],
+  },
+  {
+    title: 'Marketing',
+    items: [
       { key: 'campaigns', label: 'Campaigns', icon: Megaphone, category: 'campaigns', sub: 'campaign-list', isActive: (cat) => cat === 'campaigns' },
       // Content holds Create, Schedule and Library as local tabs.
       { key: 'content', label: 'Content', icon: Wand2, category: 'content', sub: 'create', remember: true, isActive: (cat) => cat === 'content' },
@@ -62,7 +70,6 @@ export const NAV_SECTIONS: NavSection[] = [
   {
     title: 'Intelligence',
     items: [
-      { key: 'agent', label: 'Engagement Agent', icon: Sparkles, category: 'agent', sub: 'default', isActive: (cat) => cat === 'agent' },
       { key: 'market', label: 'Market Intelligence', icon: Radar, category: 'market', sub: 'recommendations', remember: true, isActive: (cat) => cat === 'market' },
       { key: 'analytics', label: 'Analytics', icon: BarChart3, category: 'analytics', sub: 'overview', remember: true, isActive: (cat) => cat === 'analytics' },
     ],

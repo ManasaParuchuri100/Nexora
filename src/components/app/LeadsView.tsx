@@ -80,6 +80,8 @@ export interface LeadsViewProps {
   onRestoreLeads?: (ids: string[]) => void;
   onPurgeLeads?: (ids: string[]) => void;
   onNavigateInbox?: (lead: Lead) => void;
+  /** Opens another top-level page, for example Find customers. */
+  onNavigateTo?: (category: import('../../types').NavCategory, sub?: SubCategory) => void;
   onNotify?: (title: string, desc: string, action?: { label: string; onClick: () => void }) => void;
   isFirstRun?: boolean;
 }
@@ -157,6 +159,7 @@ export default function LeadsView({
   leads: allLeads,
   selectedLead,
   onNavigateSub,
+  onNavigateTo,
   onSelectLead,
   onAddLeadModal,
   onUpdateLead,
@@ -838,6 +841,9 @@ export default function LeadsView({
               ))}
             </div>
 
+            {topTab === 'leads' && onNavigateTo && (
+              <Button variant="secondary" size="md" onClick={() => onNavigateTo('prospecting', 'default')}>Find customers</Button>
+            )}
             <Button
               variant="primary"
               size="md"

@@ -5,8 +5,9 @@ import {
   COMPETITORS, KEYWORDS, REC_STATE_KEY, RECOMMENDATIONS, RecStatus, SOURCES, SOURCE_STATE_KEY,
 } from '../../data/marketIntel';
 import { usePersisted } from './settings/store';
+import { AdvertisingIntel, AiVisibility, SeoResearch } from './MarketResearch';
 
-type Tab = 'recommendations' | 'competitors' | 'trends' | 'sources';
+type Tab = 'recommendations' | 'competitors' | 'seo' | 'ai' | 'ads' | 'trends' | 'sources';
 
 interface Props {
   activeSubCategory: SubCategory;
@@ -17,7 +18,7 @@ interface Props {
 }
 
 const tabFor = (sub: SubCategory): Tab =>
-  sub === 'competitors' ? 'competitors' : sub === 'trends' ? 'trends' : sub === 'sources' ? 'sources' : 'recommendations';
+  sub === 'competitors' ? 'competitors' : sub === ('seo' as SubCategory) ? 'seo' : sub === ('ai-visibility' as SubCategory) ? 'ai' : sub === ('advertising' as SubCategory) ? 'ads' : sub === 'trends' ? 'trends' : sub === 'sources' ? 'sources' : 'recommendations';
 
 function Spark({ data, up }: { data: number[]; up: boolean }) {
   const max = Math.max(...data);
@@ -225,6 +226,7 @@ function Sources({ onNotify }: Pick<Props, 'onNotify'>) {
 
 export default function MarketIntelligenceView({ activeSubCategory, onNavigateSub, onNavigateTo, onNotify, isFirstRun }: Props) {
   const [tab, setTab] = useState<Tab>(tabFor(activeSubCategory));
+  const goPlan = () => { setTab('recommendations'); onNavigateSub('recommendations' as SubCategory); };
   return (
     <div className="space-y-[16px] pb-12 animate-fadeIn text-ink">
       <PageHeader
@@ -238,10 +240,13 @@ export default function MarketIntelligenceView({ activeSubCategory, onNavigateSu
         value={tab}
         onChange={id => { setTab(id); onNavigateSub(id as SubCategory); }}
         tabs={[
-          { id: 'recommendations', label: 'Recommendations' },
-          { id: 'competitors', label: 'Competitors' },
-          { id: 'trends', label: 'Trends & SEO' },
-          { id: 'sources', label: 'Sources' },
+          { id: 'recommendations', label: 'Growth plan' },
+          { id: 'competitors', label: 'Market & competitors' },
+          { id: 'seo', label: 'SEO' },
+          { id: 'ai', label: 'AI visibility' },
+          { id: 'ads', label: 'Advertising' },
+          { id: 'trends', label: 'Trends' },
+          { id: 'sources', label: 'Data sources' },
         ]}
       />
       {isFirstRun && tab !== 'sources' ? (
@@ -254,6 +259,9 @@ export default function MarketIntelligenceView({ activeSubCategory, onNavigateSu
         <div role="tabpanel" id={`market-panel-${tab}`} aria-labelledby={`market-tab-${tab}`}>
           {tab === 'recommendations' && <Recommendations onNavigateTo={onNavigateTo} onNotify={onNotify} />}
           {tab === 'competitors' && <Competitors />}
+          {tab === 'seo' && <SeoResearch onNotify={onNotify} onPlan={goPlan} />}
+          {tab === 'ai' && <AiVisibility onNotify={onNotify} onPlan={goPlan} />}
+          {tab === 'ads' && <AdvertisingIntel onNotify={onNotify} />}
           {tab === 'trends' && <Trends onNavigateTo={onNavigateTo} />}
           {tab === 'sources' && <Sources onNotify={onNotify} />}
         </div>

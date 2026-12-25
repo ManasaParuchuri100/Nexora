@@ -177,6 +177,7 @@ export default function AppTopBar({
       case 'onboarding': return 'Onboarding';
       case 'inbox': return 'Inbox';
       case 'leads': return 'Leads';
+      case 'prospecting': return 'Find customers';
       case 'agent': return 'Engagement Agent';
       case 'content': return 'Content';
       case 'campaigns': return 'Campaigns';

@@ -22,6 +22,7 @@ export interface StepItem {
 export type NavCategory = 
   | 'overview'
   | 'onboarding'
+  | 'prospecting'
   | 'inbox'
   | 'engage' // backwards-compatible alias for inbox
   | 'leads'
@@ -39,6 +40,7 @@ export type NavCategory =
 
 export type SubCategory = 
   | 'unattended'
+  | 'revenue'
   | 'activity'
   // 1. Overview subcategories
   | 'dashboard'

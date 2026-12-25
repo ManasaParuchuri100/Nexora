@@ -48,6 +48,7 @@ import CommandPalette from './app/CommandPalette';
 import SettingsModal from './app/SettingsModal';
 import LeadIntelligenceWorkspace from './app/leads/LeadIntelligenceWorkspace';
 import AgentView from './app/AgentView';
+import FindCustomersView from './app/FindCustomersView';
 import { UserSession } from './AuthModal';
 import { BRAND_NAME } from '../config/brand';
 import { setGlobalConversations, useConversations } from '../data/conversations';
@@ -158,9 +159,9 @@ export default function NexoraApp({
   // Opening a page by its address (for example /analytics) lands on that page.
   useEffect(() => {
     const parts = window.location.pathname.replace(/^\//, '').split('/');
-    const known = ['overview', 'inbox', 'leads', 'campaigns', 'content', 'agent', 'market', 'analytics', 'settings', 'setup'];
+    const known = ['overview', 'prospecting', 'find-customers', 'inbox', 'leads', 'campaigns', 'content', 'agent', 'market', 'analytics', 'settings', 'setup'];
     if (!parts[0] || !known.includes(parts[0])) return;
-    handleSelectNav((parts[0] === 'setup' ? 'onboarding' : parts[0]) as NavCategory, (parts[1] || undefined) as SubCategory | undefined);
+    handleSelectNav((parts[0] === 'setup' ? 'onboarding' : parts[0] === 'find-customers' ? 'prospecting' : parts[0]) as NavCategory, (parts[1] || undefined) as SubCategory | undefined);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -471,6 +472,11 @@ export default function NexoraApp({
                   ? "max-w-[1430px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4 lg:pt-5 pb-4 lg:pb-5 flex-1 min-h-0 flex flex-col overflow-y-auto"
                   : "max-w-[1430px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-5 lg:pt-6 pb-24"
               }>
+                {!isInbox && (
+                  <div className="flex justify-end mb-2">
+                    <span className="inline-flex items-center gap-2 text-[12px] text-ink-3 bg-surface border border-line-subtle rounded-full px-3 py-1"><span className="w-1.5 h-1.5 rounded-full bg-ok" aria-hidden="true" />Demo workspace · no live actions</span>
+                  </div>
+                )}
             {/* 1. OVERVIEW */}
             {activeCategory === 'overview' && (
               <OverviewView
@@ -532,10 +538,13 @@ export default function NexoraApp({
                 onRestoreLeads={handleRestoreLeads}
                 onPurgeLeads={handlePurgeLeads}
                 onNavigateInbox={handleNavigateInbox}
+                onNavigateTo={handleSelectNav}
                 onNotify={showToast}
                 isFirstRun={isFirstRun}
               />
             )}
+
+            {activeCategory === 'prospecting' && <FindCustomersView onNavigate={handleSelectNav} onNotify={showToast} />}
 
             {/* Engagement Agent */}
             {activeCategory === 'agent' && (
