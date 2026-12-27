@@ -410,10 +410,10 @@ export default function StatsView() {
       <header className="border-b border-line pb-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
           <div>
-            <h1 className="font-display font-semibold text-4xl sm:text-5xl lg:text-6xl font-light text-ink tracking-tight">
+            <h1 className="font-display font-semibold text-4xl sm:text-5xl lg:text-6xl font-normal text-ink tracking-tight">
               Stats
             </h1>
-            <p className="mt-3 text-xs sm:text-sm text-ink-2 font-light leading-relaxed">
+            <p className="mt-3 text-xs sm:text-sm text-ink-2 font-normal leading-relaxed">
               A clear view of how your workspace is performing.
             </p>
           </div>
@@ -451,17 +451,17 @@ export default function StatsView() {
             <span className="text-[11px] sm:text-xs uppercase tracking-widest-plus text-ink-2  block mb-1">
               01 // LEAD GROWTH
             </span>
-            <h2 className="font-display font-semibold text-2xl sm:text-3xl font-light text-ink">
+            <h2 className="font-display font-semibold text-2xl sm:text-3xl font-normal text-ink">
               Lead Growth
             </h2>
-            <p className="mt-1 text-xs text-ink-2 font-light">
+            <p className="mt-1 text-xs text-ink-2 font-normal">
               Track how your incoming leads are changing over time.
             </p>
           </div>
 
           {/* Metric Callout */}
           <div className="text-left md:text-right">
-            <span className="font-display font-semibold text-3xl sm:text-4xl font-light text-ink block">
+            <span className="font-display font-semibold text-3xl sm:text-4xl font-normal text-ink block">
               {leadGrowthData.stat}
             </span>
             <span className="text-[12px]  text-ink-2 block mt-0.5">
@@ -711,10 +711,10 @@ export default function StatsView() {
           <span className="text-[11px] sm:text-xs uppercase tracking-widest-plus text-ink-2  block mb-1">
             02 // LEAD SOURCES
           </span>
-          <h2 className="font-display font-semibold text-2xl sm:text-3xl font-light text-ink">
+          <h2 className="font-display font-semibold text-2xl sm:text-3xl font-normal text-ink">
             Lead Sources
           </h2>
-          <p className="mt-1 text-xs text-ink-2 font-light">
+          <p className="mt-1 text-xs text-ink-2 font-normal">
             See which channels are bringing in the most leads.
           </p>
         </div>
@@ -783,10 +783,10 @@ export default function StatsView() {
             <span className="text-[11px] sm:text-xs uppercase tracking-widest-plus text-ink-2  block mb-1">
               03 // CAMPAIGN PERFORMANCE
             </span>
-            <h2 className="font-display font-semibold text-2xl sm:text-3xl font-light text-ink">
+            <h2 className="font-display font-semibold text-2xl sm:text-3xl font-normal text-ink">
               Campaign Performance
             </h2>
-            <p className="mt-1 text-xs text-ink-2 font-light">
+            <p className="mt-1 text-xs text-ink-2 font-normal">
               Compare the performance of your campaigns across timeline windows and progress stages.
             </p>
           </div>
@@ -980,10 +980,10 @@ export default function StatsView() {
             <span className="text-[11px] sm:text-xs uppercase tracking-widest-plus text-ink-2  block mb-1">
               04 // SOCIAL ENGAGEMENT
             </span>
-            <h2 className="font-display font-semibold text-2xl sm:text-3xl font-light text-ink">
+            <h2 className="font-display font-semibold text-2xl sm:text-3xl font-normal text-ink">
               Social Engagement
             </h2>
-            <p className="mt-1 text-xs text-ink-2 font-light">
+            <p className="mt-1 text-xs text-ink-2 font-normal">
               Track how your audience is responding to your content.
             </p>
           </div>
@@ -1043,7 +1043,7 @@ export default function StatsView() {
         {/* Aggregate Stat & Indicator */}
         <div className="flex items-baseline justify-between pt-1">
           <div className="flex items-baseline space-x-3">
-            <span className="font-display font-semibold text-3xl sm:text-4xl font-light text-ink">
+            <span className="font-display font-semibold text-3xl sm:text-4xl font-normal text-ink">
               {socialData.total}
             </span>
             <span className="text-xs  text-ink-2">

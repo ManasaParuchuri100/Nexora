@@ -755,18 +755,12 @@ export default function EngageView({
                       <span className="text-[11px] text-ink-3 tabular-nums">
                         {convo.time}
                       </span>
-                      <span 
-                        className={`w-2 h-2 rounded-full ${
-                          convo.status === 'needs_you'
-                            ? 'bg-danger'
-                            : convo.status === 'ai_handling'
-                            ? 'bg-info'
-                            : convo.status === 'waiting_on_customer'
-                            ? 'bg-brand'
-                            : 'bg-line-subtle'
-                        }`} 
-                        title={statusTitle} 
-                      />
+                      <span className={`inline-flex items-center gap-1 text-[11px] font-medium whitespace-nowrap ${convo.status === 'needs_you' ? 'text-danger' : 'text-ink-3'}`} title={statusTitle}>
+                        <span aria-hidden="true" className={`w-1.5 h-1.5 rounded-full ${
+                          convo.status === 'needs_you' ? 'bg-danger' : convo.status === 'ai_handling' ? 'bg-info' : convo.status === 'waiting_on_customer' ? 'bg-brand' : 'bg-line-strong'
+                        }`} />
+                        {convo.status === 'needs_you' ? 'Needs you' : convo.status === 'ai_handling' ? 'AI' : convo.status === 'waiting_on_customer' ? 'Waiting' : 'Resolved'}
+                      </span>
                     </div>
                   </div>
 

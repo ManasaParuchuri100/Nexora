@@ -434,10 +434,10 @@ export default function CampaignsView({
             <Sparkles className="w-6 h-6" />
           </div>
           <div className="space-y-1.5">
-            <h3 className="font-display font-semibold text-xl sm:text-2xl font-light text-ink">
+            <h3 className="font-display font-semibold text-xl sm:text-2xl font-normal text-ink">
               No campaigns yet.
             </h3>
-            <p className="text-xs text-ink-2 font-light max-w-md mx-auto leading-relaxed">
+            <p className="text-xs text-ink-2 font-normal max-w-md mx-auto leading-relaxed">
               Launch strategic automated outreach and multichannel campaign initiatives.
             </p>
           </div>
@@ -641,7 +641,7 @@ export default function CampaignsView({
 
         {/* Campaign Rows */}
         {filteredCampaigns.length === 0 ? (
-          <div className="py-16 text-center text-xs font-light space-y-3">
+          <div className="py-16 text-center text-xs font-normal space-y-3">
             <div className={`font-display font-semibold text-lg ${'text-ink'}`}>No campaigns match the current criteria</div>
             <p className={`max-w-md mx-auto text-[12px]  ${'text-ink-3'}`}>
               Try adjusting your timeline window, progress threshold, or status filter to reveal campaigns.

@@ -364,7 +364,7 @@ export default function SettingsView({
                           {orgDocs.length} linked
                         </span>
                       </div>
-                      <p className="text-[12px] text-ink-2 font-light mt-0.5">
+                      <p className="text-[12px] text-ink-2 font-normal mt-0.5">
                         Brochures, rate cards, and catalogs uploaded during Step 3 onboarding or directly below.
                       </p>
                     </div>
@@ -446,12 +446,12 @@ export default function SettingsView({
 
                 <div className="p-3 bg-surface-raised rounded border border-line-subtle space-y-1">
                   <p className="text-ink-2 font-semibold">AI may say:</p>
-                  <p className="text-ink italic">"Prices start at ₹50,000 for bespoke studio architecture."</p>
+                  <p className="text-ink italic nx-quote">“Prices start at ₹50,000 for bespoke studio architecture.”</p>
                 </div>
 
                 <div className="p-3 bg-surface-raised rounded border border-danger/30 space-y-1">
                   <p className="text-danger font-semibold">AI must never:</p>
-                  <p className="text-ink-2 italic">"Never discount beyond 10%, promise fixed delivery under 14 days, or give medical advice."</p>
+                  <p className="text-ink-2 italic nx-quote">“Never discount beyond 10%, promise fixed delivery under 14 days, or give medical advice.”</p>
                 </div>
 
                 {/* ┌ Test the AI ───────────────────────────────────┐ (Page 35 spec) */}

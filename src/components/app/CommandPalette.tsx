@@ -58,7 +58,7 @@ export default function CommandPalette({
             placeholder="Search leads, conversations, campaigns, or actions"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="w-full bg-transparent text-ink text-xs focus:outline-none placeholder:text-ink-3 font-light"
+            className="w-full bg-transparent text-ink text-xs focus:outline-none placeholder:text-ink-3 font-normal"
           />
           <button type="button" onClick={onClose} className="text-ink-2 hover:text-ink p-1">
             <X className="w-4 h-4" />

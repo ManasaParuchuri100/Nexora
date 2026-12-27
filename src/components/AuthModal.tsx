@@ -280,10 +280,10 @@ export default function AuthModal({
         {mode === 'forgot' ? (
           <div>
             <div className="mb-5">
-              <h2 id="auth-modal-title" className="font-display font-semibold text-2xl font-light text-ink mb-1">
+              <h2 id="auth-modal-title" className="font-display font-semibold text-2xl font-normal text-ink mb-1">
                 Reset your password
               </h2>
-              <p className="text-xs text-ink-2 font-light leading-relaxed">
+              <p className="text-xs text-ink-2 font-normal leading-relaxed">
                 Enter your verified work email address and we will immediately send a secure recovery link.
               </p>
             </div>
@@ -346,10 +346,10 @@ export default function AuthModal({
           /* MODE: LOG IN */
           <div>
             <div className="mb-5">
-              <h2 id="auth-modal-title" className="font-display font-semibold text-2xl font-light text-ink mb-1">
+              <h2 id="auth-modal-title" className="font-display font-semibold text-2xl font-normal text-ink mb-1">
                 Log in to workspace
               </h2>
-              <p className="text-xs text-ink-2 font-light leading-relaxed">
+              <p className="text-xs text-ink-2 font-normal leading-relaxed">
                 Welcome back. Access your Acme Studio leads, inbox, and campaign intelligence.
               </p>
             </div>
@@ -363,7 +363,7 @@ export default function AuthModal({
                 </div>
                 <span className="text-[11px] text-ink-2 ">No password required</span>
               </div>
-              <p className="text-[12px] text-ink-2 font-light leading-snug mb-3">
+              <p className="text-[12px] text-ink-2 font-normal leading-snug mb-3">
                 Preloaded with live leads, WhatsApp conversations, scheduled campaigns, and intelligence metrics.
               </p>
               <button
@@ -516,10 +516,10 @@ export default function AuthModal({
           /* MODE: SIGN UP */
           <div>
             <div className="mb-5">
-              <h2 id="auth-modal-title" className="font-display font-semibold text-2xl font-light text-ink mb-1">
+              <h2 id="auth-modal-title" className="font-display font-semibold text-2xl font-normal text-ink mb-1">
                 Create your workspace
               </h2>
-              <p className="text-xs text-ink-2 font-light leading-relaxed">
+              <p className="text-xs text-ink-2 font-normal leading-relaxed">
                 Start your 14-day free trial. Full access to AI lead scoring, omni-inbox, and campaign builder.
               </p>
             </div>

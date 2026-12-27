@@ -40,7 +40,7 @@ export default function AssetDetailDrawer({ asset, copied, onCopy, onClose, onUp
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label={`${asset.title} details`}>
+    <div className="fixed inset-0 z-50 flex justify-end animate-fadeIn" role="dialog" aria-modal="true" aria-label={`${asset.title} details`}>
       <div className="fixed inset-0 bg-overlay backdrop-blur-[2px] cursor-pointer animate-fadeIn" onClick={onClose} aria-hidden="true" />
       <div className="nx-drawer relative w-full max-w-[560px] h-full flex flex-col z-10 bg-surface text-ink select-text animate-fadeIn">
         <div className="px-7 pt-6 pb-5 border-b border-line-subtle shrink-0">

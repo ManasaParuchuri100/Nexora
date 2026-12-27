@@ -99,7 +99,7 @@ export default function AssistantView({
           <span className="text-[11px] sm:text-xs uppercase tracking-widest-plus text-ink-2 font-normal block mb-2">
             INTELLIGENT COMMAND COPILOT
           </span>
-          <h1 className="font-display font-semibold text-4xl sm:text-5xl font-light text-ink tracking-tight">
+          <h1 className="font-display font-semibold text-4xl sm:text-5xl font-normal text-ink tracking-tight">
             AI Assistant
           </h1>
         </div>
@@ -130,7 +130,7 @@ export default function AssistantView({
                   <span className="text-[11px] text-ink-3 ">{m.timestamp}</span>
                 </div>
 
-                <div className="text-xs sm:text-sm text-ink font-light leading-relaxed whitespace-pre-wrap">
+                <div className="text-xs sm:text-sm text-ink font-normal leading-relaxed whitespace-pre-wrap">
                   {m.content}
                 </div>
 
@@ -142,7 +142,7 @@ export default function AssistantView({
                         key={i}
                         type="button"
                         onClick={() => handleSendMessage(action)}
-                        className="text-[12px] font-light text-ink-2 hover:text-ink border border-line hover:border-line-strong px-2.5 py-1 transition-colors cursor-pointer"
+                        className="text-[12px] font-normal text-ink-2 hover:text-ink border border-line hover:border-line-strong px-2.5 py-1 transition-colors cursor-pointer"
                       >
                         {action} &rarr;
                       </button>
@@ -155,7 +155,7 @@ export default function AssistantView({
         ))}
 
         {isTyping && (
-          <div className="flex items-center space-x-2 text-xs text-ink-2 font-light pt-2">
+          <div className="flex items-center space-x-2 text-xs text-ink-2 font-normal pt-2">
             <RefreshCw className="w-3 h-3 animate-spin" />
             <span>Consulting live workspace telemetry...</span>
           </div>
@@ -172,7 +172,7 @@ export default function AssistantView({
           onKeyDown={(e) => {
             if (e.key === 'Enter') handleSendMessage();
           }}
-          className="flex-1 bg-transparent text-xs sm:text-sm text-ink px-3 py-2 focus:outline-none placeholder:text-ink-3 font-light"
+          className="flex-1 bg-transparent text-xs sm:text-sm text-ink px-3 py-2 focus:outline-none placeholder:text-ink-3 font-normal"
         />
 
         <button

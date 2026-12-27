@@ -373,7 +373,7 @@ export default function AppSidebar({
       {/* Desktop Fixed Sidebar (w-60 / 240px wide) */}
       <aside 
         id="app-desktop-sidebar"
-        className={`hidden md:block fixed top-0 left-0 bottom-0 z-30 border-r border-line bg-sidebar transition-[width] duration-200 ${collapsed ? 'w-[72px]' : 'w-[248px]'}`}
+        className={`hidden md:block fixed top-0 left-0 bottom-0 z-30 border-r border-line bg-sidebar ${collapsed ? 'w-[72px]' : 'w-[248px]'}`}
       >
         {renderNavContent(collapsed)}
       </aside>

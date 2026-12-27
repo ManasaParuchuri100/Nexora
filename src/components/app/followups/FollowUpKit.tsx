@@ -162,7 +162,7 @@ export function NxModal({
   }, [onClose]);
 
   return (
-    <div className="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6" role="presentation">
+    <div className="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6 animate-fadeIn" role="presentation">
       <div className="absolute inset-0 bg-overlay backdrop-blur-[2px] animate-fadeIn" onClick={onClose} />
       <div
         ref={dialogRef}
@@ -170,7 +170,7 @@ export function NxModal({
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className="nx-modal relative w-full max-h-[90vh] flex flex-col animate-fadeIn focus:outline-none"
+        className="nx-modal relative w-full max-h-[90svh] flex flex-col animate-fadeIn focus:outline-none"
         style={{ maxWidth: width }}
       >
         <div className="flex items-start justify-between gap-4 px-[27px] pt-[24px] pb-4">
@@ -1174,7 +1174,7 @@ export function FollowUpRow({
           {isCall && <CallChip task={task} onNotify={onNotify} />}
           {isCall && !task.completedAt && (
             task.meeting?.confirmed
-              ? <span className="nx-tag green">Confirmed{task.meeting.eventId ? ` · ${task.meeting.eventId}` : ''}</span>
+              ? <span className="nx-tag green">Confirmed{task.meeting.eventId ? <> · <code className="nx-code !bg-transparent !p-0">{task.meeting.eventId}</code></> : null}</span>
               : <span className="nx-tag amber">Link sent · not confirmed</span>
           )}
           {!compact && lead && (

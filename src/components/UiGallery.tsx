@@ -23,7 +23,7 @@ export default function UiGallery() {
   const [loading, setLoading] = useState(false);
 
   return (
-    <div className="min-h-screen bg-canvas text-ink font-sans">
+    <div className="min-h-svh bg-canvas text-ink font-sans">
       <div className="max-w-[1100px] mx-auto px-4 sm:px-8 py-10">
         <PageHeader
           eyebrow="Internal / UI gallery"

@@ -63,10 +63,10 @@ export default function SocialHubView({
             <CalendarIcon className="w-6 h-6" />
           </div>
           <div className="space-y-1.5">
-            <h3 className="font-display font-semibold text-xl sm:text-2xl font-light text-ink">
+            <h3 className="font-display font-semibold text-xl sm:text-2xl font-normal text-ink">
               Nothing scheduled.
             </h3>
-            <p className="text-xs text-ink-2 font-light max-w-md mx-auto leading-relaxed">
+            <p className="text-xs text-ink-2 font-normal max-w-md mx-auto leading-relaxed">
               Plan and automate social publications across connected brand accounts.
             </p>
           </div>

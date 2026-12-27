@@ -1469,7 +1469,6 @@ table td { padding-top: 15px !important; padding-bottom: 15px !important; }
 .nx-input { padding: 8px 11px; font-size: 13px; }
 .nx-field textarea { resize: vertical; line-height: 1.6; }
 .nx-field input:focus, .nx-field select:focus, .nx-field textarea:focus, .nx-input:focus {
-  outline: none;
   border-color: var(--primary) !important;
   box-shadow: 0 0 0 3px var(--accent-subtle);
 }
@@ -1763,8 +1762,6 @@ h1, .page-title { letter-spacing: -0.028em; }
 
 /* ---- Page rhythm ------------------------------------------------------------ */
 main { scroll-behavior: smooth; }
-main > div > div { animation: nxRise .45s var(--ease-out) both; }
-@keyframes nxRise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .grid.gap-\[16px\], .grid.gap-\[17px\], .grid.gap-\[18px\] { gap: 20px; }
 .space-y-\[16px\] > * + *, .space-y-\[18px\] > * + * { margin-top: 20px; }
 
@@ -1773,16 +1770,19 @@ main > div > div { animation: nxRise .45s var(--ease-out) both; }
   border-radius: var(--radius-card);
   border: 1px solid var(--border-subtle);
   box-shadow: var(--lift-1);
-  transition: box-shadow .25s var(--ease-out), border-color .2s, transform .25s var(--ease-out);
+  transition: transform .25s var(--ease-out);
 }
 .nx-pad { padding: 28px; }
 @media (max-width: 767px) { .nx-pad { padding: 20px; } }
-button.nx-panel:hover, a.nx-panel:hover, .nx-panel.cursor-pointer:hover {
-  box-shadow: var(--lift-2);
-  border-color: var(--border);
-  transform: translateY(-2px);
+/* Hover depth fades in on a pseudo-element, so only opacity and transform animate. */
+button.nx-panel, a.nx-panel, .nx-panel.cursor-pointer, .nx-metric { position: relative; }
+button.nx-panel::after, a.nx-panel::after, .nx-panel.cursor-pointer::after, .nx-metric::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: var(--lift-2); opacity: 0; transition: opacity .25s var(--ease-out);
 }
-button.nx-panel:active, .nx-panel.cursor-pointer:active { transform: translateY(0); box-shadow: var(--lift-1); }
+button.nx-panel:hover, a.nx-panel:hover, .nx-panel.cursor-pointer:hover, .nx-metric:hover { transform: translateY(-2px); }
+button.nx-panel:hover::after, a.nx-panel:hover::after, .nx-panel.cursor-pointer:hover::after, .nx-metric:hover::after { opacity: 1; }
+button.nx-panel:active, .nx-panel.cursor-pointer:active, .nx-metric:active { transform: translateY(0); }
 .nx-sectionhead { margin-bottom: 20px; }
 .nx-split { height: 1px; background: var(--border-subtle); margin: 16px 0; }
 .nx-kv { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 7px 0; font-size: 13px; color: var(--text-muted); }
@@ -1795,9 +1795,8 @@ button.nx-panel:active, .nx-panel.cursor-pointer:active { transform: translateY(
   background: var(--surface);
   border: 1px solid var(--border-subtle);
   box-shadow: var(--lift-1);
-  transition: box-shadow .25s var(--ease-out), border-color .2s, transform .25s var(--ease-out);
+  transition: transform .25s var(--ease-out);
 }
-.nx-metric:hover { box-shadow: var(--lift-2); border-color: var(--border); transform: translateY(-2px); }
 .nx-metric .nx-number { font-size: 32px; font-weight: 650; letter-spacing: -0.03em; line-height: 1.15; }
 
 /* ---- Buttons ---------------------------------------------------------------- */
@@ -1829,9 +1828,8 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):hover, sele
 input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus, select:focus, textarea:focus {
   border-color: var(--primary) !important;
   box-shadow: 0 0 0 4px var(--accent-subtle);
-  outline: none !important;
 }
-:focus-visible { outline-offset: 3px !important; border-radius: 8px; }
+:focus-visible { outline-offset: 3px !important; }
 input::placeholder, textarea::placeholder { color: var(--text-disabled); }
 label { font-weight: 550; color: var(--text-secondary); }
 
@@ -1861,8 +1859,7 @@ tbody tr:last-child td { border-bottom: 0; }
 
 /* ---- Progress / bars -------------------------------------------------------- */
 .nx-track { height: 8px; border-radius: 999px; }
-.nx-fill { border-radius: 999px; transition: width .6s var(--ease-out); }
-[role="progressbar"] > div, .rounded-full.overflow-hidden > div { transition: width .6s var(--ease-out); }
+.nx-fill { border-radius: 999px; }
 
 /* ---- Navigation shell ------------------------------------------------------- */
 aside nav button, aside nav a { transition: background-color .18s, color .18s, transform .12s; }
@@ -1871,12 +1868,7 @@ aside nav button[aria-current="page"], aside nav button.bg-brand-soft {
   box-shadow: inset 2px 0 0 var(--primary);
 }
 aside nav > div > div:first-child, aside nav .uppercase { letter-spacing: 0.14em; }
-header.sticky {
-  background: color-mix(in srgb, var(--surface) 82%, transparent);
-  -webkit-backdrop-filter: saturate(1.4) blur(14px);
-  backdrop-filter: saturate(1.4) blur(14px);
-  border-bottom-color: var(--border-subtle);
-}
+header.sticky { background: var(--surface); border-bottom-color: var(--border-subtle); }
 
 /* ---- Overlays, drawers, toasts --------------------------------------------- */
 .nx-drawer, [role="dialog"] { border-radius: 18px; box-shadow: var(--shadow-modal-value); }
@@ -1884,7 +1876,7 @@ header.sticky {
 .nx-modal { border-radius: 18px; }
 [role="dialog"] { animation: nxPop .28s var(--ease-out) both; }
 @keyframes nxPop { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
-.bg-overlay { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+[class*="backdrop-blur"] { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 .nx-toast { border-radius: 14px; box-shadow: var(--lift-3); }
 .nx-callout, .nx-insight { border-radius: var(--radius-card); }
 
@@ -1903,3 +1895,70 @@ img, svg { image-rendering: auto; }
 .nx-insight { padding: 20px 24px; gap: 28px; box-shadow: var(--lift-1); }
 .nx-insight .eyebrow, .nx-insight .nx-inline-link { white-space: nowrap; }
 .nx-insight .nx-inline-link { align-self: center; margin-top: 0 !important; font-weight: 600; }
+
+
+/* ==========================================================================
+   DESIGN-SYSTEM RULES (finish pass)
+   ========================================================================== */
+
+/* Tokens: one hue (the canvas navy, 222deg), eased gradients, tinted shadows */
+:root, [data-theme="light"] {
+  --grad-deep: linear-gradient(135deg, hsl(222 48% 8%) 0%, hsl(222 48% 8.7%) 12%, hsl(222 48% 10.5%) 25%, hsl(222 48% 13.1%) 38%, hsl(222 48% 16%) 50%, hsl(222 48% 18.9%) 62%, hsl(222 48% 21.5%) 75%, hsl(222 48% 23.3%) 88%, hsl(222 48% 24%) 100%);
+  --shadow-deep: 0 1px 2px hsl(222 60% 6% / .30), 0 16px 36px -14px hsl(222 60% 6% / .55);
+  --shadow-brand: 0 1px 2px color-mix(in srgb, var(--primary) 45%, transparent), 0 6px 14px -6px color-mix(in srgb, var(--primary) 55%, transparent);
+  --shadow-brand-soft: 0 1px 2px color-mix(in srgb, var(--primary) 22%, transparent), 0 4px 12px -6px color-mix(in srgb, var(--primary) 30%, transparent);
+  --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+}
+/* Scrim over images: alpha eased out, not a straight ramp */
+.nx-scrim { background: linear-gradient(to top, hsl(222 48% 6% / .6) 0%, hsl(222 48% 6% / .56) 12%, hsl(222 48% 6% / .47) 25%, hsl(222 48% 6% / .35) 38%, hsl(222 48% 6% / .24) 50%, hsl(222 48% 6% / .14) 62%, hsl(222 48% 6% / .07) 75%, hsl(222 48% 6% / .02) 88%, hsl(222 48% 6% / 0) 100%); }
+
+/* Shadows pick up the colour of what they sit on */
+.nx-btn.primary { box-shadow: var(--shadow-brand), inset 0 1px 0 rgba(255, 255, 255, 0.16); }
+.nx-btn.primary:hover { box-shadow: var(--shadow-brand), 0 8px 18px -6px color-mix(in srgb, var(--primary) 60%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.18); }
+.nx-chip.active, .nx-tab.active { box-shadow: var(--shadow-brand-soft); }
+.nx-insight, .nx-callout { box-shadow: var(--shadow-brand-soft); }
+.nx-toast { box-shadow: var(--shadow-deep); }
+
+/* Buttons and labels never wrap */
+.nx-btn, .nx-btn *, .nx-chip, .nx-tab, .nx-tab *, [role="tab"], .nx-iconbtn, .nx-inline-link, .nx-link,
+button:not(.nx-panel):not([class*="w-full"]):not([class*="text-left"]):not([class*="text-start"]) { white-space: nowrap; }
+.nx-btn, .nx-chip { max-width: 100%; }
+
+/* Fewer alignment lines: spacing and tone do the separating */
+.nx-row { border-top: 0; }
+.nx-row + .nx-row { margin-top: 2px; }
+tbody td { border-bottom: 0; }
+tbody tr:nth-child(even) { background: color-mix(in srgb, var(--surface-raised) 32%, transparent); }
+tbody tr:nth-child(even):hover, tbody tr:hover { background: color-mix(in srgb, var(--surface-hover) 60%, transparent); }
+.nx-split { background: transparent; height: 8px; margin: 0; }
+.nx-panel .border-t:not([role="tablist"]), .nx-panel .border-b:not([role="tablist"]):not(thead), .nx-panel .divide-y > * { border-color: transparent !important; }
+.nx-panel .border-t.border-line-strong { border-color: var(--border-subtle) !important; }
+aside nav .border-t.border-line { display: none; }
+
+/* Nothing scrolls sideways */
+html, body { overflow-x: clip; max-width: 100%; }
+img, svg, video, canvas, iframe { max-width: 100%; }
+.min-w-0 { min-width: 0; }
+pre, code { overflow-wrap: anywhere; }
+
+/* Code uses slashed zeros */
+code, kbd, pre, samp, .font-mono, .nx-code { font-family: var(--font-mono); font-variant-numeric: slashed-zero tabular-nums; font-feature-settings: 'zero' 1, 'tnum' 1; }
+code, .nx-code { font-size: .92em; padding: .1em .4em; border-radius: 6px; background: var(--surface-raised); }
+
+/* Highlights reach past the text edge on both sides */
+mark, .nx-mark {
+  background: var(--accent-subtle); color: inherit;
+  padding: .1em .35em; margin: 0 -.35em; border-radius: .35em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+
+/* Quote marks hang in the margin so the text edge stays straight */
+blockquote, .nx-quote { text-indent: -0.42em; hanging-punctuation: first; }
+blockquote { margin: 0; padding-left: .42em; }
+
+/* Overlapping layers fade as one group: only the outermost fade runs */
+.animate-fadeIn .animate-fadeIn { animation: none; }
+.animate-fadeIn, .nx-modal, .nx-drawer, .nx-toast, [role="dialog"] { isolation: isolate; }
+
+/* Small text is never thin: medium weight unless a component asks for more */
+:where(small, .text-xs, [class*="text-[10px]"], [class*="text-[11px]"], [class*="text-[12px]"], [class*="text-[11.5px]"]) { font-weight: 500; }

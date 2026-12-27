@@ -162,7 +162,7 @@ export default function ActionModals({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm animate-fadeIn">
       <div 
-        className={`relative w-full max-w-lg rounded-2xl p-6 sm:p-8 shadow-2xl animate-scaleUp max-h-[92vh] overflow-y-auto border transition-colors ${
+        className={`relative w-full max-w-lg rounded-2xl p-6 sm:p-8 shadow-2xl animate-scaleUp max-h-[92svh] overflow-y-auto border transition-colors ${
           isLight
             ? 'bg-white border-slate-200 text-slate-900'
             : 'bg-surface border-line text-ink'
@@ -336,7 +336,7 @@ export default function ActionModals({
               <span className="text-[11px] uppercase tracking-widest-plus text-ink-2 block mb-1">
                 DISTRIBUTION SETUP
               </span>
-              <h3 className="font-display font-semibold text-2xl sm:text-3xl font-light text-ink">
+              <h3 className="font-display font-semibold text-2xl sm:text-3xl font-normal text-ink">
                 Create Campaign
               </h3>
             </div>
@@ -408,7 +408,7 @@ export default function ActionModals({
               <span className="text-[11px] uppercase tracking-widest-plus text-ink-2 block mb-1">
                 RAPID SYNTHESIS
               </span>
-              <h3 className="font-display font-semibold text-2xl sm:text-3xl font-light text-ink">
+              <h3 className="font-display font-semibold text-2xl sm:text-3xl font-normal text-ink">
                 Generate Content
               </h3>
             </div>
@@ -439,7 +439,7 @@ export default function ActionModals({
                   placeholder="e.g. Announce our upcoming digital residency. Highlight the balance between zero latency and aesthetic calm."
                   value={contentPrompt}
                   onChange={(e) => setContentPrompt(e.target.value)}
-                  className="w-full bg-surface-raised border border-line text-ink p-3 rounded-[8px] focus:outline-none focus:border-line-strong resize-none font-light"
+                  className="w-full bg-surface-raised border border-line text-ink p-3 rounded-[8px] focus:outline-none focus:border-line-strong resize-none font-normal"
                 />
               </div>
             </div>
@@ -469,7 +469,7 @@ export default function ActionModals({
               <span className="text-[11px] uppercase tracking-widest-plus text-ink-2 block mb-1">
                 QUEUE DISPATCH
               </span>
-              <h3 className="font-display font-semibold text-2xl sm:text-3xl font-light text-ink">
+              <h3 className="font-display font-semibold text-2xl sm:text-3xl font-normal text-ink">
                 Schedule Post
               </h3>
             </div>
@@ -564,7 +564,7 @@ export default function ActionModals({
                   placeholder="Type post copy or paste from Creative Lab..."
                   value={scheduleText}
                   onChange={(e) => setScheduleText(e.target.value)}
-                  className="w-full bg-surface-raised border border-line text-ink p-3 rounded-[8px] focus:outline-none focus:border-line-strong resize-none font-light"
+                  className="w-full bg-surface-raised border border-line text-ink p-3 rounded-[8px] focus:outline-none focus:border-line-strong resize-none font-normal"
                 />
               </div>
 

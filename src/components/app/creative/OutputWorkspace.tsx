@@ -187,7 +187,7 @@ export default function OutputWorkspace({
         </h3>
 
         <p
-          className={`text-xs sm:text-sm font-light max-w-sm leading-relaxed ${
+          className={`text-xs sm:text-sm font-normal max-w-sm leading-relaxed ${
             'text-ink-3'
           }`}
         >
@@ -372,7 +372,7 @@ export default function OutputWorkspace({
                 />
 
                 {/* Subtle hairline vignette overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-between p-3 pointer-events-none">
+                <div className="absolute inset-0 nx-scrim opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-between p-3 pointer-events-none">
                   <div className="text-on-brand text-[12px]">
                     <span className="font-semibold block">{currentVariation.versionLabel}</span>
                   </div>
@@ -563,7 +563,7 @@ export default function OutputWorkspace({
               src={activeImageUrl}
               alt={currentVariation.versionLabel}
               referrerPolicy="no-referrer"
-              className="max-h-[82vh] max-w-full object-contain rounded-[8px] shadow-2xl border border-white/10"
+              className="max-h-[82svh] max-w-full object-contain rounded-[8px] shadow-2xl border border-white/10"
             />
           </div>
 

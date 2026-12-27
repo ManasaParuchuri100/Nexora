@@ -70,7 +70,7 @@ export default function LeadDetailModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
       <div 
-        className={`w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl flex flex-col border transition-colors ${
+        className={`w-full max-w-2xl max-h-[90svh] overflow-y-auto rounded-2xl shadow-2xl flex flex-col border transition-colors ${
           isLight 
             ? 'bg-white border-slate-200 text-slate-900' 
             : 'bg-surface border-line text-ink'

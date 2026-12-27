@@ -171,7 +171,7 @@ export default function MediaAttachmentPicker({
             )}
           </div>
           {helperText && (
-            <p className="text-[12px] text-ink-2 font-light mt-0.5">
+            <p className="text-[12px] text-ink-2 font-normal mt-0.5">
               {helperText}
             </p>
           )}
@@ -398,13 +398,13 @@ export default function MediaAttachmentPicker({
               </button>
             </div>
 
-            <div className="w-full max-h-[60vh] overflow-hidden bg-surface-raised flex items-center justify-center border border-line-subtle rounded-[8px]">
+            <div className="w-full max-h-[60svh] overflow-hidden bg-surface-raised flex items-center justify-center border border-line-subtle rounded-[8px]">
               {previewItem.type === 'image' ? (
                 <img 
                   src={previewItem.url} 
                   alt={previewItem.name} 
                   referrerPolicy="no-referrer"
-                  className="max-h-[60vh] w-auto object-contain" 
+                  className="max-h-[60svh] w-auto object-contain" 
                 />
               ) : (
                 <div className="p-12 text-center text-ink-2">

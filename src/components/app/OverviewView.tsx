@@ -590,7 +590,7 @@ export default function OverviewView({
 
           {/* Value statement and the four steps of the customer journey */}
           <section aria-label="How Nexora works" className="grid gap-[14px]">
-            <div className="rounded-[14px] px-7 py-6 text-white flex flex-wrap items-center justify-between gap-4" style={{ background: 'linear-gradient(120deg, #0a1930 0%, #0f2a45 60%, #0c3b4d 100%)' }}>
+            <div className="rounded-[14px] px-7 py-6 text-white flex flex-wrap items-center justify-between gap-4" style={{ background: 'var(--grad-deep)', boxShadow: 'var(--shadow-deep)' }}>
               <div>
                 <h2 className="m-0 text-[26px] leading-[1.2] font-semibold tracking-[-0.02em] !text-white" style={{ color: "#fff" }}>Find customers. Engage every lead. Grow your business.</h2>
                 <p className="m-0 mt-2 text-[14px] text-white/75">AI agents connect customer acquisition, lead engagement, campaigns and market intelligence in one marketing OS.</p>

@@ -71,7 +71,7 @@ export default function ActivityHeatmap({ onClose }: ActivityHeatmapProps = {}) 
       {/* Header */}
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center space-x-2">
-          <h3 className="serif text-xl sm:text-2xl font-light text-[#E8E9D8] tracking-tight">
+          <h3 className="serif text-xl sm:text-2xl font-normal text-[#E8E9D8] tracking-tight">
             Activity
           </h3>
           {onClose && (

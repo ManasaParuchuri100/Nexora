@@ -1621,7 +1621,7 @@ Audio: Solo cello harmonics and tactile room tone
                     )}
 
                     <p
-                      className={`text-xs font-light leading-relaxed mb-4 line-clamp-3 ${
+                      className={`text-xs font-normal leading-relaxed mb-4 line-clamp-3 ${
                         'text-ink-3'
                       }`}
                     >

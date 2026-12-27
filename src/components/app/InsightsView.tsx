@@ -105,10 +105,10 @@ export default function InsightsView({
             <span className="text-[11px] sm:text-xs uppercase tracking-widest-plus text-ink-2 font-normal block mb-2">
               INSIGHTS // REAL-TIME INBOUND
             </span>
-            <h1 className="font-display font-semibold text-4xl sm:text-5xl font-light text-ink tracking-tight">
+            <h1 className="font-display font-semibold text-4xl sm:text-5xl font-normal text-ink tracking-tight">
               Live Leads
             </h1>
-            <p className="mt-3 text-xs sm:text-sm text-ink-2 font-light leading-relaxed max-w-xl">
+            <p className="mt-3 text-xs sm:text-sm text-ink-2 font-normal leading-relaxed max-w-xl">
               Monitor incoming leads and take action in real time.
             </p>
           </div>
@@ -135,7 +135,7 @@ export default function InsightsView({
                 placeholder="Filter by lead name, studio, channel..."
                 value={leadSearch}
                 onChange={(e) => setLeadSearch(e.target.value)}
-                className="bg-surface border border-line text-ink text-xs px-3 py-1.5 pl-8 rounded-[8px] focus:outline-none focus:border-line-strong placeholder:text-ink-3 font-light w-64 sm:w-80"
+                className="bg-surface border border-line text-ink text-xs px-3 py-1.5 pl-8 rounded-[8px] focus:outline-none focus:border-line-strong placeholder:text-ink-3 font-normal w-64 sm:w-80"
               />
               <Search className="w-3.5 h-3.5 text-ink-3 absolute left-2.5 top-2.5 pointer-events-none" />
             </div>
@@ -178,7 +178,7 @@ export default function InsightsView({
             <tbody className="divide-y divide-line-subtle text-xs">
               {filteredLeads.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="py-16 text-center text-xs text-ink-3 font-light">
+                  <td colSpan={5} className="py-16 text-center text-xs text-ink-3 font-normal">
                     No incoming leads match the selected query.
                   </td>
                 </tr>
@@ -193,13 +193,13 @@ export default function InsightsView({
                       <div className="font-medium text-ink group-hover:text-ink transition-colors">
                         {lead.name}
                       </div>
-                      <div className="text-[12px] text-ink-2 font-light mt-0.5">
+                      <div className="text-[12px] text-ink-2 font-normal mt-0.5">
                         {lead.company}
                       </div>
                     </td>
 
                     {/* Source */}
-                    <td className="py-4 px-6 text-ink-2 font-light">
+                    <td className="py-4 px-6 text-ink-2 font-normal">
                       {lead.source}
                     </td>
 
@@ -266,10 +266,10 @@ export default function InsightsView({
             <span className="text-[11px] sm:text-xs uppercase tracking-widest-plus text-ink-2 font-normal block mb-2">
               INSIGHTS // MARKET RADAR
             </span>
-            <h1 className="font-display font-semibold text-4xl sm:text-5xl font-light text-ink tracking-tight">
+            <h1 className="font-display font-semibold text-4xl sm:text-5xl font-normal text-ink tracking-tight">
               Trending Topics
             </h1>
-            <p className="mt-3 text-xs sm:text-sm text-ink-2 font-light leading-relaxed max-w-xl">
+            <p className="mt-3 text-xs sm:text-sm text-ink-2 font-normal leading-relaxed max-w-xl">
               Analyze market signals and audience interest topics impacting your campaigns.
             </p>
           </div>
@@ -302,11 +302,11 @@ export default function InsightsView({
                       </span>
                     </div>
 
-                    <h3 className="font-display font-semibold text-xl font-light text-ink">
+                    <h3 className="font-display font-semibold text-xl font-normal text-ink">
                       {topic.name}
                     </h3>
 
-                    <p className="text-xs text-ink-2 font-light max-w-2xl leading-relaxed">
+                    <p className="text-xs text-ink-2 font-normal max-w-2xl leading-relaxed">
                       {topic.relevantCampaign}
                     </p>
                   </div>

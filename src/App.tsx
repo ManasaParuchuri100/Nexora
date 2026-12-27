@@ -163,7 +163,7 @@ export default function App() {
   if (standalone) {
     const leave = () => { setStandalone(false); setIsAuthOpen(false); setIsOnboardingOpen(false); };
     return (
-      <div className="min-h-screen bg-canvas text-ink font-sans">
+      <div className="min-h-svh bg-canvas text-ink font-sans">
         <AuthModal
           isOpen={isAuthOpen}
           initialMode={authMode}
@@ -183,9 +183,9 @@ export default function App() {
   }
 
   return (
-    <div className="relative min-h-screen bg-canvas text-ink font-sans overflow-x-hidden selection:bg-brand-soft">
+    <div className="relative min-h-svh bg-canvas text-ink font-sans overflow-x-hidden selection:bg-brand-soft">
       {/* Main Landing Page Content */}
-      <div className="relative flex flex-col min-h-screen">
+      <div className="relative flex flex-col min-h-svh">
         <Navbar
           onOpenApp={(mode) => mode === 'signup' ? handleOpenGetStarted() : handleOpenLogin()}
           onLaunch={handleDirectLaunch}

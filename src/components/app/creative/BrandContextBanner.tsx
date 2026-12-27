@@ -65,7 +65,7 @@ export default function BrandContextBanner({
           </span>
           <span className="hidden sm:inline opacity-40">·</span>
           <span
-            className={`hidden sm:inline truncate text-[12px] font-light ${
+            className={`hidden sm:inline truncate text-[12px] font-normal ${
               'text-ink-3'
             }`}
           >

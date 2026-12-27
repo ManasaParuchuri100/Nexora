@@ -35,10 +35,10 @@ export default function InfoModal({ type, onClose }: InfoModalProps) {
             <span className="text-[11px] uppercase tracking-widest-plus text-ink-2 font-normal block mb-1">
               nexora documentation
             </span>
-            <h3 className="font-display font-bold text-3xl font-light text-ink">
+            <h3 className="font-display font-bold text-3xl font-normal text-ink">
               {content.title}
             </h3>
-            <p className="text-xs text-ink-2 font-light mt-1">
+            <p className="text-xs text-ink-2 font-normal mt-1">
               {content.subtitle}
             </p>
           </div>
@@ -54,7 +54,7 @@ export default function InfoModal({ type, onClose }: InfoModalProps) {
 
         <div className="w-full h-px bg-line my-6" />
 
-        <p className="text-xs sm:text-sm text-ink-2 font-light leading-relaxed mb-8">
+        <p className="text-xs sm:text-sm text-ink-2 font-normal leading-relaxed mb-8">
           {content.body}
         </p>
 

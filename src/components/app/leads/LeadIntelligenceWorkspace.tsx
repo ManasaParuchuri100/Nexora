@@ -484,7 +484,7 @@ export default function LeadIntelligenceWorkspace({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden flex justify-end">
+    <div className="fixed inset-0 z-50 overflow-hidden flex justify-end animate-fadeIn">
       {/* Backdrop */}
       <div
         className="fixed inset-0 bg-overlay backdrop-blur-[2px] cursor-pointer animate-fadeIn"

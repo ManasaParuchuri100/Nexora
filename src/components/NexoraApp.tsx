@@ -415,7 +415,7 @@ export default function NexoraApp({
 
   return (
     <div className={`bg-canvas text-ink font-sans relative ${
-      isInbox ? 'h-screen overflow-hidden flex flex-col' : 'min-h-screen'
+      isInbox ? 'h-svh overflow-hidden flex flex-col' : 'min-h-svh'
     }`}>
       {/* Fixed Left Sidebar Navigation (10-item spec) */}
       <AppSidebar
@@ -438,7 +438,7 @@ export default function NexoraApp({
       {/* Main Workspace Frame */}
       {(() => {
         return (
-          <div className={`${sidebarCollapsed ? 'md:pl-[72px]' : 'md:pl-[248px]'} transition-[padding] duration-200 flex flex-col ${isInbox ? 'h-full flex-1 min-h-0 overflow-hidden' : 'min-h-screen'}`}>
+          <div className={`${sidebarCollapsed ? 'md:pl-[72px]' : 'md:pl-[248px]'} flex flex-col ${isInbox ? 'h-full flex-1 min-h-0 overflow-hidden' : 'min-h-svh'}`}>
             {/* Top Navigation Bar with Dynamic Breadcrumb */}
             <AppTopBar
               workspaceName={currentWorkspaceName}
@@ -465,7 +465,7 @@ export default function NexoraApp({
             />
 
             {/* Dynamic Main Workspace Content (Constant navigation & page views) */}
-            <main className={`flex-1 w-full flex flex-col relative ${isInbox ? 'min-h-0 overflow-hidden' : 'min-h-[calc(100vh-65px)]'}`}>
+            <main className={`flex-1 w-full flex flex-col relative ${isInbox ? 'min-h-0 overflow-hidden' : 'min-h-[calc(100svh-65px)]'}`}>
               
               <div className={
                 isInbox
@@ -751,7 +751,7 @@ export default function NexoraApp({
 
       {/* Help Panel Drawer */}
       {isHelpOpen && (
-        <div className="fixed inset-0 z-50 overflow-hidden flex justify-end">
+        <div className="fixed inset-0 z-50 overflow-hidden flex justify-end animate-fadeIn">
           <div className="fixed inset-0 bg-overlay backdrop-blur-[2px] animate-fadeIn" onClick={() => setIsHelpOpen(false)} />
           <div className="relative w-full max-w-[500px] bg-surface border-l border-line h-full p-7 shadow-modal z-10 flex flex-col justify-between text-ink animate-fadeIn">
             <div className="space-y-6">
@@ -790,7 +790,7 @@ export default function NexoraApp({
 
       {/* Profile Drawer */}
       {isProfileOpen && (
-        <div className="fixed inset-0 z-50 overflow-hidden flex justify-end">
+        <div className="fixed inset-0 z-50 overflow-hidden flex justify-end animate-fadeIn">
           <div className="fixed inset-0 bg-overlay backdrop-blur-[2px] animate-fadeIn" onClick={() => setIsProfileOpen(false)} />
           <div className="relative w-full max-w-[500px] bg-surface border-l border-line h-full p-7 shadow-modal z-10 flex flex-col justify-between text-ink animate-fadeIn">
             <div className="space-y-6">

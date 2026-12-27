@@ -142,7 +142,7 @@ export default function LeadsKanbanBoard({
               </div>
 
               <div className="flex items-center justify-between">
-                <h3 className={`font-display font-semibold text-base sm:text-lg font-light tracking-tight transition-colors ${
+                <h3 className={`font-display font-semibold text-base sm:text-lg font-normal tracking-tight transition-colors ${
                   isSelected ? 'text-ink' : 'text-ink-3'
                 }`}>
                   {col.label}
@@ -163,13 +163,13 @@ export default function LeadsKanbanBoard({
       {/* Active Stage Header & Controls */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-line-subtle">
         <div className="flex items-center space-x-3">
-          <h2 className="font-display font-semibold text-2xl sm:text-3xl font-light text-ink tracking-tight">
+          <h2 className="font-display font-semibold text-2xl sm:text-3xl font-normal text-ink tracking-tight">
             {activeCol.label}
           </h2>
           <span className="w-7 h-7 rounded-full bg-surface-raised border border-line flex items-center justify-center text-xs  text-ink-2">
             {activeLeads.length}
           </span>
-          <span className="text-xs text-ink-3 font-light hidden lg:inline">
+          <span className="text-xs text-ink-3 font-normal hidden lg:inline">
             &mdash; {activeCol.description}
           </span>
         </div>
@@ -304,12 +304,12 @@ export default function LeadsKanbanBoard({
                   </div>
 
                   {/* Card Title (Company Name) */}
-                  <h4 className="font-display font-semibold text-base sm:text-lg font-light text-ink group-hover:text-ink transition-colors leading-snug mb-1">
+                  <h4 className="font-display font-semibold text-base sm:text-lg font-normal text-ink group-hover:text-ink transition-colors leading-snug mb-1">
                     {lead.company || lead.name}
                   </h4>
 
                   {/* Description */}
-                  <p className="text-[12px] sm:text-xs text-ink-3 font-light leading-relaxed mb-4 line-clamp-2">
+                  <p className="text-[12px] sm:text-xs text-ink-3 font-normal leading-relaxed mb-4 line-clamp-2">
                     {lead.description || 'Enterprise prospect requiring client intake automation and reporting.'}
                   </p>
                 </div>
@@ -369,7 +369,7 @@ export default function LeadsKanbanBoard({
         </div>
       ) : (
         <div className="border border-dashed border-line bg-surface p-12 text-center rounded-[8px] space-y-3">
-          <p className="font-display font-semibold text-xl text-ink font-light">
+          <p className="font-display font-semibold text-xl text-ink font-normal">
             No prospects found in {activeCol.label}
           </p>
           <p className="text-xs text-ink-3 ">

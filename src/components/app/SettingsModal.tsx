@@ -64,7 +64,7 @@ export default function SettingsModal({
       onClick={onClose}
     >
       <div 
-        className="w-full max-w-2xl bg-surface-raised border border-line shadow-2xl rounded-[8px] overflow-hidden flex flex-col max-h-[90vh] animate-scaleUp text-ink"
+        className="w-full max-w-2xl bg-surface-raised border border-line shadow-2xl rounded-[8px] overflow-hidden flex flex-col max-h-[90svh] animate-scaleUp text-ink"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -74,10 +74,10 @@ export default function SettingsModal({
               <Sliders className="w-4 h-4" strokeWidth={1.5} />
             </div>
             <div>
-              <h2 className="font-display font-semibold text-xl sm:text-2xl font-light tracking-tight text-ink">
+              <h2 className="font-display font-semibold text-xl sm:text-2xl font-normal tracking-tight text-ink">
                 Application Settings
               </h2>
-              <p className="text-[12px] text-ink-2 font-light">
+              <p className="text-[12px] text-ink-2 font-normal">
                 Configure theme appearance, display density, and workspace defaults.
               </p>
             </div>
@@ -146,7 +146,7 @@ export default function SettingsModal({
                     <h3 className="text-sm font-medium text-ink tracking-wide">
                       Theme Mode
                     </h3>
-                    <p className="text-xs text-ink-3 font-light">
+                    <p className="text-xs text-ink-3 font-normal">
                       Choose between the high-clarity light theme and the classic botanical dark theme.
                     </p>
                   </div>
@@ -210,7 +210,7 @@ export default function SettingsModal({
                       <div className="flex items-center justify-between mb-1.5">
                         <div className="flex items-center space-x-2">
                           <Sun className="w-4 h-4 text-warn" />
-                          <h4 className="font-display font-semibold text-base font-light text-ink">
+                          <h4 className="font-display font-semibold text-base font-normal text-ink">
                             Light Mode
                           </h4>
                         </div>
@@ -221,7 +221,7 @@ export default function SettingsModal({
                         )}
                       </div>
 
-                      <p className="text-xs text-ink-3 font-light leading-relaxed">
+                      <p className="text-xs text-ink-3 font-normal leading-relaxed">
                         Crisp porcelain palette (<span className=" text-[11px]">#F8F9F5</span>) with clean white cards, deep forest text, and clear contrast.
                       </p>
                     </div>
@@ -271,7 +271,7 @@ export default function SettingsModal({
                       <div className="flex items-center justify-between mb-1.5">
                         <div className="flex items-center space-x-2">
                           <Moon className="w-4 h-4 text-sky-300" />
-                          <h4 className="font-display font-semibold text-base font-light text-ink">
+                          <h4 className="font-display font-semibold text-base font-normal text-ink">
                             Dark Mode
                           </h4>
                         </div>
@@ -282,7 +282,7 @@ export default function SettingsModal({
                         )}
                       </div>
 
-                      <p className="text-xs text-ink-3 font-light leading-relaxed">
+                      <p className="text-xs text-ink-3 font-normal leading-relaxed">
                         Classic deep botanical teal palette (<span className=" text-[11px]">#071C1A</span>) with warm cream typography and luminous sage telemetry.
                       </p>
                     </div>
@@ -307,7 +307,7 @@ export default function SettingsModal({
                   <label className="flex items-center justify-between p-3 border border-line bg-surface rounded-[8px] cursor-pointer hover:border-line transition-colors">
                     <div>
                       <span className="text-xs font-medium text-ink block">High Contrast Accents</span>
-                      <span className="text-[12px] text-ink-3 font-light">Enforce AAA ratio on telemetry badges and grid outlines</span>
+                      <span className="text-[12px] text-ink-3 font-normal">Enforce AAA ratio on telemetry badges and grid outlines</span>
                     </div>
                     <input 
                       type="checkbox"
@@ -320,7 +320,7 @@ export default function SettingsModal({
                   <label className="flex items-center justify-between p-3 border border-line bg-surface rounded-[8px] cursor-pointer hover:border-line transition-colors">
                     <div>
                       <span className="text-xs font-medium text-ink block">Compact Table Density</span>
-                      <span className="text-[12px] text-ink-3 font-light">Decrease vertical padding in live leads and stats grids</span>
+                      <span className="text-[12px] text-ink-3 font-normal">Decrease vertical padding in live leads and stats grids</span>
                     </div>
                     <input 
                       type="checkbox"
@@ -363,7 +363,7 @@ export default function SettingsModal({
                 <label className="flex items-center justify-between p-3.5 border border-line bg-surface rounded-[8px] cursor-pointer">
                   <div>
                     <span className="text-xs font-medium text-ink block">Audible Feedback</span>
-                    <span className="text-[12px] text-ink-2 font-light">Play quiet chime upon campaign generation or lead qualification</span>
+                    <span className="text-[12px] text-ink-2 font-normal">Play quiet chime upon campaign generation or lead qualification</span>
                   </div>
                   <input 
                     type="checkbox"

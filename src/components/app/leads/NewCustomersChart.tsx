@@ -97,7 +97,7 @@ export default function NewCustomersChart({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2">
         <div className="flex items-center space-x-3">
-          <h3 className="font-display font-semibold text-xl sm:text-2xl font-light text-ink tracking-tight">
+          <h3 className="font-display font-semibold text-xl sm:text-2xl font-normal text-ink tracking-tight">
             New customers
           </h3>
           {onToggleActivity && (
