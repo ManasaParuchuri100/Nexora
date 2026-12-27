@@ -20,6 +20,8 @@ import {
   UserCheck,
   Megaphone,
   UserX,
+  Target,
+  TrendingUp,
 } from 'lucide-react';
 import { StatMetric, Lead, Campaign, TrendingTopic, NavCategory, SubCategory } from '../../types';
 import { useInboxCounts, getTopPricingConversation } from '../../data/conversations';
@@ -96,11 +98,11 @@ function getDayGroup(timestamp: number): string {
   return d.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short' });
 }
 
-const CAPABILITIES: Array<{ n: string; title: string; body: string; go: [NavCategory, SubCategory] }> = [
-  { n: '01', title: 'Organic discovery', body: 'Keywords, SEO, local visibility and GEO research', go: ['market', 'seo' as SubCategory] },
-  { n: '02', title: 'Paid acquisition', body: 'Ad insights, campaign-quality experiments', go: ['campaigns', 'campaign-list'] },
-  { n: '03', title: 'Owned / outbound', body: 'Prospecting, forms, CRM, messages and referrals', go: ['prospecting', 'default'] },
-  { n: '04', title: 'Engagement / conversion', body: 'AI responses, qualification, follow-up and handoff', go: ['agent', 'default'] },
+const JOURNEY: Array<{ title: string; body: string; cta: string; icon: React.ComponentType<{ className?: string }>; go: [NavCategory, SubCategory] }> = [
+  { title: 'Find customers', body: 'Review recommended companies, approve personalised outreach and engage decision-makers.', cta: 'Review prospects', icon: Target, go: ['prospecting', 'default'] },
+  { title: 'Engage & qualify', body: 'Respond to enquiries and interested replies. Confirm requirements and schedule follow-ups.', cta: 'Open Inbox', icon: MessageSquare, go: ['inbox', 'inbox'] },
+  { title: 'Win & measure', body: 'Manage deals, record won contracts and track recurring revenue.', cta: 'View leads', icon: Sparkles, go: ['leads', 'all-leads'] },
+  { title: 'Market intelligence', body: 'Research competitors, improve SEO and AI visibility, and act on growth recommendations.', cta: 'Review growth plan', icon: TrendingUp, go: ['market', 'recommendations'] },
 ];
 
 export default function OverviewView({
@@ -587,6 +589,31 @@ export default function OverviewView({
       ) : (
         <div className="grid gap-[17px]">
 
+          {/* Value statement and the four steps of the customer journey */}
+          <section aria-label="How Nexora works" className="grid gap-[14px]">
+            <div className="rounded-[14px] px-7 py-6 text-white flex flex-wrap items-center justify-between gap-4" style={{ background: 'linear-gradient(120deg, #0a1930 0%, #0f2a45 60%, #0c3b4d 100%)' }}>
+              <div>
+                <h2 className="m-0 text-[26px] leading-[1.2] font-semibold tracking-[-0.02em] !text-white" style={{ color: "#fff" }}>Find customers. Engage every lead. Grow your business.</h2>
+                <p className="m-0 mt-2 text-[14px] text-white/75">AI agents connect customer acquisition, lead engagement, campaigns and market intelligence in one marketing OS.</p>
+              </div>
+              <span className="text-[12px] text-white/80 border border-white/25 rounded-[8px] px-3 py-1.5">Demo workspace</span>
+            </div>
+            <div className="grid gap-[14px] sm:grid-cols-2 lg:grid-cols-4">
+              {JOURNEY.map(j => {
+                const Icon = j.icon;
+                return (
+                  <button key={j.title} type="button" onClick={() => onNavigate(j.go[0], j.go[1])}
+                    className="nx-panel p-5 text-left flex flex-col min-h-[190px] hover:border-line-strong transition-colors cursor-pointer">
+                    <span className="w-9 h-9 rounded-[9px] bg-brand-soft text-brand grid place-items-center"><Icon className="w-[18px] h-[18px]" /></span>
+                    <span className="text-[16px] font-semibold text-ink mt-4">{j.title}</span>
+                    <span className="text-[13px] text-ink-2 leading-[1.55] mt-1.5">{j.body}</span>
+                    <span className="mt-auto pt-4 text-[13px] font-semibold text-brand">{j.cta} →</span>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+
           {/* Needs your attention */}
           <section className="nx-panel nx-pad">
             <div className="nx-sectionhead">
@@ -867,26 +894,6 @@ export default function OverviewView({
           <FollowUpModals modal={fuModal} leads={leads} onClose={() => setFuModal(null)} setModal={setFuModal} onNotify={onNotify} />
         </div>
       )}
-
-      {/* The four lead engines, as connected capabilities */}
-      <section className="mt-10" aria-labelledby="capabilities-heading">
-        <h2 id="capabilities-heading" className="text-[18px] font-semibold text-ink m-0 mb-4">Four connected capabilities, not four lead databases</h2>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {CAPABILITIES.map(c => (
-            <button
-              key={c.n}
-              type="button"
-              onClick={() => onNavigate(c.go[0], c.go[1])}
-              className="nx-panel p-5 text-left flex flex-col min-h-[170px] hover:border-line-strong transition-colors cursor-pointer"
-            >
-              <span className="text-[11px] font-semibold tracking-[0.12em] uppercase text-ink-3">{c.n} · Capability</span>
-              <span className="text-[16px] font-semibold text-ink mt-3">{c.title}</span>
-              <span className="text-[13px] text-ink-2 leading-[1.55] mt-2">{c.body}</span>
-              <span className="mt-auto pt-4 text-[14px] font-semibold text-brand">Explore →</span>
-            </button>
-          ))}
-        </div>
-      </section>
 
       {showSourceInfo && (
         <NxModal
