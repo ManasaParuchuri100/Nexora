@@ -59,7 +59,6 @@ export default function OnboardingView({ isFirstRun = false, onNavigateTo, onSta
   return (
     <div className="w-full animate-fadeIn space-y-[16px] pb-12">
       <PageHeader
-        eyebrow="General / Onboarding"
         title="Onboarding"
         subtitle="Get Nexora ready to talk to your customers. The AI stays off until every step is done."
         actions={

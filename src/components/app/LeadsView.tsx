@@ -12,13 +12,11 @@ import {
   Bot, 
   Clock, 
   Flame, 
-  ArrowRight,
   Filter,
   CheckSquare,
   Square,
   AlertTriangle,
   Send,
-  Sparkles,
   ArrowUpDown,
   ArrowUp,
   ArrowDown,
@@ -821,7 +819,6 @@ export default function LeadsView({
          ======================================================== */}
       <PageHeader
         compact
-        eyebrow={topTab === 'leads' ? 'Workspace / Leads' : 'Workspace / Leads / Follow-ups'}
         title={topTab === 'leads' ? "Leads & qualification" : "Follow-ups"}
         subtitle={topTab === 'leads' ? "Manage every enquiry through one consistent pipeline." : "Recover conversations without sending unwanted messages."}
         actions={
@@ -1264,7 +1261,7 @@ export default function LeadsView({
                   <span>Custom Date</span>
                   {isCustomDateActive && (
                     <span className="text-xs font-mono text-brand font-semibold">
-                      ({customRange.startDate.slice(5)} → {customRange.endDate.slice(5)})
+                      ({customRange.startDate.slice(5)} to {customRange.endDate.slice(5)})
                     </span>
                   )}
                 </button>
@@ -1337,7 +1334,7 @@ export default function LeadsView({
                 )}
                 {isCustomDateActive && (
                   <Badge tone="brand" className="gap-1.5">
-                    <span>Date: {customRange.startDate} → {customRange.endDate}</span>
+                    <span>Date: {customRange.startDate} to {customRange.endDate}</span>
                     <button type="button" onClick={() => setIsCustomDateActive(false)} className="hover:text-danger cursor-pointer">×</button>
                   </Badge>
                 )}
@@ -1496,7 +1493,7 @@ export default function LeadsView({
             const noStep = leads.filter(l => !getNextFollowUp(l.id)).length;
             return (
               <div className="flex flex-wrap items-center justify-between gap-3 py-3 border-b border-line-subtle text-[13px] text-ink-2" role="status">
-                <span><strong className="text-ink">{unowned.length}</strong> without an owner · <strong className="text-ink">{noStep}</strong> without a next step</span>
+                <span><strong className="text-ink">{unowned.length}</strong> without an owner, <strong className="text-ink">{noStep}</strong> without a next step</span>
                 {unowned.length > 0 && onUpdateLead && (
                   <button
                     type="button"
@@ -1515,7 +1512,7 @@ export default function LeadsView({
 
           {/* ========================================================
               LAYOUT A: TABLE VIEW
-              Real <table> with sticky header, sortable columns, accessibility
+              A semantic <table> with sticky header, sortable columns, accessibility
              ======================================================== */}
           {viewLayout === 'table' ? (
             <div className="border border-line-subtle bg-surface rounded-[14px] overflow-hidden shadow-card">
@@ -1711,8 +1708,8 @@ export default function LeadsView({
                                   </p>
                                   {hasSeparateContactName ? (
                                     <p className="text-[12px] text-ink-3 truncate leading-tight mt-1 mb-0">
-                                      {lead.name} · {formatRelative(lead.lastActivityAt || lead.createdAt)}
-                                      {activeViewChip === 'Unattended' && <span className="text-warn"> · {attentionReasons(lead).join(', ')}</span>}
+                                      {lead.name}, {formatRelative(lead.lastActivityAt || lead.createdAt)}
+                                      {activeViewChip === 'Unattended' && <span className="text-warn">, {attentionReasons(lead).join(', ')}</span>}
                                     </p>
                                   ) : (
                                     <p className="text-xs text-ink-3 italic">
@@ -1787,9 +1784,9 @@ export default function LeadsView({
                                   const bucket = getBucket(nextTask);
                                   const chipTone = bucket === 'overdue' ? 'danger' : bucket === 'today' ? 'warning' : 'neutral';
                                   const chipLabel = bucket === 'overdue' 
-                                    ? `Overdue · ${formatRelative(nextTask.dueAt)}`
+                                    ? `Overdue, ${formatRelative(nextTask.dueAt)}`
                                     : bucket === 'today'
-                                    ? `Today · ${new Date(nextTask.dueAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`
+                                    ? `Today, ${new Date(nextTask.dueAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`
                                     : formatRelative(nextTask.dueAt);
                                   return (
                                     <span title={nextTask.title} className={`whitespace-nowrap text-[13px] ${chipTone === 'danger' ? 'text-danger font-medium' : chipTone === 'warning' ? 'text-warn font-medium' : 'text-ink-2'}`}>

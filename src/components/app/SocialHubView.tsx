@@ -41,7 +41,6 @@ export default function SocialHubView({
   return (
     <div className="w-full animate-fadeIn space-y-[16px]">
       <PageHeader
-        eyebrow="Marketing / Content"
         title="Content"
         subtitle="Create, schedule and reuse your marketing content."
       />

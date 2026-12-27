@@ -31,13 +31,13 @@ export function AIInsight({ observation, recommendation, evidence, freshness, ac
       {(evidence || freshness) && (
         <p className="text-[12px]! text-ink-3! mt-2.5!">
           {evidence}
-          {evidence && freshness ? ' · ' : ''}
+          {evidence && freshness ? ', ' : ''}
           {freshness}
         </p>
       )}
       {action && (
         <button type="button" className="nx-inline-link mt-2.5" onClick={action.onClick}>
-          {action.label} →
+          {action.label}
         </button>
       )}
     </aside>

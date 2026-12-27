@@ -7,7 +7,6 @@ import {
   Plus, 
   ChevronLeft,
   ChevronRight,
-  ArrowRight
 } from 'lucide-react';
 import { Lead, LeadStage, LeadTag } from '../../../types';
 
@@ -295,7 +294,6 @@ export default function LeadsKanbanBoard({
                               }`}
                             >
                               <span>{c.label}</span>
-                              <ArrowRight className="w-3 h-3 text-ink-3" />
                             </button>
                           ))}
                         </div>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Clock, Inbox, Sparkles, Users } from 'lucide-react';
+import { Clock, Inbox, Users } from 'lucide-react';
 
 interface HeroProps {
   onGetStarted: () => void;
@@ -37,14 +37,10 @@ function ProductPreview() {
           ))}
         </div>
         <div className="grid gap-4 content-start">
-          <div className="rounded-[10px] border border-line p-4">
-            <div className="text-[12px] text-ink-3">New leads, last 7 days</div>
-            <div className="text-[28px] font-semibold text-ink tabular-nums leading-tight">28</div>
-            <div className="text-[12px] text-ok font-medium">↑ 17% vs previous 7 days</div>
-          </div>
-          <div className="rounded-[10px] border border-line bg-brand-soft p-4">
-            <div className="flex items-center gap-1.5 text-[12px] font-medium text-brand"><Sparkles className="w-3.5 h-3.5" /> AI insight</div>
-            <div className="text-[13px] text-ink mt-1.5 leading-[1.55]">Aster Labs asked about pricing twice and wants to start in 30 days. Review the draft before it is sent.</div>
+          <div className="rounded-[10px] bg-brand-soft p-4">
+            <div className="text-[12px] font-medium text-brand">Suggested reply</div>
+            <div className="text-[13px] text-ink mt-1.5 leading-[1.55]">Aster Labs asked about pricing twice and wants to start next month. Review the draft before it is sent.</div>
+            <div className="mt-3 text-[12px] font-medium text-ink-2">Waiting for your approval</div>
           </div>
         </div>
       </div>
@@ -55,10 +51,7 @@ function ProductPreview() {
 export default function Hero({ onGetStarted, onLearnMore, onLaunch }: HeroProps) {
   return (
     <section className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-16 sm:pb-24 text-center">
-      <span className="inline-flex items-center gap-2 h-8 px-3 rounded-full border border-line bg-surface text-[13px] text-ink-2">
-        <span className="w-1.5 h-1.5 rounded-full bg-brand" /> AI marketing OS for growing businesses
-      </span>
-      <h1 className="mt-6 text-[40px] sm:text-[56px] leading-[1.08] font-semibold tracking-[-0.03em] text-ink max-w-[820px] mx-auto">
+      <h1 className="text-[40px] sm:text-[56px] leading-[1.08] font-semibold tracking-[-0.03em] text-ink max-w-[820px] mx-auto">
         Never lose a lead to a slow reply.
       </h1>
       <p className="mt-5 text-[16px] sm:text-[18px] leading-[1.6] text-ink-2 max-w-[640px] mx-auto">
@@ -66,7 +59,7 @@ export default function Hero({ onGetStarted, onLearnMore, onLaunch }: HeroProps)
       </p>
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
         <button type="button" onClick={onGetStarted} className="nx-btn primary h-12 px-6 text-[15px]">
-          Get started <ArrowRight className="w-4 h-4" />
+          Get started
         </button>
         {onLaunch ? (
           <button type="button" onClick={onLaunch} className="nx-btn h-12 px-6 text-[15px]">Open the demo workspace</button>

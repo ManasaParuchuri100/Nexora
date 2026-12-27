@@ -3,10 +3,8 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { 
   Plus, 
   Search, 
-  ArrowRight, 
   CheckCircle2, 
   Clock, 
-  Sparkles, 
   Filter,
   FileText,
   TrendingUp,
@@ -27,6 +25,7 @@ import CampaignBlueprintView from './CampaignBlueprintView';
 import Pagination from './Pagination';
 import { SAMPLE_BLUEPRINT, generateBlueprintFromForm } from '../../data/campaignBlueprintGenerator';
 import DateRangeCalendarModal, { DateRangeSelection } from './DateRangeCalendarModal';
+import { AiIcon } from '../ui/AiIcon';
 
 export type TimelineFilterOption = 'All' | 'Active' | 'Upcoming' | 'Concluded' | 'Q2' | 'Q3' | 'Custom';
 export type ProgressFilterOption = 'All' | 'NotStarted' | 'Early' | 'InProgress' | 'Advanced' | 'Completed';
@@ -431,7 +430,7 @@ export default function CampaignsView({
       {isFirstRun && (
         <div className="p-8 sm:p-12 rounded-[8px] bg-surface-raised border border-emerald-500/40 text-center space-y-4 max-w-xl mx-auto my-6 animate-fadeIn shadow-2xl">
           <div className="w-12 h-12 rounded-full bg-ok/10 border border-emerald-500/30 flex items-center justify-center mx-auto text-ok">
-            <Sparkles className="w-6 h-6" />
+            <AiIcon className="w-6 h-6" />
           </div>
           <div className="space-y-1.5">
             <h3 className="font-display font-semibold text-xl sm:text-2xl font-normal text-ink">
@@ -449,7 +448,7 @@ export default function CampaignsView({
               className="px-6 py-2.5 bg-brand text-on-brand hover:bg-brand-hover text-xs  font-bold uppercase tracking-wider rounded-[8px] transition-colors inline-flex items-center space-x-2 cursor-pointer shadow-md"
             >
               <Plus className="w-4 h-4 stroke-[2.5]" />
-              <span>New campaign → /campaigns/new</span>
+              <span>New campaign</span>
             </button>
           </div>
         </div>
@@ -618,7 +617,7 @@ export default function CampaignsView({
             <span>Timeline</span>
             {sortBy === 'StartNewest' && <span className="text-brand">↓</span>}
             {sortBy === 'StartOldest' && <span className="text-brand">↑</span>}
-            {sortBy === 'EndingSoonest' && <span className="text-brand">→</span>}
+            {sortBy === 'EndingSoonest' && <span className="text-brand"></span>}
             {sortBy !== 'StartNewest' && sortBy !== 'StartOldest' && sortBy !== 'EndingSoonest' && (
               <ArrowUpDown className="w-2.5 h-2.5 opacity-40" />
             )}
@@ -702,7 +701,7 @@ export default function CampaignsView({
                 <div className="col-span-2 text-[13px]">
                   <div className="text-ink">{campaign.startDate}</div>
                   <div className="text-[12px] mt-1 text-ink-3">
-                    to {campaign.endDate || 'Ongoing'} · <span className={stateTone}>{stateText}</span>
+                    to {campaign.endDate || 'Ongoing'}, <span className={stateTone}>{stateText}</span>
                   </div>
                 </div>
 
@@ -723,7 +722,6 @@ export default function CampaignsView({
                 {/* Owner */}
                 <div className="col-span-2 text-right text-[13px] text-ink-2 relative">
                   <span className="block truncate group-hover:opacity-0 transition-opacity">{campaign.owner}</span>
-                  <ArrowRight className="w-4 h-4 text-brand absolute right-0 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true" />
                 </div>
               </div>
             );

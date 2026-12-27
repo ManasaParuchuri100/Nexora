@@ -6,9 +6,7 @@ import {
   User, 
   MessageSquare, 
   Layers, 
-  ArrowRight,
-  Calendar,
-  Sparkles
+  Calendar
 } from 'lucide-react';
 import { NavCategory, SubCategory } from '../../types';
 
@@ -121,7 +119,7 @@ export default function CommandPalette({
             >
               <div>
                 <span className="font-semibold text-ink">Aster Labs</span>
-                <span className="text-ink-2 ml-2">· Qualified · Hot</span>
+                <span className="text-ink-2">, Qualified, Hot</span>
               </div>
               <span className="text-ink-3 text-[11px]">92 score</span>
             </div>
@@ -141,7 +139,7 @@ export default function CommandPalette({
             >
               <div>
                 <span className="font-semibold text-ink">Rahul Sharma</span>
-                <span className="text-ink-2 ml-2">· WhatsApp · 4 min ago</span>
+                <span className="text-ink-2">, WhatsApp, 4 min ago</span>
               </div>
               <span className="text-warn text-[11px]">Needs you</span>
             </div>

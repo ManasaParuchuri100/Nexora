@@ -2,7 +2,7 @@ import React from 'react';
 
 /**
  * Official brand marks (paths from Simple Icons, CC0-1.0) rendered inline so
- * channel rows can show real logos without an extra dependency.
+ * channel rows can show brand logos without an extra dependency.
  */
 export type ChannelBrand = 'whatsapp' | 'instagram' | 'linkedin' | 'website';
 

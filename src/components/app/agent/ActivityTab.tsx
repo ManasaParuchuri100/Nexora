@@ -9,7 +9,7 @@ const STATUS_TONE: Record<LogStatus, string> = {
   Sent: 'text-ink-2',
   Skipped: 'text-ink-3',
   Rejected: 'text-danger font-medium',
-  'Held for quiet hours': 'text-warn font-medium',
+  'Held for off hours': 'text-warn font-medium',
 };
 
 export default function ActivityTab({ cfg, setCfg, onNotify }: TabProps) {
@@ -45,7 +45,7 @@ export default function ActivityTab({ cfg, setCfg, onNotify }: TabProps) {
     setCfg(prev => ({ ...prev, queue: [...prev.queue.filter(x => x.id !== q.id), q] }));
     onNotify?.('Skipped for now', `The ${q.kind.toLowerCase()} to ${q.lead} is still waiting for approval.`);
   };
-  const filters: Array<'All' | LogStatus> = ['All', 'Replied', 'Delivered', 'Sent', 'Held for quiet hours', 'Rejected', 'Skipped'];
+  const filters: Array<'All' | LogStatus> = ['All', 'Replied', 'Delivered', 'Sent', 'Held for off hours', 'Rejected', 'Skipped'];
   const rows = cfg.log.filter(l => filter === 'All' || l.status === filter);
 
   return (
@@ -56,7 +56,7 @@ export default function ActivityTab({ cfg, setCfg, onNotify }: TabProps) {
             {cfg.queue.map(q => (
               <div key={q.id} className="py-5 border-b border-line-subtle last:border-0">
                 <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
-                  <p className="m-0 text-[14px] text-ink"><strong>{q.lead}</strong> <span className="text-ink-3">· {q.kind} on {q.channel}</span></p>
+                  <p className="m-0 text-[14px] text-ink"><strong>{q.lead}</strong><span className="text-ink-3">, {q.kind} on {q.channel}</span></p>
                   <span className="text-[12px] text-ink-3">Scheduled {q.when}</span>
                 </div>
                 {editing === q.id ? (
@@ -99,7 +99,7 @@ export default function ActivityTab({ cfg, setCfg, onNotify }: TabProps) {
           <div key={l.id} className="grid grid-cols-[64px_minmax(0,1fr)_auto] gap-x-4 items-start py-4 border-b border-line-subtle last:border-0">
             <span className="text-[12px] text-ink-3 pt-0.5 tabular-nums">{l.when}</span>
             <div className="min-w-0">
-              <p className="m-0 text-[14px] text-ink"><strong>{l.lead}</strong> <span className="text-ink-3">· {l.kind} on {l.channel}</span></p>
+              <p className="m-0 text-[14px] text-ink"><strong>{l.lead}</strong><span className="text-ink-3">, {l.kind} on {l.channel}</span></p>
               <p className="m-0 mt-1 text-[13px] text-ink-3 line-clamp-2 whitespace-pre-line">{l.text}</p>
             </div>
             <span className={`text-[13px] ${STATUS_TONE[l.status]}`}>{l.status}</span>

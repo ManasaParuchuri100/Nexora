@@ -480,7 +480,7 @@ export default function DateRangeCalendarModal({
             <option value="oldest">Oldest first</option>
             <option value="priority">Priority (High to Low)</option>
             <option value="value">Deal Value (High to Low)</option>
-            <option value="alphabetical">Alphabetical (A → Z)</option>
+            <option value="alphabetical">Alphabetical (A to Z)</option>
           </select>
           <ChevronDown className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-2 pointer-events-none" />
         </div>

@@ -92,7 +92,7 @@ export default function ReviewAndSchedule({
         </div>
 
         <div className="nx-field">
-          <label>Date and time <span className="font-normal text-ink-3">· {channel}</span></label>
+          <label>Date and time <span className="font-normal text-ink-3">for {channel}</span></label>
           <div className="grid grid-cols-2 gap-[10px]">
             <input type="date" value={date} min={toDateInput(new Date())} onChange={e => { setDate(e.target.value); setError(''); }} aria-label="Publish date" />
             <input type="time" value={time} onChange={e => { setTime(e.target.value); setError(''); }} aria-label="Publish time" />

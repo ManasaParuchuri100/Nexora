@@ -8,16 +8,16 @@ import {
   User, 
   LogOut, 
   Menu,
-  Sparkles,
   X,
   Sun,
   Moon,
   Plus,
   Calendar,
-  Megaphone,
+  Megaphone
 } from 'lucide-react';
 import { NavCategory, SubCategory } from '../../types';
 import { BRAND_NAME, BRAND_COMPANY } from '../../config/brand';
+import { AiIcon } from '../ui/AiIcon';
 
 interface AppTopBarProps {
   activeCategory: NavCategory;
@@ -118,7 +118,7 @@ export default function AppTopBar({
       unread: true,
       title: 'Rahul Sharma needs a human',
       time: '4m',
-      detail: 'WhatsApp · asked for custom pricing',
+      detail: 'WhatsApp, asked for custom pricing',
       category: 'inbox' as NavCategory,
       sub: 'inbox' as SubCategory
     },
@@ -128,7 +128,7 @@ export default function AppTopBar({
       unread: true,
       title: 'Aster Labs qualified as Hot',
       time: '22m',
-      detail: 'Score 92 · budget & timeline verified',
+      detail: 'Score 92, budget & timeline verified',
       category: 'leads' as NavCategory,
       sub: 'all-leads' as SubCategory
     },
@@ -138,7 +138,7 @@ export default function AppTopBar({
       unread: true,
       title: 'Follow-up due: Nova Retail',
       time: '1h',
-      detail: 'Priya Mehta · Email revised proposal',
+      detail: 'Priya Mehta, Email revised proposal',
       category: 'leads' as NavCategory,
       sub: 'follow-ups' as SubCategory
     },
@@ -158,7 +158,7 @@ export default function AppTopBar({
       unread: false,
       title: 'Aisha joined the workspace',
       time: 'Mon',
-      detail: 'Role: Marketing · Invited by Owner',
+      detail: 'Role: Marketing, Invited by Owner',
       category: 'settings' as NavCategory,
       sub: 'team' as SubCategory
     }
@@ -242,7 +242,7 @@ export default function AppTopBar({
         {/* Right controls */}
         <div className="flex items-center gap-2 sm:gap-[11px]">
 
-          <span className="hidden xl:inline-flex items-center gap-2 text-[12px] text-ink-3 mr-1 whitespace-nowrap"><span className="w-1.5 h-1.5 rounded-full bg-ok" aria-hidden="true" />Demo workspace · no live actions</span>
+          <span className="hidden xl:inline-flex items-center gap-2 text-[12px] text-ink-3 mr-1 whitespace-nowrap"><span className="w-1.5 h-1.5 rounded-full bg-ok" aria-hidden="true" />Demo workspace, no live actions</span>
 
           <button
             type="button"
@@ -273,7 +273,7 @@ export default function AppTopBar({
                 {([
                   ['lead', 'Lead', User, 'L'],
                   ['post', 'Post', Calendar, 'P'],
-                  ['content', 'Content', Sparkles, 'C'],
+                  ['content', 'Content', AiIcon, 'C'],
                   ['campaign', 'Campaign', Megaphone, 'M'],
                 ] as const).map(([type, label, Icon, key]) => (
                   <button
@@ -369,7 +369,7 @@ export default function AppTopBar({
                     }}
                     className="min-h-0! text-xs font-semibold text-brand hover:underline cursor-pointer"
                   >
-                    Notification settings →
+                    Notification settings
                   </button>
                 </div>
               </div>
@@ -410,7 +410,7 @@ export default function AppTopBar({
                     {currentUser?.workspace || currentUser?.name || `${BRAND_NAME} Workspace`}
                   </p>
                   <p className="text-xs text-ink-3 truncate">
-                    {currentUser?.email || `alex@${BRAND_NAME.toLowerCase()}.com`} · {currentUser?.role || 'Owner'}
+                    {currentUser?.email || `alex@${BRAND_NAME.toLowerCase()}.com`}, {currentUser?.role || 'Owner'}
                   </p>
                 </div>
 

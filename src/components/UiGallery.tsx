@@ -26,7 +26,6 @@ export default function UiGallery() {
     <div className="min-h-svh bg-canvas text-ink font-sans">
       <div className="max-w-[1100px] mx-auto px-4 sm:px-8 py-10">
         <PageHeader
-          eyebrow="Internal / UI gallery"
           title="Components"
           subtitle="Normal, loading, disabled, empty and error states for the shared components."
           actions={<Button onClick={toggleTheme}>{theme === 'light' ? 'Dark theme' : 'Light theme'}</Button>}

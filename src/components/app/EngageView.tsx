@@ -14,7 +14,6 @@ import {
   Calendar, 
   Clock, 
   MessageSquare,
-  Sparkles,
   Phone,
   Building2,
   MapPin,
@@ -25,8 +24,7 @@ import {
   Filter,
   Share2,
   Globe,
-  Mail,
-  ArrowRight
+  Mail
 } from 'lucide-react';
 import { Lead, SubCategory } from '../../types';
 import { ConversationItem, useConversations, handlerOf } from '../../data/conversations';
@@ -42,6 +40,7 @@ import {
   ProgressBar, 
   EmptyState 
 } from '../ui';
+import { AiIcon } from '../ui/AiIcon';
 
 interface EngageViewProps {
   activeSubCategory: SubCategory;
@@ -296,7 +295,7 @@ export default function EngageView({
         };
         // An internal note never reaches the customer and never changes who is in control.
         if (isNote) return { ...c, messages: [...c.messages, message] };
-        // A real reply means a person is now talking: AI pauses until it is handed back.
+        // A typed reply means a person is now talking: AI pauses until it is handed back.
         return {
           ...c,
           status: 'waiting_on_customer',
@@ -466,7 +465,7 @@ export default function EngageView({
       return;
     }
 
-    // If nothing matches, build a lead from only the fields the conversation really has
+    // If nothing matches, build a lead from only the fields the conversation has
     // (name, company, location, channel as source, score, temperature, stage, qualification budget/timeline/decisionMaker, assignedTo).
     // Leave email, phone and title undefined. Do not invent them.
     const builtLead: Lead = {
@@ -716,10 +715,10 @@ export default function EngageView({
                   key={convo.id}
                   type="button"
                   onClick={() => handleSelectConversation(convo.id)}
-                  className={`w-full min-h-0! rounded-none! py-[18px] pr-[18px] text-left transition-colors cursor-pointer border-b border-line flex flex-col gap-[9px] focus-visible:outline-none ${
+                  className={`w-full min-h-0! rounded-none! py-[18px] px-[18px] text-left transition-colors cursor-pointer border-b border-line flex flex-col gap-[9px] focus-visible:outline-none ${
                     isSelected
-                      ? 'bg-brand-soft border-l-[3px] border-l-brand pl-[16px]'
-                      : 'bg-surface hover:bg-surface-hover pl-[18px] border-l-0'
+                      ? 'bg-brand-soft'
+                      : 'bg-surface hover:bg-surface-hover'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
@@ -852,7 +851,6 @@ export default function EngageView({
                   </div>
                   <div className="flex items-center gap-1.5 text-[11px] text-ink-3 mt-[5px] whitespace-nowrap">
                     <span className="truncate">{currentConvo.company}</span>
-                    <span>·</span>
                     {(() => {
                       const Icon = getChannelIcon(currentConvo.channel);
                       return (
@@ -862,7 +860,6 @@ export default function EngageView({
                         </span>
                       );
                     })()}
-                    <span>·</span>
                     <span className="hidden 2xl:inline truncate">Assigned: {currentConvo.assignedTo}</span>
                   </div>
                 </div>
@@ -978,7 +975,7 @@ export default function EngageView({
                 return (
                   <div className="nx-handoff px-5 py-2 text-[12px] animate-fadeIn shrink-0">
                     <div className="flex items-center justify-between gap-3">
-                      <b>AI paused · a person is needed</b>
+                      <b>AI paused, a person is needed</b>
                       <div className="flex items-center gap-1.5 shrink-0">
                         {!bannerOpen && (
                           <Button variant="primary" size="sm" onClick={handleTakeover}>
@@ -1006,10 +1003,10 @@ export default function EngageView({
                           const pr = proposedReplyFor(currentConvo);
                           return (
                             <div className="mt-2 rounded-lg bg-surface border border-line-subtle p-3 text-ink">
-                              <div className="text-[11px] font-semibold uppercase tracking-wider text-ink-3">Proposed reply · not sent</div>
+                              <div className="text-[11px] font-semibold uppercase tracking-wider text-ink-3">Proposed reply, not sent</div>
                               <p className="m-0 mt-1 text-[13px] leading-[1.6] whitespace-pre-wrap">{pr.text}</p>
                               <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-ink-3">
-                                <span>Source: {pr.source.title} · updated {pr.source.updated}</span>
+                                <span>Source: {pr.source.title}, updated {pr.source.updated}</span>
                                 {pr.source.stale && <span className="text-warn font-medium">Out of date, so a person must review it</span>}
                                 <span>Approved by: nobody yet</span>
                               </div>
@@ -1046,7 +1043,7 @@ export default function EngageView({
               if (handler === 'human') {
                 return (
                   <div className="nx-handoff px-5 py-2 text-[12px] animate-fadeIn shrink-0 flex items-center justify-between gap-3 flex-wrap">
-                    <div><b>You are in control</b> · AI is paused here and will not reply until you hand it back.</div>
+                    <div><b>You are in control</b>, AI is paused here and will not reply until you hand it back.</div>
                     <Button variant="secondary" size="sm" onClick={handleResumeAI}>Hand back to AI</Button>
                   </div>
                 );
@@ -1090,10 +1087,10 @@ export default function EngageView({
 
                       <div className={`space-y-1 max-w-[80%] ${isAgent ? 'items-end' : 'items-start'}`}>
                         <div className={`nx-bubble ${isAgent || isAI ? 'mine' : ''} ${m.note ? 'border border-dashed border-warn/60 bg-warn/10! text-ink!' : ''}`}>
-                          {m.note && <b className="block text-[11px] uppercase tracking-wider text-warn mb-1">Internal note · not sent</b>}
+                          {m.note && <b className="block text-[11px] uppercase tracking-wider text-warn mb-1">Internal note, not sent</b>}
                           <p className="whitespace-pre-wrap m-0 leading-[1.6]">{m.text}</p>
                           <small>
-                            {isAI ? `✧ ${BRAND_NAME} AI` : m.senderName} · {m.time}
+                            {isAI ? `${BRAND_NAME} AI` : m.senderName}, {m.time}
                           </small>
                         </div>
 
@@ -1168,7 +1165,7 @@ export default function EngageView({
                   onClick={handleInsertProposal}
                   className="px-2.5 py-1 rounded-lg border border-line-subtle bg-surface hover:bg-surface-hover text-ink transition-colors cursor-pointer shrink-0 font-medium flex items-center gap-1.5"
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-brand" />
+                  <AiIcon className="w-3.5 h-3.5 text-brand" />
                   <span>Proposal Overview</span>
                 </button>
 
@@ -1255,7 +1252,7 @@ export default function EngageView({
                     </button>
 
                     <span className="text-xs text-ink-3 hidden sm:inline">
-                      {composerMode === 'note' ? 'Internal note · customer cannot see it' : handlerOf(currentConvo) === 'human' ? `Replying via ${currentConvo.channel}` : `Replying via ${currentConvo.channel} · pauses AI`}
+                      {composerMode === 'note' ? 'Internal note, customer cannot see it' : handlerOf(currentConvo) === 'human' ? `Replying via ${currentConvo.channel}` : `Replying via ${currentConvo.channel}, pauses AI`}
                     </span>
                   </div>
 
@@ -1476,13 +1473,13 @@ export default function EngageView({
                 <div className="pt-3 space-y-2.5">
                   {linkedCall && (
                     <div className="space-y-1.5">
-                      <span className="text-[12px] text-ink-3 block">Upcoming call{customCallTitle(linkedCall) ? ` · ${customCallTitle(linkedCall)}` : ''} · {formatDue(linkedCall)} · Host: {linkedCall.owner}</span>
+                      <span className="text-[12px] text-ink-3 block">Upcoming call{customCallTitle(linkedCall) ? `, ${customCallTitle(linkedCall)}` : ''}, {formatDue(linkedCall)}, Host: {linkedCall.owner}</span>
                       <CallChip task={linkedCall} onNotify={onNotify} />
                     </div>
                   )}
                   {linkedNext && (
                     <span className="text-[12px] text-ink-3 block">
-                      Next follow-up: <b className="text-ink">{linkedNext.title}</b> · {formatDue(linkedNext)}
+                      Next follow-up: <b className="text-ink">{linkedNext.title}</b>, {formatDue(linkedNext)}
                     </span>
                   )}
                 </div>

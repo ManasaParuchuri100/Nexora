@@ -388,7 +388,7 @@ export const INITIAL_LEADS: Lead[] = [
     status: 'Qualified',
     stage: 'Qualified',
     tag: 'New lead',
-    description: 'Multi-studio architecture group reviewing quiet editorial workflows.',
+    description: 'Multi-studio architecture group reviewing calm editorial workflows.',
     requirement: 'Whitepaper and technical documentation review with partner group.',
     budget: '₹6.5L',
     timeline: '30 days',
@@ -773,7 +773,7 @@ export const INITIAL_TRENDING_TOPICS: TrendingTopic[] = [
     growth: '+34.7%',
     isPositive: true,
     volume: '19.4K mentions',
-    relevantCampaign: 'Quiet Horizon Narrative'
+    relevantCampaign: 'Calm Horizon Narrative'
   },
   {
     id: 'trend-4',
@@ -798,7 +798,7 @@ export const INITIAL_TRENDING_TOPICS: TrendingTopic[] = [
 const SAMPLE_CAMPAIGNS: Campaign[] = [
   {
     id: 'camp-1',
-    name: 'Quiet Horizon / Q2 Narrative',
+    name: 'Calm Horizon / Q2 Narrative',
     objective: 'Position Nexora as the premier anti-burnout workspace for sovereign operators',
     channel: 'LinkedIn + Newsletter',
     status: 'Active',
@@ -909,7 +909,7 @@ const SAMPLE_CAMPAIGNS: Campaign[] = [
     blueprint: generateBlueprintFromForm({
       name: 'Micro-Interaction Showcase Video Essay',
       type: 'Brand Awareness',
-      description: 'A 10-minute 4K documentary essay on why software should feel physical, quiet, and tactile.',
+      description: 'A 10-minute 4K documentary essay on why software should feel physical, calm, and tactile.',
       primaryGoal: 'Increase Brand Awareness',
       measurableGoals: ['Reach 100,000 video views', 'Gain 2,500 newsletter signups', 'Spark organic tech discourse'],
       ageRange: '20–40',
@@ -998,7 +998,7 @@ const SAMPLE_CAMPAIGNS: Campaign[] = [
       interests: 'Functionalism, Calm interiors, Scandinavian design',
       occupation: 'Lead Architects & Partners',
       audienceType: 'Studio Principals',
-      audienceDescription: 'Senior design leaders evaluating quiet software alternatives.',
+      audienceDescription: 'Senior design leaders evaluating calm software alternatives.',
       budgetType: 'total',
       budgetAmount: '1,650',
       resources: ['Whitepaper PDF', 'Website', 'Email cadence'],
@@ -1257,7 +1257,7 @@ export const INITIAL_GENERATED_ASSETS: GeneratedAsset[] = [
     title: 'Q2 Executive Headline Set',
     type: 'Headline Set',
     platform: 'Landing & Ads',
-    preview: 'A quiet space for deliberate work · Make space for what matters · Complexity subtracted.',
+    preview: 'A calm space for deliberate work, Make space for what matters, Complexity subtracted.',
     createdAt: 'May 28, 2026',
     tags: ['Headlines', 'PPC', 'A/B Testing']
   },
@@ -1293,7 +1293,7 @@ export const INITIAL_GENERATED_ASSETS: GeneratedAsset[] = [
     title: 'Cognitive Bandwidth Headline Set',
     type: 'Headline Set',
     platform: 'X & LinkedIn Ads',
-    preview: 'The silence between decisions · Build what lasts · Uncluttered computing for sovereign minds.',
+    preview: 'The silence between decisions, Build what lasts, Uncluttered computing for sovereign minds.',
     createdAt: 'May 20, 2026',
     tags: ['Headlines', 'Growth', 'Ad Copy']
   },
@@ -1357,7 +1357,7 @@ export const INITIAL_SOCIAL_ACCOUNTS: SocialAccount[] = [
   {
     id: 'soc-3',
     platform: 'Substack',
-    handle: 'The Quiet Horizon',
+    handle: 'The Calm Horizon',
     status: 'Connected',
     followers: '14.8K',
     engagement: '42.1% Open',
@@ -1399,7 +1399,7 @@ export const INITIAL_SCHEDULED_POSTS: ScheduledPost[] = [
   {
     id: 'post-2',
     title: 'Thread: 10 architectural principles for high-output design studios',
-    content: '1. Kill unnecessary real-time notifications.\n2. Restrict container palettes to single-digit contrast shifts.\n3. Make typography do the organizational work.\n4. Design for calm conviction over transient excitement.',
+    content: '1. Kill unnecessary live notifications.\n2. Restrict container palettes to single-digit contrast shifts.\n3. Make typography do the organizational work.\n4. Design for calm conviction over transient excitement.',
     platforms: ['X (Twitter)', 'LinkedIn', 'Substack'],
     scheduledTime: 'Tomorrow, 9:30 AM',
     status: 'Approved',
@@ -1433,8 +1433,8 @@ export const INITIAL_SCHEDULED_POSTS: ScheduledPost[] = [
   },
   {
     id: 'post-3',
-    title: 'The Quiet Horizon Vol. 14: Restoring Creative Autonomy',
-    content: 'An exploration of calm interfaces and digital sovereignty. Why modern executive tools must cease begging for user attention and prioritize quiet precision.',
+    title: 'The Calm Horizon Vol. 14: Restoring Creative Autonomy',
+    content: 'An exploration of calm interfaces and digital sovereignty. Why modern executive tools must cease begging for user attention and prioritize calm precision.',
     platforms: ['Substack'],
     scheduledTime: 'Thursday, 11:00 AM',
     status: 'Draft Review',
@@ -1443,7 +1443,7 @@ export const INITIAL_SCHEDULED_POSTS: ScheduledPost[] = [
     mediaAttachments: [
       {
         id: 'med-3',
-        name: 'quiet-horizon-vol14-cover.pdf',
+        name: 'calm-horizon-vol14-cover.pdf',
         type: 'document',
         url: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800&auto=format&fit=crop&q=80',
         size: '3.1 MB'
@@ -1528,7 +1528,7 @@ export const INITIAL_NOTIFICATIONS: SystemNotification[] = [
   {
     id: 'notif-2',
     title: 'Campaign Reached Milestone',
-    description: 'Quiet Horizon narrative crossed 140,000 organic impressions.',
+    description: 'Calm Horizon narrative crossed 140,000 organic impressions.',
     time: '45m ago',
     unread: true,
     type: 'campaign'

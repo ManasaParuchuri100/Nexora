@@ -340,13 +340,11 @@ h1.font-black {
   font-weight: 700 !important;
 }
 
-/* Eyebrow label — the small, tracked, uppercase kicker above titles */
+/* Small section label: plain sentence case, no tracking, no accent colour */
 .eyebrow {
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1.6px;
-  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
   line-height: 1.4;
 }
 
@@ -544,7 +542,6 @@ textarea:focus-visible,
 }
 
 /* 5. Primary Text (WCAG AAA) */
-.text-\[\#E8E9D8\],
 .text-\[\#F5F7FA\],
 .text-\[\#C8D6C5\],
 .text-\[\#C5D0C3\],
@@ -642,27 +639,16 @@ textarea:focus-visible,
 }
 
 /* 9. Accent & Primary Buttons */
-.bg-\[\#E8E9D8\],
 .bg-\[\#22D3EE\],
-button.bg-\[\#E8E9D8\],
 .btn-primary {
   background-color: var(--primary) !important;
   color: var(--primary-foreground) !important;
   font-weight: 600;
 }
-
-.bg-\[\#E8E9D8\]:hover,
 .bg-\[\#22D3EE\]:hover,
-button.bg-\[\#E8E9D8\]:hover,
 .hover\:bg-white:hover {
   background-color: var(--primary-hover) !important;
   color: var(--primary-foreground) !important;
-}
-
-.bg-\[\#E8E9D8\] *,
-button.bg-\[\#E8E9D8\] * {
-  color: var(--primary-foreground) !important;
-  stroke: var(--primary-foreground) !important;
 }
 
 /* Accent Subtle Background */
@@ -963,18 +949,7 @@ span.tracking-widest-plus.block.mb-2 {
   letter-spacing: 0.2em !important;
   color: var(--primary) !important;
 }
-
-/* Primary CTAs: sentence-case, confident, never shouty */
-button.bg-\[\#E8E9D8\].uppercase {
-  text-transform: none !important;
-  letter-spacing: 0 !important;
-  font-size: 14px !important;
-  font-weight: 600 !important;
-}
-
-.bg-\[\#E8E9D8\]:hover,
-.bg-\[\#22D3EE\]:hover,
-button.bg-\[\#E8E9D8\]:hover {
+.bg-\[\#22D3EE\]:hover {
   background-color: var(--primary-hover) !important;
 }
 
@@ -1407,7 +1382,7 @@ table td { padding-top: 15px !important; padding-bottom: 15px !important; }
 @media (prefers-reduced-motion: reduce) { .nx-section-body { animation: none; } }
 @media (max-width: 640px) { .nx-section-body { padding-left: 0; } }
 
-/* Flatten nested cards inside a section into quiet, hairline-separated blocks */
+/* Flatten nested cards inside a section into calm, hairline-separated blocks */
 .nx-section-body .nx-panel,
 .nx-section-body [class*="rounded-[15px]"]:not(.nx-keep),
 .nx-section-body [class*="rounded-[13px]"][class*="border"]:not(.nx-keep):not(input):not(textarea):not(button) {
@@ -1673,7 +1648,7 @@ table td { padding-top: 15px !important; padding-bottom: 15px !important; }
 }
 
 /* ===================================================================
-   Campaign creation: calmer questions, quiet choices.
+   Campaign creation: calmer questions, simple choices.
    Scoped to .nx-create so other screens keep their own chips.
    =================================================================== */
 .nx-create-card { padding: 32px 36px; }
@@ -1757,7 +1732,6 @@ p { text-wrap: pretty; }
 h1, .page-title { letter-spacing: -0.028em; }
 .nx-sectionhead h2 { font-size: 16px; font-weight: 650; letter-spacing: -0.015em; }
 .nx-sectionhead p { font-size: 13px; color: var(--text-muted); }
-.eyebrow, [class*="tracking-[1.6px]"] { font-feature-settings: 'cv11', 'case'; }
 .nx-number, .tabular-nums { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum', 'cv11'; }
 
 /* ---- Page rhythm ------------------------------------------------------------ */
@@ -1864,9 +1838,6 @@ tbody tr:last-child td { border-bottom: 0; }
 /* ---- Navigation shell ------------------------------------------------------- */
 aside nav button, aside nav a { transition: background-color .18s, color .18s, transform .12s; }
 aside nav button:hover { transform: translateX(1px); }
-aside nav button[aria-current="page"], aside nav button.bg-brand-soft {
-  box-shadow: inset 2px 0 0 var(--primary);
-}
 aside nav > div > div:first-child, aside nav .uppercase { letter-spacing: 0.14em; }
 header.sticky { background: var(--surface); border-bottom-color: var(--border-subtle); }
 

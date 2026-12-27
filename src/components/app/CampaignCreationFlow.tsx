@@ -21,7 +21,7 @@ const DEFAULT_TARGETS = ['Reach 50,000 people', 'Increase conversions by 20%', '
 const OFFERS = ['Discount', 'Free trial', 'Free consultation', 'Limited-time deal', 'Event invite', 'No offer'];
 const AGES = ['18–24', '25–34', '25–45', '35–54', '55+'];
 const LOCATIONS = ['India', 'North America', 'Europe', 'Asia-Pacific', 'Global'];
-const INDUSTRIES = ['Technology & SaaS', 'Retail & E-commerce', 'Education', 'Healthcare', 'Finance', 'Real estate'];
+const INDUSTRIES = ['Technology & SaaS', 'Retail & E-commerce', 'Education', 'Healthcare', 'Finance', 'Property'];
 const AUDIENCES = ['Business decision makers', 'Small business owners', 'Consumers', 'Students & early career'];
 const BUDGETS: Array<{ label: string; type: CampaignFormData['budgetType']; amount: string }> = [
   { label: 'No fixed budget', type: 'none', amount: '' },
@@ -63,7 +63,7 @@ const iso = (offsetDays: number) => {
 function Group({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
   return (
     <div className="nx-field">
-      <label>{label}{hint && <span className="font-normal text-ink-3"> · {hint}</span>}</label>
+      <label>{label}{hint && <span className="font-normal text-ink-3">, {hint}</span>}</label>
       {children}
     </div>
   );
@@ -467,7 +467,7 @@ export default function CampaignCreationFlow({ onBack, onBlueprintGenerated }: C
               />
             </Group>
             <div className="nx-callout">
-              {startDate} → {endDate}
+              {startDate} to {endDate}
             </div>
           </>
         )}
@@ -510,7 +510,7 @@ export default function CampaignCreationFlow({ onBack, onBlueprintGenerated }: C
             Back
           </button>
           <button type="button" className="nx-btn primary" onClick={next}>
-            {step === 4 ? 'Generate plan →' : 'Continue →'}
+            {step === 4 ? 'Generate plan' : 'Continue'}
           </button>
         </div>
       </section>
@@ -520,7 +520,7 @@ export default function CampaignCreationFlow({ onBack, onBlueprintGenerated }: C
           <h3 className="font-display text-[18px] font-semibold text-ink m-0 mb-3 tracking-[-0.4px]">
             {form.name.trim() || 'Untitled campaign'}
           </h3>
-          <p className="text-[13px] text-ink-3 m-0 mb-2">{form.type} · {form.primaryGoal}</p>
+          <p className="text-[13px] text-ink-3 m-0 mb-2">{form.type}, {form.primaryGoal}</p>
           <div className="nx-split" />
           <div className="nx-kv"><span>Offer</span><strong className="text-ink text-[13px] text-right">{form.offer}</strong></div>
           <div className="nx-kv"><span>Audience</span><strong className="text-ink text-[13px] text-right">{form.audienceType}</strong></div>
@@ -528,7 +528,7 @@ export default function CampaignCreationFlow({ onBack, onBlueprintGenerated }: C
           <div className="nx-kv"><span>Budget</span><strong className="text-ink text-[13px]">{budgetLabel}</strong></div>
           <div className="nx-kv"><span>Runs</span><strong className="text-ink text-[13px]">{durLabel}</strong></div>
           <div className="nx-kv"><span>Channels</span><strong className="text-ink text-[13px] text-right">{form.channels.join(', ') || '—'}</strong></div>
-          <div className="nx-kv"><span>Tone</span><strong className="text-ink text-[13px]">{form.brandVoice} · {form.visualStyle}</strong></div>
+          <div className="nx-kv"><span>Tone</span><strong className="text-ink text-[13px]">{form.brandVoice}, {form.visualStyle}</strong></div>
         </aside>
       </div>
     </div>

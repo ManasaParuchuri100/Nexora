@@ -1,11 +1,9 @@
 import { copyText } from './settings/store';
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { 
-  Sparkles, 
   Copy, 
   Check, 
   Layers,
-  ArrowRight,
   SlidersHorizontal,
   Compass
 } from 'lucide-react';
@@ -21,6 +19,7 @@ import CategoryNav, { CategoryType, MAIN_CATEGORIES, getMainCategoryForSub } fro
 import QuickGenerateForm from './creative/QuickGenerateForm';
 import StructuredBriefForms, { StructuredFormsState } from './creative/StructuredBriefForms';
 import OutputWorkspace, { GeneratedVariation } from './creative/OutputWorkspace';
+import { AiIcon } from '../ui/AiIcon';
 
 interface CreativeLabViewProps {
   activeSubCategory: SubCategory;
@@ -145,7 +144,7 @@ export default function CreativeLabView({
       platform: 'X (Twitter)',
       format: 'Sharp Contrarian Take (Single Post)',
       coreHook: 'Most productivity software is built around urgency. We built Nexora around stillness.',
-      keyTakeaways: '1. Red notification badges hijack executive dopamine.\n2. Hairline layouts recover 40% working memory.\n3. Subtract the noise. Multiply the depth.',
+      keyTakeaways: '1. Red notification badges hijack executive dopamine.\n2. Hairline layouts keep attention on the work.\n3. Subtract the noise. Multiply the depth.',
       visualDirection: 'Monochromatic UI specimen render on dark obsidian slate with hairline gold grid',
       hashtagStyle: 'Zero Hashtags (Strict Editorial)',
       primaryCtaUrl: 'nexora.studio/atelier'
@@ -153,7 +152,7 @@ export default function CreativeLabView({
     headlineForm: {
       surface: 'Hero Section H1 (Landing Page)',
       productFocus: 'Nexora Atelier OS',
-      coreTransformation: 'Replaces chaotic, badge-heavy CRM clutter with serene, hairline precision and quiet executive focus.',
+      coreTransformation: 'Replaces chaotic, badge-heavy CRM clutter with serene, hairline precision and calm executive focus.',
       archetype: 'Diverse Mix (All Styles)',
       targetAudience: 'High-taste studio directors, agency leads, and architects',
       subheadGuidance: 'Max 12 words with font-display font-bold styling',
@@ -163,20 +162,20 @@ export default function CreativeLabView({
       videoFormat: '30s Problem-Agitate-Solve (Paid Social)',
       hookScene: 'Extreme macro tracking shot across an empty timber desk at dawn. Sunlight hits a tactile titanium keyboard.',
       coreTension: 'A laptop screen suddenly bursts with 50 blinking notification badges, red numbers, and modal popups. The user sighs.',
-      solutionReveal: 'User taps one key. The screen fades into Nexora\'s hairline interface. Complete calm. Audio transitions to quiet ambient cello.',
+      solutionReveal: 'User taps one key. The screen fades into Nexora\'s hairline interface. Complete calm. Audio transitions to calm ambient cello.',
       closingCta: 'Make space for what matters. Reserve your atelier at nexora.studio.',
-      voiceoverStyle: 'Quiet, Measured & Articulate',
+      voiceoverStyle: 'Calm, Measured & Articulate',
       audioDirection: 'Natural room tone into warm acoustic cello harmonics',
       aspectRatio: '9:16 Vertical Reel'
     },
     thoughtLeadershipForm: {
-      workingTitle: 'The Architecture of Quiet Work in an Era of High Noise',
+      workingTitle: 'The Architecture of Calm Work in an Era of High Noise',
       publication: 'Nexora Studio Journal & Substack',
       coreThesis: 'Modern enterprise software has mistaken noise for engagement. The next paradigm of computing is subtractive.',
       supportingArguments: '1. The cognitive cost of attention switching in modern workspaces.\n2. Lessons from Swiss spatial typography and Bauhaus restraint.\n3. Why high-output creative agencies are systematically returning to asynchronous quietude.',
       depth: 'Deep-Dive Essay (~1,000 words)',
       pullQuote: 'When software speaks in hairlines, your mind recovers the bandwidth required for contemplation.',
-      authorBio: 'Evelyn Vance · Principal Partner at Nexora Systems'
+      authorBio: 'Evelyn Vance, Principal Partner at Nexora Systems'
     },
     heroBriefForm: {
       deliverable: '3D Spatial Key Visual (16:9)',
@@ -184,7 +183,7 @@ export default function CreativeLabView({
       aesthetic: 'Japanese Wabi-Sabi + Brutalist Typography',
       lightingMood: 'Soft morning sunlight (4500K) through shoji screens, deep obsidian shadows',
       composition: 'Left-heavy layout with 60% negative space on right for editorial typography',
-      colorPalette: 'Deep Forest Obsidian (#071C1A), Soft Sage (#A9BFA5), Warm Parchment (#E8E9D8)',
+      colorPalette: 'Deep Navy (#070B14), Cyan (#22D3EE), Mist (#F5F7FA)',
       aspectRatio: '16:9 Landscape (3840×2160)',
       cameraDirection: '35mm lens, 15° low-angle isometric elevation',
       materials: 'Micro-brushed titanium, matte black anodized aluminum, anti-reflective glass',
@@ -228,7 +227,7 @@ export default function CreativeLabView({
           keyProposition: 'Book a Saturday site visit and walk through the show flat with our sales team.',
           cta: 'Reply with the time that suits you',
           brandTone: 'Deliberate & Architectural',
-          senderPersona: 'Riya · Sales',
+          senderPersona: 'Riya, Sales',
           preheader: 'Your Saturday site visit is one reply away.'
         }
       }));
@@ -238,8 +237,8 @@ export default function CreativeLabView({
         socialForm: {
           platform: 'LinkedIn',
           format: 'Multi-part Breakdown (Thread / Carousel)',
-          coreHook: 'We audited 50 agency CRMs. 84% of account managers felt their tools increased anxiety instead of productivity.',
-          keyTakeaways: '1. Cluttered toolbars drain working memory within 12 minutes.\n2. Notifications trigger phantom urgency that impairs executive judgment.\n3. The future belongs to quiet software.',
+          coreHook: 'Account managers tell us their tools add anxiety instead of removing it.',
+          keyTakeaways: '1. Cluttered toolbars drain working memory.\n2. Notifications trigger phantom urgency that impairs executive judgment.\n3. The future belongs to calm software.',
           visualDirection: 'Side-by-side comparison graphic of bloated legacy UI vs. Nexora hairline architecture',
           hashtagStyle: 'Curated 2-3 Focus Tags',
           primaryCtaUrl: 'nexora.studio/atelier'
@@ -251,7 +250,7 @@ export default function CreativeLabView({
         headlineForm: {
           surface: 'Hero Section H1 (Landing Page)',
           productFocus: 'Nexora Atelier OS',
-          coreTransformation: 'Replaces chaotic, badge-heavy CRM clutter with serene, hairline precision and quiet executive focus.',
+          coreTransformation: 'Replaces chaotic, badge-heavy CRM clutter with serene, hairline precision and calm executive focus.',
           archetype: 'Diverse Mix (All Styles)',
           targetAudience: 'High-taste studio directors, agency leads, and architects',
           subheadGuidance: 'Max 12 words with font-display font-bold styling',
@@ -265,9 +264,9 @@ export default function CreativeLabView({
           videoFormat: '30s Problem-Agitate-Solve (Paid Social)',
           hookScene: 'Extreme macro tracking shot across an empty timber desk at dawn. Sunlight hits a tactile titanium keyboard.',
           coreTension: 'A laptop screen suddenly bursts with 50 blinking notification badges, red numbers, and modal popups. The user sighs.',
-          solutionReveal: 'User taps one key. The screen fades into Nexora\'s hairline interface. Complete calm. Audio transitions to quiet ambient cello.',
+          solutionReveal: 'User taps one key. The screen fades into Nexora\'s hairline interface. Complete calm. Audio transitions to calm ambient cello.',
           closingCta: 'Make space for what matters. Reserve your atelier at nexora.studio.',
-          voiceoverStyle: 'Quiet, Measured & Articulate',
+          voiceoverStyle: 'Calm, Measured & Articulate',
           audioDirection: 'Natural room tone into warm acoustic cello harmonics',
           aspectRatio: '9:16 Vertical Reel'
         }
@@ -276,13 +275,13 @@ export default function CreativeLabView({
       setFormsState(prev => ({
         ...prev,
         thoughtLeadershipForm: {
-          workingTitle: 'The Architecture of Quiet Work in an Era of High Noise',
+          workingTitle: 'The Architecture of Calm Work in an Era of High Noise',
           publication: 'Nexora Studio Journal & Substack',
           coreThesis: 'Modern enterprise software has mistaken noise for engagement. The next paradigm of computing is subtractive.',
           supportingArguments: '1. The cognitive cost of attention switching in modern workspaces.\n2. Lessons from Swiss spatial typography and Bauhaus restraint.\n3. Why high-output creative agencies are systematically returning to asynchronous quietude.',
           depth: 'Deep-Dive Essay (~1,000 words)',
           pullQuote: 'When software speaks in hairlines, your mind recovers the bandwidth required for contemplation.',
-          authorBio: 'Evelyn Vance · Principal Partner at Nexora Systems'
+          authorBio: 'Evelyn Vance, Principal Partner at Nexora Systems'
         }
       }));
     } else if (selectedCategory === 'Hero Brief') {
@@ -294,7 +293,7 @@ export default function CreativeLabView({
           aesthetic: 'Japanese Wabi-Sabi + Brutalist Typography',
           lightingMood: 'Soft morning sunlight (4500K) through shoji screens, deep obsidian shadows',
           composition: 'Left-heavy layout with 60% negative space on right for editorial typography',
-          colorPalette: 'Deep Forest Obsidian (#071C1A), Soft Sage (#A9BFA5), Warm Parchment (#E8E9D8)',
+          colorPalette: 'Deep Navy (#070B14), Cyan (#22D3EE), Mist (#F5F7FA)',
           aspectRatio: '16:9 Landscape (3840×2160)',
           cameraDirection: '35mm lens, 15° low-angle isometric elevation',
           materials: 'Micro-brushed titanium, matte black anodized aluminum, anti-reflective glass',
@@ -340,7 +339,7 @@ export default function CreativeLabView({
           videoFormat: '60s Manifesto Storyboard (YouTube/Web)',
           hookScene: 'Screen opens on total silence. A single cursor glides across a hairline pipeline graph with instant response.',
           coreTension: 'Contrasts cluttered SaaS interfaces with Nexora’s serene, distraction-free workflow.',
-          solutionReveal: 'Step-by-step walkthrough of AI lead scoring, instant pipeline sync, and automated quiet outreach.',
+          solutionReveal: 'Step-by-step walkthrough of AI lead scoring, instant pipeline sync, and automated calm outreach.',
           closingCta: 'Elevate your studio. Experience Nexora at nexora.studio/demo.',
           voiceoverStyle: 'Measured, Informative & Confident',
           audioDirection: 'Minimalist ambient synth pad with soft acoustic clicks',
@@ -354,9 +353,9 @@ export default function CreativeLabView({
           videoFormat: '60s Manifesto Storyboard (YouTube/Web)',
           hookScene: 'Dawn light sweeps across an architect’s drafting table. Hands sketch a single hairline with brass compass.',
           coreTension: 'The modern creative mind is drowned in notifications. We surrendered craft for synthetic urgency.',
-          solutionReveal: 'The transition from chaos to computational stillness. Nexora emerges as quiet architecture for thought.',
+          solutionReveal: 'The transition from chaos to computational stillness. Nexora emerges as calm architecture for thought.',
           closingCta: 'Stillness is a strategy. Nexora Atelier OS.',
-          voiceoverStyle: 'Quiet, Cinematic & Profound',
+          voiceoverStyle: 'Calm, Cinematic & Profound',
           audioDirection: 'Solo acoustic cello into warm analog reverb and subtle room tone',
           aspectRatio: '16:9 Cinematic (2.39:1 Anamorphic)'
         }
@@ -414,13 +413,13 @@ export default function CreativeLabView({
       const p = formsState.emailForm;
       const angleDesc = customPrompt || p.keyProposition;
 
-      // Variation 1: Quiet
+      // Variation 1: Calm
       list.push({
         id: `var-${Date.now()}-1`,
-        versionLabel: 'VERSION 01 — QUIET',
-        content: `[EMAIL DRAFT · ${p.campaignType.toUpperCase()} · QUIET TONE]
+        versionLabel: 'VERSION 01 — CALM',
+        content: `[EMAIL DRAFT, ${p.campaignType.toUpperCase()}, CALM TONE]
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Subject: the architecture of quiet work
+Subject: the architecture of calm work
 Preheader: ${p.preheader || 'Why deliberate studios are muting notification badges for hairline precision.'}
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -428,7 +427,7 @@ Dear Julian,
 
 When we examined the digital workflows of leading ${audience}, we noticed a pervasive friction: tools built to streamline collaboration were actively fracturing concentration.
 
-${angleDesc || 'Nexora was engineered under a singular premise: software should behave like quiet architecture, not a notification siren.'}
+${angleDesc || 'Nexora was engineered under a singular premise: software should behave like calm architecture, not a notification siren.'}
 
 Rather than bombarding your team with saturated alerts, Nexora provides:
   • Hairline client pipeline tracking with zero cognitive clutter
@@ -440,7 +439,7 @@ Would you be open to fifteen minutes next week for a private walkthrough?
 → ${p.cta || 'Schedule Private Walkthrough'}: https://nexora.studio/private-access
 
 Warmly,
-${p.senderPersona || 'Julian Vance · Atelier Director'}
+${p.senderPersona || 'Julian Vance, Atelier Director'}
 ${brandContext.productName}
 
 P.S. Our current cohort is intentionally capped at twelve studio partners to ensure bespoke onboarding.`
@@ -451,7 +450,7 @@ P.S. Our current cohort is intentionally capped at twelve studio partners to ens
         list.push({
           id: `var-${Date.now()}-2`,
           versionLabel: 'VERSION 02 — CONTRARIAN',
-          content: `[EMAIL DRAFT · ${p.campaignType.toUpperCase()} · CONTRARIAN TONE]
+          content: `[EMAIL DRAFT, ${p.campaignType.toUpperCase()}, CONTRARIAN TONE]
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Subject: your tools are mining your attention
 Preheader: How high-performing agencies recovered 12 billable hours by subtracting software noise.
@@ -467,7 +466,7 @@ ${p.keyProposition || 'A serene, hairline operating system where lead management
 
 Three deliberate differences:
   1. Zero unread badges or synthetic urgency timers
-  2. Hairline typography that restores 40% working memory
+  2. Hairline typography that keeps attention on the work
   3. Single-click pipeline reconciliation
 
 If your team is ready to trade frantic dashboards for architectural focus:
@@ -475,7 +474,7 @@ If your team is ready to trade frantic dashboards for architectural focus:
 → ${p.cta || 'Request Studio Access'}: https://nexora.studio/atelier
 
 In craft,
-${p.senderPersona || 'Julian Vance · Atelier Director'}`
+${p.senderPersona || 'Julian Vance, Atelier Director'}`
         });
       }
 
@@ -484,7 +483,7 @@ ${p.senderPersona || 'Julian Vance · Atelier Director'}`
         list.push({
           id: `var-${Date.now()}-3`,
           versionLabel: 'VERSION 03 — EDITORIAL',
-          content: `[EMAIL DRAFT · ${p.campaignType.toUpperCase()} · EDITORIAL TONE]
+          content: `[EMAIL DRAFT, ${p.campaignType.toUpperCase()}, EDITORIAL TONE]
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Subject: A deliberate alternative to noisy software
 Preheader: Notes on computational composure from the Nexora Studio.
@@ -503,7 +502,7 @@ We would be honored to show you how our atelier operates.
 → ${p.cta || 'Reserve 15-min Atelier Walkthrough'}: https://nexora.studio/invite
 
 With respect,
-${p.senderPersona || 'Julian Vance · Atelier Director'}`
+${p.senderPersona || 'Julian Vance, Atelier Director'}`
         });
       }
 
@@ -512,7 +511,7 @@ ${p.senderPersona || 'Julian Vance · Atelier Director'}`
         list.push({
           id: `var-${Date.now()}-4`,
           versionLabel: 'VERSION 04 — DIRECT',
-          content: `[EMAIL DRAFT · DIRECT VIP OUTREACH]
+          content: `[EMAIL DRAFT, DIRECT VIP OUTREACH]
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Subject: Private preview: Nexora v2.0
 Preheader: Fast, silent CRM built for modern design ateliers.
@@ -539,7 +538,7 @@ ${p.senderPersona || 'Julian Vance'}`
         list.push({
           id: `var-${Date.now()}-5`,
           versionLabel: 'VERSION 05 — ARCHITECTURAL',
-          content: `[EMAIL DRAFT · ARCHITECTURAL SPECIFICATION]
+          content: `[EMAIL DRAFT, ARCHITECTURAL SPECIFICATION]
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Subject: Spatial clarity in creative operations
 Preheader: The tool is the room you think in.
@@ -562,13 +561,13 @@ ${p.senderPersona || 'Julian Vance'}`
       const s = formsState.socialForm;
       list.push({
         id: `var-${Date.now()}-1`,
-        versionLabel: 'VERSION 01 — QUIET',
-        content: `[${s.platform.toUpperCase()} · ${s.format.toUpperCase()} · STILLNESS THESIS]
+        versionLabel: 'VERSION 01 — CALM',
+        content: `[${s.platform.toUpperCase()}, ${s.format.toUpperCase()}, STILLNESS THESIS]
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 ${s.coreHook || 'Most software is built around urgency. We built Nexora around stillness.'}
 
-${s.keyTakeaways || '1. Notification badges trigger artificial cortisol spikes.\n2. Hairline layouts recover 40% working memory.\n3. Subtract the noise. Multiply the depth.'}
+${s.keyTakeaways || '1. Notification badges trigger artificial cortisol spikes.\n2. Hairline layouts keep attention on the work.\n3. Subtract the noise. Multiply the depth.'}
 
 When you eliminate red badges and loud animations, your team recovers the cognitive bandwidth required to do work that actually endures.
 
@@ -586,14 +585,14 @@ ${s.hashtagStyle === 'Zero Hashtags (Strict Editorial)' ? 'None (Clean editorial
         list.push({
           id: `var-${Date.now()}-2`,
           versionLabel: 'VERSION 02 — CONTRARIAN',
-          content: `[${s.platform.toUpperCase()} · CONTRARIAN BREAKDOWN]
+          content: `[${s.platform.toUpperCase()}, CONTRARIAN BREAKDOWN]
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 The dirty secret of enterprise SaaS:
 
 Engagement metrics reward panic. The more notification badges they light up, the higher their daily active users look to investors.
 
-Meanwhile, your creative directors are burning 28 minutes every context switch just trying to recover their train of thought.
+Meanwhile, your creative directors are losing time on every context switch just trying to recover their train of thought.
 
 We took a stand with ${brandContext.productName}:
 • No unread counters
@@ -610,7 +609,7 @@ ${s.primaryCtaUrl || 'nexora.studio/atelier'}`
         list.push({
           id: `var-${Date.now()}-3`,
           versionLabel: 'VERSION 03 — EDITORIAL',
-          content: `[${s.platform.toUpperCase()} · ATELIER NOTE]
+          content: `[${s.platform.toUpperCase()}, ATELIER NOTE]
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 "The tool is the room you think in."
@@ -619,7 +618,7 @@ If your workspace is plastered with neon alarms, loud banners, and modal popups,
 
 Stillness isn't a luxury in agency operations. It is the single most valuable competitive advantage.
 
-Discover the quiet alternative: ${s.primaryCtaUrl || 'nexora.studio'}`
+Discover the calm alternative: ${s.primaryCtaUrl || 'nexora.studio'}`
         });
       }
 
@@ -627,23 +626,23 @@ Discover the quiet alternative: ${s.primaryCtaUrl || 'nexora.studio'}`
         list.push({
           id: `var-${Date.now()}-4`,
           versionLabel: 'VERSION 04 — DIRECT',
-          content: `[${s.platform.toUpperCase()} · METRICS SPECIMEN]
+          content: `[${s.platform.toUpperCase()}, METRICS SPECIMEN]
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Results from our 90-day beta with 12 design studios:
 
-- 40% reduction in status check-in meetings
-- 28% higher lead conversion speed
+- Fewer status check-in meetings
+- Faster lead conversion
 - 0 red notification badges clicked
 
-Software should be quiet. Depth follows composure.
+Software should be calm. Depth follows composure.
 
 ${s.primaryCtaUrl || 'nexora.studio/atelier'}`
         });
         list.push({
           id: `var-${Date.now()}-5`,
           versionLabel: 'VERSION 05 — ARCHITECTURAL',
-          content: `[${s.platform.toUpperCase()} · ARCHITECTURAL PRINCIPLE]
+          content: `[${s.platform.toUpperCase()}, ARCHITECTURAL PRINCIPLE]
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Swiss spatial typography applied to CRM data structures:
@@ -661,7 +660,7 @@ ${s.primaryCtaUrl || 'nexora.studio'}`
       list.push({
         id: `var-${Date.now()}-1`,
         versionLabel: 'VERSION 01 — ARCHITECTURAL',
-        content: `[HEADLINE SET · ARCHITECTURAL SUITE]
+        content: `[HEADLINE SET, ARCHITECTURAL SUITE]
 Surface: ${h.surface}
 Focus: ${h.productFocus || brandContext.productName}
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -670,7 +669,7 @@ Focus: ${h.productFocus || brandContext.productName}
    Subhead: Enterprise operations engineered in hairlines, not notification noise.
    CTA: ${h.buttonLockup || 'Experience Stillness'}
 
-2. "A Quiet Command for Deliberate Studios."
+2. "A Calm Command for Deliberate Studios."
    Subhead: Synchronize client pipelines with architectural composure.
    CTA: Request Atelier Access
 
@@ -683,13 +682,13 @@ Focus: ${h.productFocus || brandContext.productName}
         list.push({
           id: `var-${Date.now()}-2`,
           versionLabel: 'VERSION 02 — CONTRARIAN',
-          content: `[HEADLINE SET · CONTRARIAN SUITE]
+          content: `[HEADLINE SET, CONTRARIAN SUITE]
 Surface: ${h.surface}
 Focus: ${h.productFocus || brandContext.productName}
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 1. "Your Software Shouldn't Sound Like a Siren."
-   Subhead: Reclaim 40% working memory by removing artificial urgency badges.
+   Subhead: Reclaim your focus by removing artificial urgency badges.
    CTA: Enter Stillness
 
 2. "Built for Stillness. Calibrated for Growth."
@@ -706,7 +705,7 @@ Focus: ${h.productFocus || brandContext.productName}
         list.push({
           id: `var-${Date.now()}-3`,
           versionLabel: 'VERSION 03 — HIGH CONVERSION',
-          content: `[HEADLINE SET · HIGH CONVERSION SUITE]
+          content: `[HEADLINE SET, HIGH CONVERSION SUITE]
 Surface: ${h.surface}
 Focus: ${h.productFocus || brandContext.productName}
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -715,7 +714,7 @@ Focus: ${h.productFocus || brandContext.productName}
    Subhead: Close higher-value retainers without tool fatigue.
    CTA: Request Invitation
 
-2. "Master Your Pipeline With Quiet Confidence."
+2. "Master Your Pipeline With Calm Confidence."
    Subhead: Everything your studio needs to know, presented in hairline harmony.
    CTA: View Interactive Specimen
 
@@ -729,7 +728,7 @@ Focus: ${h.productFocus || brandContext.productName}
         list.push({
           id: `var-${Date.now()}-4`,
           versionLabel: 'VERSION 04 — POETIC',
-          content: `[HEADLINE SET · POETIC SUITE]
+          content: `[HEADLINE SET, POETIC SUITE]
 1. "Where Craft Meets Composure."
 2. "Silence is the Ultimate Lever."
 3. "Designed to Disappear."`
@@ -737,7 +736,7 @@ Focus: ${h.productFocus || brandContext.productName}
         list.push({
           id: `var-${Date.now()}-5`,
           versionLabel: 'VERSION 05 — PROVOCATION',
-          content: `[HEADLINE SET · PROVOCATION SUITE]
+          content: `[HEADLINE SET, PROVOCATION SUITE]
 1. "Tear Down Your Notification Bells."
 2. "Why Great Agencies Don't Use Cluttered CRMs."
 3. "The Antidote to Slack Fatigue."`
@@ -748,14 +747,14 @@ Focus: ${h.productFocus || brandContext.productName}
       list.push({
         id: `var-${Date.now()}-1`,
         versionLabel: 'VERSION 01 — PROBLEM/SOLVE',
-        content: `[VIDEO AD SCRIPT & STORYBOARD · ${a.videoFormat.toUpperCase()}]
+        content: `[VIDEO AD SCRIPT & STORYBOARD, ${a.videoFormat.toUpperCase()}]
 Delivery Style: ${a.voiceoverStyle}
 Audio: ${a.audioDirection}
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 [00:00 - 00:05] SCENE 1: THE HOOK
 VISUAL: ${a.hookScene || 'Extreme macro tracking shot across an empty timber desk at dawn. Sunlight hits a tactile keyboard.'}
-SFX: Quiet natural room tone. A single crisp mechanical key click.
+SFX: Calm natural room tone. A single crisp mechanical key click.
 VO: "When was the last time your work tools left you in complete peace?"
 
 [00:05 - 00:14] SCENE 2: THE TENSION
@@ -764,7 +763,7 @@ SFX: Rising muffled chatter and digital chime dissonance.
 VO: "Somewhere along the line, software stopped saving time... and began mining your attention."
 
 [00:14 - 00:24] SCENE 3: THE RESOLUTION
-VISUAL: ${a.solutionReveal || 'User taps one hotkey. Screen dissolves into Nexora\'s hairline interface. Everything quiet.'}
+VISUAL: ${a.solutionReveal || 'User taps one hotkey. Screen dissolves into Nexora\'s hairline interface. Everything calm.'}
 SFX: Deep cinematic bass swell, transitioning to warm acoustic cello harmonics.
 VO: "Nexora was built under a different conviction: what you subtract is just as vital as what you build."
 
@@ -778,7 +777,7 @@ VO: "Make space for what matters. Reserve your atelier at nexora.studio."`
         list.push({
           id: `var-${Date.now()}-2`,
           versionLabel: 'VERSION 02 — FOUNDER MONOLOGUE',
-          content: `[VIDEO AD SCRIPT · FOUNDER MONOLOGUE (30s)]
+          content: `[VIDEO AD SCRIPT, FOUNDER MONOLOGUE (30s)]
 VOICEOVER: Intimate, direct, unhurried
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -792,7 +791,7 @@ VO: "We built Nexora Atelier OS for those who believe elegance is subtractive. S
 
 [00:20 - 00:30]
 VISUAL: Slow pull-back of studio at sunset.
-VO: "Your craft deserves quiet tools. Experience Nexora today."`
+VO: "Your craft deserves calm tools. Experience Nexora today."`
         });
       }
 
@@ -800,7 +799,7 @@ VO: "Your craft deserves quiet tools. Experience Nexora today."`
         list.push({
           id: `var-${Date.now()}-3`,
           versionLabel: 'VERSION 03 — CINEMATIC MANIFESTO',
-          content: `[VIDEO AD SCRIPT · CINEMATIC MANIFESTO (30s)]
+          content: `[VIDEO AD SCRIPT, CINEMATIC MANIFESTO (30s)]
 VOICEOVER: Measured European cadence
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -837,9 +836,9 @@ Fast cut comparison between chaos and hairline calm. High tempo audio cut into t
       list.push({
         id: `var-${Date.now()}-1`,
         versionLabel: 'VERSION 01 — ESSAY',
-        content: `[EDITORIAL ESSAY · ${t.publication.toUpperCase()}]
+        content: `[EDITORIAL ESSAY, ${t.publication.toUpperCase()}]
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-TITLE: ${t.workingTitle || 'The Architecture of Quiet Work'}
+TITLE: ${t.workingTitle || 'The Architecture of Calm Work'}
 STANDFIRST: Why ambitious creative agencies are systematically abandoning badge-driven software suites.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -849,7 +848,7 @@ ${t.coreThesis || 'Modern software suites have confused motion with progress. By
 II. LESSONS FROM ARCHITECTURAL STILLNESS
 When Dieter Rams formulated his tenth principle—"Less, but better"—he was addressing physical products. Yet digital interfaces have ignored this discipline for two decades. 
 
-${t.supportingArguments || '1. Cognitive switching cost drains 28 minutes per context disruption.\n2. Restraint in visual hierarchy preserves working memory.\n3. Quiet tools produce superior conversion.'}
+${t.supportingArguments || '1. Cognitive switching cost drains time on every context disruption.\n2. Restraint in visual hierarchy preserves working memory.\n3. Calm tools produce superior conversion.'}
 
 III. THE SUBTRACTIVE ADVANTAGE
 "${t.pullQuote || 'When software speaks in hairlines, your mind recovers the bandwidth required for contemplation.'}"
@@ -865,7 +864,7 @@ ${t.authorBio || 'Evelyn Vance is Principal Partner at Nexora Systems, researchi
         list.push({
           id: `var-${Date.now()}-2`,
           versionLabel: 'VERSION 02 — OP-ED COLUMN',
-          content: `[TECH OP-ED · FAST COMPANY PERSPECTIVE]
+          content: `[TECH OP-ED, FAST COMPANY PERSPECTIVE]
 TITLE: Why We Removed Every Notification Badge From Our CRM
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -874,7 +873,7 @@ A notification badge is a design failure. It is software admitting it cannot str
 For ninety days, our design studio conducted a radical experiment: we stripped every red dot, auditory chime, and status ping from our pipeline software.
 
 The results stunned our executive partners:
-1. Average focus blocks increased from 24 minutes to 82 minutes.
+1. Focus blocks become longer.
 2. Inbound client reply quality noticeably deepened.
 3. Agency stress markers dropped precipitously.
 
@@ -886,7 +885,7 @@ Stillness is not an aesthetic indulgence. It is operational leverage.`
         list.push({
           id: `var-${Date.now()}-3`,
           versionLabel: 'VERSION 03 — MANIFESTO',
-          content: `[ATELIER MANIFESTO · NEXORA DISPATCH]
+          content: `[ATELIER MANIFESTO, NEXORA DISPATCH]
 TITLE: In Defense of Computational Composure
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -894,7 +893,7 @@ We believe that the tools an artist uses dictate the limits of their imagination
 We believe that attention is non-renewable.
 We believe that true executive power resides in stillness, not velocity.
 
-Nexora is our contribution to this quiet revolution.`
+Nexora is our contribution to this calm revolution.`
         });
       }
 
@@ -902,12 +901,12 @@ Nexora is our contribution to this quiet revolution.`
         list.push({
           id: `var-${Date.now()}-4`,
           versionLabel: 'VERSION 04 — SUBSTACK BRIEF',
-          content: `[SUBSTACK FIELD DISPATCH · 500 WORDS]`
+          content: `[SUBSTACK FIELD DISPATCH, 500 WORDS]`
         });
         list.push({
           id: `var-${Date.now()}-5`,
           versionLabel: 'VERSION 05 — EXECUTIVE DOSSIER',
-          content: `[EXECUTIVE DOSSIER · C-LEVEL AUDIT REPORT]`
+          content: `[EXECUTIVE DOSSIER, C-LEVEL AUDIT REPORT]`
         });
       }
     } else if (cat === 'Hero Brief') {
@@ -919,7 +918,7 @@ Nexora is our contribution to this quiet revolution.`
         versionLabel: 'VERSION 01 — WABI-SABI ATELIER',
         imagePrompt: promptText,
         imageUrl: '/src/assets/images/spatial_key_visual_1790755715787.jpg',
-        content: `[CREATIVE ART DIRECTION BRIEF · ${b.deliverable.toUpperCase()}]
+        content: `[CREATIVE ART DIRECTION BRIEF, ${b.deliverable.toUpperCase()}]
 Aesthetic Paradigm: ${b.aesthetic}
 Format: ${b.aspectRatio}
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -931,7 +930,7 @@ ${b.focalSubject || 'A cantilevered dark glass workspace surface displaying Nexo
 ${b.lightingMood || 'Soft morning sunlight (4500K) through shoji screens, deep obsidian shadows.'}
 
 3. COLOR PALETTE SPECIFICATIONS
-${b.colorPalette || 'Deep Forest Obsidian (#071C1A), Soft Sage (#A9BFA5), Warm Parchment (#E8E9D8)'}
+${b.colorPalette || 'Deep Navy (#070B14), Cyan (#22D3EE), Mist (#F5F7FA)'}
 
 4. COMPOSITION & SAFE MARGINS
 ${b.composition || 'Left-heavy layout with 60% negative space on right for editorial typography.'}
@@ -949,7 +948,7 @@ ${b.composition || 'Left-heavy layout with 60% negative space on right for edito
           versionLabel: 'VERSION 02 — MONOLITHIC TITANIUM',
           imagePrompt: `monolithic titanium desk terminal floating in obsidian void, soft warm 3200k spotlight, hairline gold wireframe crm graph, extreme macro texture, 8k studio product render`,
           imageUrl: '/src/assets/images/titanium_studio_render_1790755733959.jpg',
-          content: `[CREATIVE ART DIRECTION BRIEF · MONOLITHIC VARIATION]
+          content: `[CREATIVE ART DIRECTION BRIEF, MONOLITHIC VARIATION]
 Aesthetic Paradigm: Minimalist Monolith & Titanium Brutalism
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Focal Subject: Floating solid billet titanium desk pedestal with laser-etched hairline grid. A solitary obsidian glass screen glows softly with Nexora pipeline telemetry.
@@ -962,9 +961,9 @@ Color Palette: Anodized Gunmetal (#1A1E1D), Warm Titanium (#D1D5DB), Soft Sage A
         list.push({
           id: `var-${Date.now()}-3`,
           versionLabel: 'VERSION 03 — ARCHITECTURAL DAWN',
-          imagePrompt: `scandinavian concrete and light birch architect studio at 6am sunrise, cantilevered glass monitor displaying quiet minimal crm, cinematic depth of field, high resolution`,
+          imagePrompt: `scandinavian concrete and light birch architect studio at 6am sunrise, cantilevered glass monitor displaying calm minimal crm, cinematic depth of field, high resolution`,
           imageUrl: '/src/assets/images/scandinavian_dawn_studio_1790755765807.jpg',
-          content: `[CREATIVE ART DIRECTION BRIEF · SCANDINAVIAN DAWN]
+          content: `[CREATIVE ART DIRECTION BRIEF, SCANDINAVIAN DAWN]
 Aesthetic Paradigm: Scandinavian Restraint & Light Birch Wood
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Focal Subject: Cantilevered birch drafting desk with ultra-thin glass terminal displaying Nexora's client pipeline graph. Minimalist brass lamp casting warm pool of light.
@@ -979,14 +978,14 @@ Color Palette: Pale Birch (#E5D8C5), Warm Parchment (#FDFBF7), Matte Slate (#244
           versionLabel: 'VERSION 04 — MACRO TACTILE',
           imagePrompt: `extreme macro texture of tactile ceramic vessel next to machined dark steel dial, warm lighting`,
           imageUrl: '/src/assets/images/ceramic_glass_volume_1790755783767.jpg',
-          content: `[CREATIVE ART DIRECTION BRIEF · MACRO TACTILE]`
+          content: `[CREATIVE ART DIRECTION BRIEF, MACRO TACTILE]`
         });
         list.push({
           id: `var-${Date.now()}-5`,
           versionLabel: 'VERSION 05 — EDITORIAL SPECIMEN',
           imagePrompt: `swiss typography specimen poster printed on heavy uncoated linen paper, hairline layouts`,
           imageUrl: '/src/assets/images/swiss_brand_specimen_1790755749195.jpg',
-          content: `[CREATIVE ART DIRECTION BRIEF · EDITORIAL SPECIMEN]`
+          content: `[CREATIVE ART DIRECTION BRIEF, EDITORIAL SPECIMEN]`
         });
       }
     } else if (cat === 'Product Render') {
@@ -998,7 +997,7 @@ Color Palette: Pale Birch (#E5D8C5), Warm Parchment (#FDFBF7), Matte Slate (#244
         versionLabel: 'VERSION 01 — MACRO TITANIUM SPEC',
         imagePrompt: promptText,
         imageUrl: '/src/assets/images/titanium_studio_render_1790755733959.jpg',
-        content: `[PRODUCT STUDIO RENDER SPEC · HARDWARE SPECIFICATION]
+        content: `[PRODUCT STUDIO RENDER SPEC, HARDWARE SPECIFICATION]
 Deliverable: High-Res Macro Product Visual (1:1 / 16:9)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 • Subject: ${b.focalSubject || 'Machined titanium tactile dial and cantilevered obsidian glass display.'}
@@ -1014,7 +1013,7 @@ Deliverable: High-Res Macro Product Visual (1:1 / 16:9)
           versionLabel: 'VERSION 02 — MONOLITHIC ANODIZED SLATE',
           imagePrompt: `monolithic matte black anodized aluminum enclosure on slate stone slab, soft warm directional studio light, 8k uhd`,
           imageUrl: '/src/assets/images/ceramic_glass_volume_1790755783767.jpg',
-          content: `[PRODUCT STUDIO RENDER SPEC · ANODIZED SLATE]
+          content: `[PRODUCT STUDIO RENDER SPEC, ANODIZED SLATE]
 • Subject: Solid CNC milled obsidian aluminum console with hairline illuminated edge.
 • Studio Lighting: High-contrast 4000K softbox overhead with deep linear reflections.`
         });
@@ -1025,7 +1024,7 @@ Deliverable: High-Res Macro Product Visual (1:1 / 16:9)
           versionLabel: 'VERSION 03 — CERAMIC & GLASS HARMONY',
           imagePrompt: `minimalist unglazed white ceramic cylinder next to smoked glass touch terminal, morning architectural light, 8k`,
           imageUrl: '/src/assets/images/spatial_key_visual_1790755715787.jpg',
-          content: `[PRODUCT STUDIO RENDER SPEC · CERAMIC & SMOKED GLASS]
+          content: `[PRODUCT STUDIO RENDER SPEC, CERAMIC & SMOKED GLASS]
 • Subject: Artisanal wabi-sabi ceramic volume paired with precision optical glass telemetry surface.
 • Materials: Matte porous clay, optical float glass, brushed hairline copper.`
         });
@@ -1036,14 +1035,14 @@ Deliverable: High-Res Macro Product Visual (1:1 / 16:9)
           versionLabel: 'VERSION 04 — EXPLODED HARDWARE ISOMETRIC',
           imagePrompt: `exploded isometric technical render of precision titanium dial and tactile haptic bearings, 8k uhd`,
           imageUrl: '/src/assets/images/scandinavian_dawn_studio_1790755765807.jpg',
-          content: `[PRODUCT STUDIO RENDER SPEC · EXPLODED ISOMETRIC]`
+          content: `[PRODUCT STUDIO RENDER SPEC, EXPLODED ISOMETRIC]`
         });
         list.push({
           id: `var-${Date.now()}-5`,
           versionLabel: 'VERSION 05 — DESK INTEGRATION HERO',
           imagePrompt: `luxury architect desk with floating glass terminal displaying minimal interface, dawn light, 8k`,
           imageUrl: '/src/assets/images/swiss_brand_specimen_1790755749195.jpg',
-          content: `[PRODUCT STUDIO RENDER SPEC · DESK INTEGRATION]`
+          content: `[PRODUCT STUDIO RENDER SPEC, DESK INTEGRATION]`
         });
       }
     } else if (cat === 'Brand Specimen') {
@@ -1055,7 +1054,7 @@ Deliverable: High-Res Macro Product Visual (1:1 / 16:9)
         versionLabel: 'VERSION 01 — SWISS GRID POSTER',
         imagePrompt: promptText,
         imageUrl: '/src/assets/images/swiss_brand_specimen_1790755749195.jpg',
-        content: `[BRAND & EDITORIAL SPECIMEN · TYPOGRAPHIC SHEET]
+        content: `[BRAND & EDITORIAL SPECIMEN, TYPOGRAPHIC SHEET]
 Format: 350gsm Cotton Rag Specimen Poster (A2 / 16:9)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 • Concept: ${b.focalSubject || 'Architectural scale typographic layout demonstrating Nexora’s serene hierarchy.'}
@@ -1070,7 +1069,7 @@ Format: 350gsm Cotton Rag Specimen Poster (A2 / 16:9)
           versionLabel: 'VERSION 02 — FOIL EMBOSSED LOCKUP',
           imagePrompt: `close-up debossed warm brass foil logo lockup on dark matte obsidian linen board, angled raking light, 8k`,
           imageUrl: '/src/assets/images/spatial_key_visual_1790755715787.jpg',
-          content: `[BRAND & EDITORIAL SPECIMEN · DEBOSSED FOIL LOCKUP]
+          content: `[BRAND & EDITORIAL SPECIMEN, DEBOSSED FOIL LOCKUP]
 • Concept: Deep blind-embossed typography with selective micro-foil accent on hand-milled cardstock.`
         });
       }
@@ -1080,7 +1079,7 @@ Format: 350gsm Cotton Rag Specimen Poster (A2 / 16:9)
           versionLabel: 'VERSION 03 — SPATIAL RATIO DOSSIER',
           imagePrompt: `architectural fold-out blueprint brochure with hairline graphs and golden ratio dimensions, minimal, 8k`,
           imageUrl: '/src/assets/images/scandinavian_dawn_studio_1790755765807.jpg',
-          content: `[BRAND & EDITORIAL SPECIMEN · GOLDEN RATIO SPECIMEN]
+          content: `[BRAND & EDITORIAL SPECIMEN, GOLDEN RATIO SPECIMEN]
 • Concept: Multi-page accordion fold-out brochure with architectural proportion ratios and typographic specimens.`
         });
       }
@@ -1090,14 +1089,14 @@ Format: 350gsm Cotton Rag Specimen Poster (A2 / 16:9)
           versionLabel: 'VERSION 04 — MONOCHROME BILLBOARD MOCKUP',
           imagePrompt: `brutalist concrete gallery wall with minimal typography exhibition poster, 8k`,
           imageUrl: '/src/assets/images/titanium_studio_render_1790755733959.jpg',
-          content: `[BRAND & EDITORIAL SPECIMEN · GALLERY BILLBOARD]`
+          content: `[BRAND & EDITORIAL SPECIMEN, GALLERY BILLBOARD]`
         });
         list.push({
           id: `var-${Date.now()}-5`,
           versionLabel: 'VERSION 05 — EDITORIAL COVER SPECIMEN',
           imagePrompt: `quarterly hardcover journal cover with hairline typography and debossed title, 8k`,
           imageUrl: '/src/assets/images/ceramic_glass_volume_1790755783767.jpg',
-          content: `[BRAND & EDITORIAL SPECIMEN · HARDCOVER JOURNAL]`
+          content: `[BRAND & EDITORIAL SPECIMEN, HARDCOVER JOURNAL]`
         });
       }
     } else if (cat === 'Product Demo') {
@@ -1105,24 +1104,24 @@ Format: 350gsm Cotton Rag Specimen Poster (A2 / 16:9)
       list.push({
         id: `var-${Date.now()}-1`,
         versionLabel: 'VERSION 01 — 60S INTERACTIVE SCREENFLOW',
-        content: `[PRODUCT DEMO WALKTHROUGH · 60-SECOND SCREENFLOW]
+        content: `[PRODUCT DEMO WALKTHROUGH, 60-SECOND SCREENFLOW]
 Pacing: Measured, Architectural & Serene
 Audio: Minimalist ambient synth pad with soft acoustic clicks
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-[00:00 - 00:12] SCENE 01 · THE SILENT CANVAS
+[00:00 - 00:12] SCENE 01, THE SILENT CANVAS
 • Video: Fluid 60fps screen capture gliding across Nexora's obsidian dashboard. Zero red badges or jarring alerts.
 • Voiceover (Warm, Calm): "Modern agencies don’t need louder software. They need computational composure."
 
-[00:12 - 00:30] SCENE 02 · REAL-TIME PIPELINE INTELLIGENCE
+[00:12 - 00:30] SCENE 02, LIVE PIPELINE INTELLIGENCE
 • Video: Single keypress opens live lead scoring. AI automatically ranks high-conviction studio inquiries without friction.
 • Voiceover: "Nexora unifies client acquisition, pipeline tracking, and revenue forecasting into a single hairline canvas."
 
-[00:30 - 00:48] SCENE 03 · AUTOMATED STILL OUTREACH
+[00:30 - 00:48] SCENE 03, AUTOMATED STILL OUTREACH
 • Video: One click generates bespoke VIP outreach copy with editorial precision.
-• Voiceover: "No bloat. No phantom urgency. Just quiet execution."
+• Voiceover: "No bloat. No phantom urgency. Just calm execution."
 
-[00:48 - 01:00] SCENE 04 · CLOSING MONOGRAM & ACCESS
+[00:48 - 01:00] SCENE 04, CLOSING MONOGRAM & ACCESS
 • Video: Screen fades to minimalist monogram. Hairline URL appears: nexora.studio/demo.
 • Voiceover: "Make space for what matters. Reserve your atelier access today."`
       });
@@ -1131,7 +1130,7 @@ Audio: Minimalist ambient synth pad with soft acoustic clicks
         list.push({
           id: `var-${Date.now()}-2`,
           versionLabel: 'VERSION 02 — 30S QUICK FEATURE SPRINT',
-          content: `[PRODUCT DEMO WALKTHROUGH · 30S FEATURE SPRINT]
+          content: `[PRODUCT DEMO WALKTHROUGH, 30S FEATURE SPRINT]
 • Focus: Rapid zero-friction lead conversion and automated calendar sync.`
         });
       }
@@ -1139,7 +1138,7 @@ Audio: Minimalist ambient synth pad with soft acoustic clicks
         list.push({
           id: `var-${Date.now()}-3`,
           versionLabel: 'VERSION 03 — ARCHITECTURAL DEEP-DIVE',
-          content: `[PRODUCT DEMO WALKTHROUGH · ARCHITECTURAL DEEP-DIVE]
+          content: `[PRODUCT DEMO WALKTHROUGH, ARCHITECTURAL DEEP-DIVE]
 • Focus: Full studio workflow walkthrough from discovery call to retainer signoff.`
         });
       }
@@ -1148,26 +1147,26 @@ Audio: Minimalist ambient synth pad with soft acoustic clicks
       list.push({
         id: `var-${Date.now()}-1`,
         versionLabel: 'VERSION 01 — MANIFESTO: IN PRAISE OF STILLNESS',
-        content: `[BRAND MANIFESTO FILM · 90-SECOND CINEMATIC SCRIPT]
+        content: `[BRAND MANIFESTO FILM, 90-SECOND CINEMATIC SCRIPT]
 Aspect Ratio: 2.39:1 Anamorphic Cinema
 Audio: Solo cello harmonics and tactile room tone
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-[00:00 - 00:20] PROLOGUE · THE COGNITIVE TOLL
-• Visual: Dawn light sweeps over an empty timber studio desk. A designer sits quietly with tea. Suddenly, three monitors light up with flashing alerts, red counter numbers, and chime notifications.
+[00:00 - 00:20] PROLOGUE, THE COGNITIVE TOLL
+• Visual: Dawn light sweeps over an empty timber studio desk. A designer sits calmly with tea. Suddenly, three monitors light up with flashing alerts, red counter numbers, and chime notifications.
 • Audio: Cacophony of synthetic chimes slowly builds, then abruptly cuts to total silence.
 • Voiceover: "At some point over the last decade, business software made a fatal mistake: it mistook noise for engagement."
 
-[00:20 - 00:50] THE THESIS · ARCHITECTURE FOR THOUGHT
+[00:20 - 00:50] THE THESIS, ARCHITECTURE FOR THOUGHT
 • Visual: Macro shot of a titanium pen drafting a single clean hairline on paper. The shot transitions into Nexora's dark glass interface.
 • Audio: Warm, sustained cello chord enters.
-• Voiceover: "The tools you open at 8 AM dictate the boundaries of your mind. If your software is chaotic, your judgment will be fractured. We engineered Nexora as quiet architecture for deliberate work."
+• Voiceover: "The tools you open at 8 AM dictate the boundaries of your mind. If your software is chaotic, your judgment will be fractured. We engineered Nexora as calm architecture for deliberate work."
 
-[00:50 - 01:20] THE CONVICTION · ZERO NOISE
+[00:50 - 01:20] THE CONVICTION, ZERO NOISE
 • Visual: Fluid choreography of studio directors managing multimillion-dollar accounts in seamless silence. Hairline typography. Serene pacing.
 • Voiceover: "No unread badges. No synthetic urgency. Just pure, uncompromised focus."
 
-[01:20 - 01:30] EPILOGUE · THE CALL
+[01:20 - 01:30] EPILOGUE, THE CALL
 • Visual: Monolithic brass wordmark on obsidian slate.
 • Voiceover: "Stillness is not the absence of energy. It is the concentration of power. Nexora Atelier OS."`
       });
@@ -1176,7 +1175,7 @@ Audio: Solo cello harmonics and tactile room tone
         list.push({
           id: `var-${Date.now()}-2`,
           versionLabel: 'VERSION 02 — THE CRAFT OF REST',
-          content: `[BRAND MANIFESTO FILM · THE CRAFT OF REST]
+          content: `[BRAND MANIFESTO FILM, THE CRAFT OF REST]
 • Pacing: Meditative essay on slowing down to accelerate quality.`
         });
       }
@@ -1184,7 +1183,7 @@ Audio: Solo cello harmonics and tactile room tone
         list.push({
           id: `var-${Date.now()}-3`,
           versionLabel: 'VERSION 03 — ARCHITECTURAL CADENCE',
-          content: `[BRAND MANIFESTO FILM · ARCHITECTURAL CADENCE]
+          content: `[BRAND MANIFESTO FILM, ARCHITECTURAL CADENCE]
 • Pacing: High-contrast Scandinavian architecture and computational clarity.`
         });
       }
@@ -1252,7 +1251,7 @@ Audio: Solo cello harmonics and tactile room tone
 
       const lower = instruction.toLowerCase();
       if (lower.includes('shorter') || lower.includes('minimal')) {
-        refined = `[REFINED · CONCISE ATELIER EDIT]\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n` + 
+        refined = `[REFINED, CONCISE ATELIER EDIT]\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n` + 
           current.content
             .split('\n')
             .filter(line => !line.includes('P.S.') && !line.includes('Author Bio') && !line.includes('TECHNICAL DELIVERABLE'))
@@ -1371,7 +1370,7 @@ Audio: Solo cello harmonics and tactile room tone
 
       {scheduling && variations[activeVariationIndex] && (
         <ScheduleDialog
-          title={`${selectedCategory} · ${variations[activeVariationIndex].versionLabel}`}
+          title={`${selectedCategory}, ${variations[activeVariationIndex].versionLabel}`}
           defaultChannel={selectedCategory === 'Social Post' ? formsState.socialForm.platform : selectedCategory === 'Email Copy' ? 'Email' : 'LinkedIn'}
           onClose={() => setScheduling(false)}
           onConfirm={confirmSchedule}
@@ -1387,7 +1386,7 @@ Audio: Solo cello harmonics and tactile room tone
             <div className="px-6 sm:px-8 pt-5 pb-4 border-b border-line-subtle space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
                 <div className="flex items-center gap-6 shrink-0" role="tablist" aria-label="Creation mode">
-                  {([['quick', 'Quick prompt', Sparkles], ['structured', 'Structured brief', Layers]] as const).map(([id, label, Icon]) => (
+                  {([['quick', 'Quick prompt', AiIcon], ['structured', 'Structured brief', Layers]] as const).map(([id, label, Icon]) => (
                     <button key={id} type="button" role="tab" aria-selected={createMode === id} onClick={() => setCreateMode(id)}
                       className={`min-h-0! p-0! py-1.5! bg-transparent! border-0! rounded-none! text-[14px] inline-flex items-center gap-2 cursor-pointer transition-colors ${createMode === id ? 'text-brand font-semibold' : 'text-ink-3 font-medium hover:text-ink'}`}>
                       <Icon className="w-4 h-4" />
@@ -1583,7 +1582,7 @@ Audio: Solo cello harmonics and tactile room tone
  'text-brand'
  }`}
                       >
-                        {asset.type} · {asset.platform}
+                        {asset.type}, {asset.platform}
                       </span>
                       <span
                         className={`text-[11px] ${
@@ -1650,7 +1649,7 @@ Audio: Solo cello harmonics and tactile room tone
                           aria-expanded={historyOpen === asset.id}
                           onClick={() => setHistoryOpen(historyOpen === asset.id ? null : asset.id)}
                         >
-                          Version {asset.version ?? 1}{(asset.versions?.length ?? 0) > 0 ? ` · History (${asset.versions!.length})` : ''}
+                          Version {asset.version ?? 1}{(asset.versions?.length ?? 0) > 0 ? `, History (${asset.versions!.length})` : ''}
                         </button>
                       </div>
                       {historyOpen === asset.id && (
@@ -1659,7 +1658,7 @@ Audio: Solo cello harmonics and tactile room tone
                           {[...(asset.versions ?? [])].reverse().map(v => (
                             <div key={v.version} className="px-3 py-2 text-[12px] flex items-start gap-2">
                               <div className="flex-1 min-w-0">
-                                <strong className="text-ink">Version {v.version}</strong> <span className="text-ink-3">· {v.at}</span>
+                                <strong className="text-ink">Version {v.version}</strong><span className="text-ink-3">, {v.at}</span>
                                 <p className="m-0 mt-0.5 text-ink-3 line-clamp-2">{v.text.replace(/[━─═]{3,}/g, ' ').replace(/\s+/g, ' ')}</p>
                               </div>
                               <button

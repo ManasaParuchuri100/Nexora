@@ -8,7 +8,6 @@ import {
   Download,
   Share2,
   SlidersHorizontal,
-  Sparkles,
   Image as ImageIcon,
   CheckCircle2,
   ExternalLink,
@@ -23,7 +22,7 @@ import { CategoryType } from './CategoryNav';
 
 export interface GeneratedVariation {
   id: string;
-  versionLabel: string; // e.g. "VERSION 01 — QUIET"
+  versionLabel: string; // e.g. "VERSION 01 — CALM"
   content: string;
   imagePrompt?: string;
   imageUrl?: string;
@@ -528,7 +527,7 @@ export default function OutputWorkspace({
           >
             <div className="flex items-center space-x-3">
               <span className="text-xs text-ink-3">
-                {category} · {currentVariation.versionLabel}
+                {category}, {currentVariation.versionLabel}
               </span>
               <span className="text-[12px] text-on-brand/60">3840×2160 UHD</span>
             </div>
@@ -572,7 +571,7 @@ export default function OutputWorkspace({
             className="text-center text-on-brand/70 text-xs pt-2 border-t border-white/10"
             onClick={(e) => e.stopPropagation()}
           >
-            <span>Octane Path Traced · 4500K Radiance · 35mm Hasselblad X2D · Nexora Atelier OS</span>
+            <span>Octane Path Traced, 4500K Radiance, 35mm Hasselblad X2D, Nexora Atelier OS</span>
           </div>
         </div>
       )}

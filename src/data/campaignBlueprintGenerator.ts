@@ -36,9 +36,9 @@ export function generateBlueprintFromForm(data: CampaignFormData): CampaignBluep
   const coreMessage = data.type === 'Product Launch'
     ? 'Make productivity feel effortless and distraction-free.'
     : data.type === 'Brand Awareness'
-    ? 'The quiet standard for modern sovereign operators.'
+    ? 'The calm standard for modern sovereign operators.'
     : data.type === 'Lead Generation'
-    ? 'Reclaim 14 hours every week with intelligent automation.'
+    ? 'Reclaim hours every week with intelligent automation.'
     : `Elevate your workflow with ${data.name}.`;
 
   return {
@@ -64,7 +64,7 @@ export function generateBlueprintFromForm(data: CampaignFormData): CampaignBluep
     strategy: {
       coreObjective: `Establish ${data.name} as the undisputed category benchmark while driving predictable conversion pipelines.`,
       positioning: `A refined alternative to bloated legacy workflows—crafted specifically for discerning ${data.industry || 'modern'} teams.`,
-      audienceStrategy: `Focus on high-conviction ${data.occupation || 'operators'} seeking quiet elegance and frictionless velocity. Address cognitive overload directly.`,
+      audienceStrategy: `Focus on high-conviction ${data.occupation || 'operators'} seeking calm elegance and frictionless velocity. Address cognitive overload directly.`,
       keyMessage: coreMessage,
       campaignAngle: `Contrast chaotic, notification-heavy tools with Nexora's serene, deliberate architectural execution.`,
       recommendedApproach: `Deploy a 3-act cadence: (1) Provocative thought leadership identifying systemic industry fatigue, (2) Deep interactive product revelations, (3) High-touch VIP onboarding sequences.`
@@ -82,7 +82,7 @@ export function generateBlueprintFromForm(data: CampaignFormData): CampaignBluep
           'Consolidate initial value propositions and copy pillars'
         ],
         deliverables: ['Positioning Brief', 'Persona Manifest', 'Whitespace Opportunity Map'],
-        suggestedTimeline: 'Week 1 · Days 1–5',
+        suggestedTimeline: 'Week 1, Days 1–5',
         responsible: 'Strategy Lead'
       },
       {
@@ -95,7 +95,7 @@ export function generateBlueprintFromForm(data: CampaignFormData): CampaignBluep
           'Establish baseline KPI targets and milestone check-ins'
         ],
         deliverables: ['Channel Distribution Blueprint', 'Journey Map Specification', 'Attribution Model'],
-        suggestedTimeline: 'Week 2 · Days 6–10',
+        suggestedTimeline: 'Week 2, Days 6–10',
         responsible: 'Campaign Strategist'
       },
       {
@@ -108,7 +108,7 @@ export function generateBlueprintFromForm(data: CampaignFormData): CampaignBluep
           'Prepare automated email cadence sequences and response templates'
         ],
         deliverables: ['Editorial Content Library', 'Visual Asset Deck', 'Nurture Email Cadence'],
-        suggestedTimeline: 'Weeks 3–4 · Days 11–20',
+        suggestedTimeline: 'Weeks 3–4, Days 11–20',
         responsible: 'Creative Studio & Copywriter'
       },
       {
@@ -121,7 +121,7 @@ export function generateBlueprintFromForm(data: CampaignFormData): CampaignBluep
           'Warm email sending domains and configure tracking pixels'
         ],
         deliverables: ['Private Beta Waitlist', 'Automation Health Check', 'Seed Feedback Report'],
-        suggestedTimeline: 'Week 5 · Days 21–25',
+        suggestedTimeline: 'Week 5, Days 21–25',
         responsible: 'Growth Operations'
       },
       {
@@ -131,10 +131,10 @@ export function generateBlueprintFromForm(data: CampaignFormData): CampaignBluep
         tasks: [
           'Trigger synchronous announcement across LinkedIn, X, and Email',
           'Activate high-intent lead capture landing experiences',
-          'Deploy real-time live lead triage and conversational response routing'
+          'Deploy live live lead triage and conversational response routing'
         ],
         deliverables: ['Public Announcement Broadcast', 'Live Inbound Stream', 'Day-1 Traction Memo'],
-        suggestedTimeline: 'Week 6 · Days 26–30',
+        suggestedTimeline: 'Week 6, Days 26–30',
         responsible: 'Full Marketing & Sales Command'
       },
       {
@@ -147,7 +147,7 @@ export function generateBlueprintFromForm(data: CampaignFormData): CampaignBluep
           'Refine lead qualification thresholds and automated follow-up cadences'
         ],
         deliverables: ['Mid-Campaign Optimization Audit', 'Retargeting Segment Build', 'Budget Reallocation Plan'],
-        suggestedTimeline: 'Weeks 7–8 · Days 31–45',
+        suggestedTimeline: 'Weeks 7–8, Days 31–45',
         responsible: 'Performance Analyst'
       },
       {
@@ -160,7 +160,7 @@ export function generateBlueprintFromForm(data: CampaignFormData): CampaignBluep
           'Document playbook recommendations for subsequent seasonal campaigns'
         ],
         deliverables: ['Executive Performance Post-Mortem', 'Client Case Study Asset', 'Playbook Archive'],
-        suggestedTimeline: 'Week 9 · Days 46–50',
+        suggestedTimeline: 'Week 9, Days 46–50',
         responsible: 'Head of Growth'
       }
     ],
@@ -193,7 +193,7 @@ export function generateBlueprintFromForm(data: CampaignFormData): CampaignBluep
       ],
       launch: [
         'Execute synchronized multichannel broadcast at peak engagement hours',
-        'Monitor incoming live leads with real-time response alerts',
+        'Monitor incoming live leads with live response alerts',
         'Amplify organic momentum through partner and employee shares',
         'Track early engagement velocity and conversion friction points'
       ],
@@ -261,18 +261,18 @@ export function generateBlueprintFromForm(data: CampaignFormData): CampaignBluep
       postIdeas: [
         'Side-by-side comparison: 14 messy browser tabs vs. 1 unified Nexora workspace',
         'The 3 metrics modern founders obsess over—and the 1 they ignore at their peril',
-        'Why we removed notifications and increased team output by 38%'
+        'Why we removed notifications and improved team output'
       ],
       bestFormats: ['High-contrast 1080x1350 text slides', '15-second silent screen capture loops', 'Markdown-styled text threads'],
       ctas: ['Reserve your spot', 'Inspect the live sandbox', 'Comment "ROADMAP" for private brief'],
-      engagementStrategy: 'Respond to all qualified executive comments within 12 minutes with personalized contextual insights.'
+      engagementStrategy: 'Respond to all qualified executive comments quickly with personalized contextual insights.'
     },
 
     // G. Lead Strategy
     leadStrategy: {
       captureStrategy: 'Two-tier progressive profiling: light initial email entry followed by conversational qualification in the sandbox.',
       qualification: 'Automated intent score based on role seniority, team scale, current software stack, and immediate timeline urgency.',
-      followUp: 'Automated bespoke executive briefing sent within 4 minutes; follow-up calendar invitation delivered at hour 18.',
+      followUp: 'Automated bespoke executive briefing sent promptly; a follow-up calendar invitation goes out the next day.',
       responseStrategy: 'Contextual AI-drafted responses referencing the prospect company and stated operational bottleneck.',
       automationOpportunities: [
         'Instant enrichment via company domain inspection',
@@ -296,7 +296,7 @@ export function generateBlueprintFromForm(data: CampaignFormData): CampaignBluep
       {
         id: 'risk-1',
         risk: 'Audience fatigue from standard SaaS promotional rhetoric.',
-        recommendation: 'Strictly adhere to the quiet, editorial brand voice. Never use hyperbolic claims; let architectural screenshots and hard data speak.',
+        recommendation: 'Strictly adhere to the calm, editorial brand voice. Never use hyperbolic claims; let architectural screenshots and hard data speak.',
         severity: 'High'
       },
       {

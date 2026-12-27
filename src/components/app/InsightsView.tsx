@@ -1,15 +1,12 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { 
   TrendingUp, 
-  ArrowUpRight, 
   Filter, 
   Search, 
   CheckCircle2, 
   Clock, 
   ExternalLink,
   Plus,
-  Sparkles,
-  ArrowRight,
   Eye
 } from 'lucide-react';
 import { Lead, TrendingTopic, StatMetric, SubCategory } from '../../types';
@@ -103,13 +100,13 @@ export default function InsightsView({
         <section className="border-b border-line pb-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
             <span className="text-[11px] sm:text-xs uppercase tracking-widest-plus text-ink-2 font-normal block mb-2">
-              INSIGHTS // REAL-TIME INBOUND
+              INSIGHTS // LIVE INBOUND
             </span>
             <h1 className="font-display font-semibold text-4xl sm:text-5xl font-normal text-ink tracking-tight">
               Live Leads
             </h1>
             <p className="mt-3 text-xs sm:text-sm text-ink-2 font-normal leading-relaxed max-w-xl">
-              Monitor incoming leads and take action in real time.
+              Monitor incoming leads and take action as it happens.
             </p>
           </div>
 
@@ -220,7 +217,7 @@ export default function InsightsView({
                       <button
                         type="button"
                         onClick={() => onSelectLead(lead)}
-                        className="text-xs uppercase tracking-widest text-ink hover:text-ink underline decoration-[#A9BFA5]/40 hover:decoration-[#E8E9D8] underline-offset-4 transition-all cursor-pointer font-medium"
+                        className="text-xs uppercase tracking-widest text-ink hover:text-ink underline decoration-[#A9BFA5]/40 hover:decoration-brand underline-offset-4 transition-all cursor-pointer font-medium"
                       >
                         View
                       </button>
@@ -275,7 +272,7 @@ export default function InsightsView({
           </div>
 
           <div className="text-[12px]  text-ink-2">
-            Radar synchronized · 15m cadence
+            Radar synchronized, 15m cadence
           </div>
         </section>
 
@@ -324,7 +321,7 @@ export default function InsightsView({
                       onClick={() => onTriggerQuickAction('content')}
                       className="text-xs uppercase tracking-widest text-ink border border-line hover:border-brand px-4 py-2 transition-colors cursor-pointer"
                     >
-                      Draft Asset &rarr;
+                      Draft Asset
                     </button>
                   </div>
                 </div>

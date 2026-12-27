@@ -1,10 +1,8 @@
 import React, { useState } from 'react';
 import { 
-  Sparkles, 
   Send, 
   Bot, 
   User, 
-  ArrowRight, 
   CheckCircle2, 
   Clock, 
   RefreshCw,
@@ -13,6 +11,7 @@ import {
   Megaphone
 } from 'lucide-react';
 import { AssistantMessage, StatMetric, Lead, Campaign } from '../../types';
+import { AiIcon } from '../ui/AiIcon';
 
 interface AssistantViewProps {
   metrics: StatMetric[];
@@ -65,16 +64,16 @@ export default function AssistantView({
 
       const lower = query.toLowerCase();
       if (lower.includes('conversion') || lower.includes('bottleneck')) {
-        botReply = `Based on current metrics, your global conversion rate is strong at 64% (+3.1% this week). However, the "Micro-Interaction Showcase" draft has yet to launch, and "Quiet Horizon" is yielding 4.8% on LinkedIn. Recommended action: Synchronize an automated personalized follow-up sequence for qualified prospects with intent scores above 85.`;
+        botReply = `Based on current metrics, your conversion rate is holding steady. However, the "Micro-Interaction Showcase" draft has yet to launch, and "Calm Horizon" is doing best on LinkedIn. Recommended action: Synchronize an automated personalized follow-up sequence for qualified prospects with intent scores above 85.`;
         suggested = ['Prepare follow-up sequence', 'Review campaign budgets'];
       } else if (lower.includes('lead') || lower.includes('closing')) {
-        botReply = `Your highest-conviction leads currently are:\n1. Julian Montgomery (Vanguard Atelier) — Intent Score: 94 · Retainer: $12,400 · Viewed proposal 12m ago.\n2. Marcus Thorne (Aether Collective) — Intent Score: 96 · Scheduled strategy sync.\n3. Seraphina Lin (Komorebi) — Inbound referral awaiting review.`;
+        botReply = `Your highest-conviction leads currently are:\n1. Julian Montgomery (Vanguard Atelier) — Intent Score: 94, Retainer: $12,400, Viewed proposal 12m ago.\n2. Marcus Thorne (Aether Collective) — Intent Score: 96, Scheduled strategy sync.\n3. Seraphina Lin (Komorebi) — Inbound referral awaiting review.`;
         suggested = ['Draft reply to Julian', 'View Live Leads table'];
       } else if (lower.includes('newsletter') || lower.includes('draft') || lower.includes('spatial')) {
-        botReply = `I have drafted a high-conviction narrative combining "Minimalist Spatial Audio Systems" (+58% market growth) with Nexora's architectural philosophy. Would you like me to push this directly into Creative Lab for one-click distribution?`;
+        botReply = `I have drafted a high-conviction narrative combining "Minimalist Spatial Audio Systems" (a growing topic) with Nexora's architectural philosophy. Would you like me to push this directly into Creative Lab for one-click distribution?`;
         suggested = ['Send to Creative Lab', 'Refine with provocation tone'];
       } else {
-        botReply = `I analyzed your query in connection with Nexora's live data streams. 32 active campaigns are operating within normal bandwidth parameters. Let me know if you would like me to draft new assets or generate automated outreach.`;
+        botReply = `I analyzed your query in connection with Nexora's live data streams. Your active campaigns are running normally. Let me know if you would like me to draft new assets or generate automated outreach.`;
         suggested = ['+ Create Campaign', '+ Schedule Post'];
       }
 
@@ -104,7 +103,6 @@ export default function AssistantView({
           </h1>
         </div>
         <div className="flex items-center space-x-2 text-xs  text-ink-2">
-          <span className="w-2 h-2 rounded-full bg-ok animate-pulse" />
           <span>Context Synchronized</span>
         </div>
       </section>
@@ -116,7 +114,7 @@ export default function AssistantView({
             <div className="flex items-start space-x-3">
               <div className="w-6 h-6 rounded-[8px] bg-surface-hover border border-line flex items-center justify-center shrink-0 mt-0.5">
                 {m.sender === 'assistant' ? (
-                  <Sparkles className="w-3.5 h-3.5 text-ink-2" />
+                  <AiIcon className="w-3.5 h-3.5 text-ink-2" />
                 ) : (
                   <User className="w-3.5 h-3.5 text-ink" />
                 )}
@@ -144,7 +142,7 @@ export default function AssistantView({
                         onClick={() => handleSendMessage(action)}
                         className="text-[12px] font-normal text-ink-2 hover:text-ink border border-line hover:border-line-strong px-2.5 py-1 transition-colors cursor-pointer"
                       >
-                        {action} &rarr;
+                        {action}
                       </button>
                     ))}
                   </div>

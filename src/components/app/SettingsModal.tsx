@@ -9,7 +9,6 @@ import {
   Sliders, 
   Bell, 
   User, 
-  Sparkles,
   ShieldCheck,
   Palette
 } from 'lucide-react';
@@ -52,8 +51,8 @@ export default function SettingsModal({
       onNotify(
         newTheme === 'light' ? 'Light Mode Enabled' : 'Dark Mode Enabled',
         newTheme === 'light' 
-          ? 'Switched the entire application to the Botanical Ivory light palette.' 
-          : 'Switched the entire application to the Botanical Noir dark palette.'
+          ? 'Switched the entire application to the light theme.' 
+          : 'Switched the application to the dark theme.'
       );
     }
   };
@@ -227,7 +226,7 @@ export default function SettingsModal({
                     </div>
 
                     <div className="mt-4 pt-3 border-t border-line-subtle flex items-center justify-between text-[12px] ">
-                      <span className="text-ink-3">Botanical Ivory</span>
+                      <span className="text-ink-3">Light</span>
                       <span className={theme === 'light' ? 'text-ink font-bold' : 'text-ink-3'}>
                         {theme === 'light' ? 'Active' : 'Click to select'}
                       </span>
@@ -288,7 +287,7 @@ export default function SettingsModal({
                     </div>
 
                     <div className="mt-4 pt-3 border-t border-line-subtle flex items-center justify-between text-[12px] ">
-                      <span className="text-ink-3">Botanical Noir</span>
+                      <span className="text-ink-3">Dark</span>
                       <span className={theme === 'dark' ? 'text-ink font-bold' : 'text-ink-3'}>
                         {theme === 'dark' ? 'Active' : 'Click to select'}
                       </span>
@@ -363,7 +362,7 @@ export default function SettingsModal({
                 <label className="flex items-center justify-between p-3.5 border border-line bg-surface rounded-[8px] cursor-pointer">
                   <div>
                     <span className="text-xs font-medium text-ink block">Audible Feedback</span>
-                    <span className="text-[12px] text-ink-2 font-normal">Play quiet chime upon campaign generation or lead qualification</span>
+                    <span className="text-[12px] text-ink-2 font-normal">Play calm chime upon campaign generation or lead qualification</span>
                   </div>
                   <input 
                     type="checkbox"
@@ -380,7 +379,7 @@ export default function SettingsModal({
         {/* Footer */}
         <div className="px-6 py-4 border-t border-line bg-surface flex items-center justify-between">
           <span className="text-[12px] text-ink-3 ">
-            {theme === 'light' ? 'Mode: Light (Botanical Ivory)' : 'Mode: Dark (Botanical Noir)'}
+            {theme === 'light' ? 'Mode: Light' : 'Mode: Dark'}
           </span>
 
           <div className="flex items-center space-x-3">

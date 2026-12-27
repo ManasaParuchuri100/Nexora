@@ -40,7 +40,7 @@ export default function ChannelsTab({ cfg, setCfg, onNavigate, onNotify }: TabPr
               <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${channelDot(meta.status)}`} aria-hidden="true" />
               <div className="flex-1 min-w-0">
                 <p className="m-0 text-[15px] font-semibold text-ink">{ch}</p>
-                <p className="m-0 text-[13px] text-ink-3 truncate">{connected ? meta.handle : meta.status === 'Setup Required' ? `${meta.handle} · setup incomplete` : 'Not connected'}</p>
+                <p className="m-0 text-[13px] text-ink-3 truncate">{connected ? meta.handle : meta.status === 'Setup Required' ? `${meta.handle}, setup incomplete` : 'Not connected'}</p>
               </div>
               {!connected && (
                 <button type="button" className="nx-btn sm" onClick={() => onNavigate('settings', 'channels' as any)}>
@@ -68,13 +68,13 @@ export default function ChannelsTab({ cfg, setCfg, onNavigate, onNotify }: TabPr
                     ))}
                   </div>
                   <div>
-                    <p className="text-[13px] font-medium text-ink m-0 mb-2">Quiet hours</p>
+                    <p className="text-[13px] font-medium text-ink m-0 mb-2">Off hours</p>
                     <div className="flex items-center gap-2">
-                      <input type="time" value={p.quietStart} onChange={e => setPref(ch, { quietStart: e.target.value })} aria-label={`${ch} quiet hours start`} />
+                      <input type="time" value={p.quietStart} onChange={e => setPref(ch, { quietStart: e.target.value })} aria-label={`${ch} off hours start`} />
                       <span className="text-ink-3 text-[13px]">to</span>
-                      <input type="time" value={p.quietEnd} onChange={e => setPref(ch, { quietEnd: e.target.value })} aria-label={`${ch} quiet hours end`} />
+                      <input type="time" value={p.quietEnd} onChange={e => setPref(ch, { quietEnd: e.target.value })} aria-label={`${ch} off hours end`} />
                     </div>
-                    <p className="text-[12px] text-ink-3 mt-1.5 mb-0">Messages are held until quiet hours end.</p>
+                    <p className="text-[12px] text-ink-3 mt-1.5 mb-0">Messages are held until off hours end.</p>
                   </div>
                   <div>
                     <p className="text-[13px] font-medium text-ink m-0 mb-2">Daily limit</p>

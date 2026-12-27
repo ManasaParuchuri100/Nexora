@@ -75,11 +75,11 @@ export default function RevenueTab() {
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
                 <div className="flex-1 min-w-[200px]">
                   <strong className="text-[15px] text-ink">{c.company}</strong>
-                  <p className="m-0 text-[12px] text-ink-3">{c.person} · {c.source}</p>
+                  <p className="m-0 text-[12px] text-ink-3">{c.person}, {c.source}</p>
                 </div>
                 <div className="min-w-[160px]">
                   <p className="m-0 text-[14px] font-medium text-ink tabular-nums">{c.amount ? money(c.amount, c.currency) : 'Not recorded'}</p>
-                  <p className="m-0 text-[12px] text-ink-3">{c.amount ? `${c.freq} · ${c.active ? 'Active' : 'Ended'}` : 'Add confirmed terms'}</p>
+                  <p className="m-0 text-[12px] text-ink-3">{c.amount ? `${c.freq}, ${c.active ? 'Active' : 'Ended'}` : 'Add confirmed terms'}</p>
                 </div>
                 <div className="min-w-[110px] text-right">
                   <p className="m-0 text-[12px] text-ink-3">MRR</p>

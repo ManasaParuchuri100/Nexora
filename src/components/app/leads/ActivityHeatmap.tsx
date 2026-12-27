@@ -71,7 +71,7 @@ export default function ActivityHeatmap({ onClose }: ActivityHeatmapProps = {}) 
       {/* Header */}
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center space-x-2">
-          <h3 className="serif text-xl sm:text-2xl font-normal text-[#E8E9D8] tracking-tight">
+          <h3 className="font-display text-xl sm:text-2xl font-semibold text-ink tracking-tight">
             Activity
           </h3>
           {onClose && (
@@ -79,7 +79,7 @@ export default function ActivityHeatmap({ onClose }: ActivityHeatmapProps = {}) 
               type="button"
               onClick={onClose}
               title="Hide activity graph"
-              className="text-[#A9BFA5]/60 hover:text-[#E8E9D8] hover:bg-surface-hover p-1 rounded transition-colors cursor-pointer"
+              className="text-[#A9BFA5]/60 hover:text-ink hover:bg-surface-hover p-1 rounded transition-colors cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -148,7 +148,7 @@ export default function ActivityHeatmap({ onClose }: ActivityHeatmapProps = {}) 
 
         {/* Hover Tooltip */}
         {hoveredCell && (
-          <div className="absolute top-0 right-0 bg-[#051513] border border-[rgba(169,191,165,0.3)] px-3 py-1.5 rounded-[2px] text-[11px] font-mono text-[#E8E9D8] shadow-lg pointer-events-none z-30">
+          <div className="absolute top-0 right-0 bg-surface border border-line-strong px-3 py-1.5 rounded-[2px] text-[11px] font-mono text-ink shadow-lg pointer-events-none z-30">
             <span className="text-[#A9BFA5]">June {hoveredCell.day} at {hoveredCell.hour}: </span>
             <span className="font-semibold text-white">
               {hoveredCell.intensity === 0 

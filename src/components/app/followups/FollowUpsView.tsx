@@ -158,18 +158,18 @@ export default function FollowUpsView({
         <div className="nx-insight mb-[18px]">
           <div className="nx-spark"><Flame className="w-[18px] h-[18px]" /></div>
           <div className="flex-1 min-w-0">
-            <span className="eyebrow">Lead recovery · today</span>
+            <span className="eyebrow">Lead recovery, today</span>
             <h3>{triage.total} lead{triage.total === 1 ? '' : 's'} need{triage.total === 1 ? 's' : ''} a follow-up now</h3>
             <p>
               {[
                 triage.hot ? `${triage.hot} hot — follow up immediately` : null,
                 triage.warm ? `${triage.warm} warm — send relevant information` : null,
                 triage.cold ? `${triage.cold} cold — start a nurture sequence` : null,
-              ].filter(Boolean).join(' · ')}
+              ].filter(Boolean).join(', ')}
             </p>
             <div className="flex gap-[9px] mt-[13px] flex-wrap">
               <button type="button" className="nx-btn sm primary" onClick={() => { setSpecial(null); setTab(counts.overdue ? 'overdue' : 'today'); setOwner('all'); setChannel('all'); setQuery(''); queueRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}>
-                Start with hot leads →
+                Start with hot leads
               </button>
               {counts.awaitingApproval > 0 && (
                 <button type="button" className="nx-btn sm" onClick={() => setApprovalOnly(true)}>
@@ -317,7 +317,7 @@ export default function FollowUpsView({
       </section>
 
       <p className="text-[12px] text-ink-3 mt-4">
-        Follow-ups are scheduled Mon–Sat, 9 AM–7 PM. No reply → next attempt (hot 1 day, warm 3 days, cold 7 days), up to 3 attempts, then nurture.
+        Follow-ups are scheduled Mon–Sat, 9 AM–7 PM. No reply means the next attempt (hot 1 day, warm 3 days, cold 7 days), up to 3 attempts, then nurture.
       </p>
 
       <FollowUpModals modal={modal} leads={leads} onClose={() => setModal(null)} onNotify={onNotify} onUpdateLead={onUpdateLead} setModal={setModal} />

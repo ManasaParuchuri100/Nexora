@@ -159,7 +159,7 @@ export function ChannelsSection({ onNotify }: { onNotify?: Notify }) {
           <div key={c.name} className="nx-row">
             <div className="flex-1 min-w-0">
               <strong>{c.name}</strong>
-              <p>{c.handle}{c.status === 'Connected' ? ` · owner ${c.owner} · synced ${c.lastSync}` : ''}</p>
+              <p>{c.handle}{c.status === 'Connected' ? `, owner ${c.owner}, synced ${c.lastSync}` : ''}</p>
             </div>
             <Badge tone={tone(c.status) as any}>{c.status}</Badge>
             <button type="button" className="nx-btn sm" onClick={() => open(c)}>{c.status === 'Connected' ? 'Manage' : 'Connect'}</button>
@@ -228,7 +228,7 @@ export function AutomationSection({ onNotify }: { onNotify?: Notify }) {
     }
     if (editing === 'new') setRules(prev => [...prev, { id: `r-${Date.now()}`, trigger, action, approval, enabled: true, lastFired: 'Never' }]);
     else if (editing) setRules(prev => prev.map(r => (r.id === editing.id ? { ...r, trigger, action, approval } : r)));
-    onNotify?.(editing === 'new' ? 'Rule added' : 'Rule saved', `${trigger} → ${action}.`);
+    onNotify?.(editing === 'new' ? 'Rule added' : 'Rule saved', `${trigger}: ${action}.`);
     setEditing(null);
   };
 
@@ -242,7 +242,7 @@ export function AutomationSection({ onNotify }: { onNotify?: Notify }) {
             <Toggle on={r.enabled} label={`${r.trigger}, ${r.action}`} onChange={v => setRules(prev => prev.map(x => (x.id === r.id ? { ...x, enabled: v } : x)))} />
             <div className={`flex-1 min-w-0 ${r.enabled ? '' : 'opacity-60'}`}>
               <strong>When {r.trigger.charAt(0).toLowerCase() + r.trigger.slice(1)}, {r.action.charAt(0).toLowerCase() + r.action.slice(1)}</strong>
-              <p>{r.approval ? 'Asks for approval first' : 'Runs automatically'} · last run {r.lastFired}</p>
+              <p>{r.approval ? 'Asks for approval first' : 'Runs automatically'}, last run {r.lastFired}</p>
             </div>
             <button type="button" className="nx-btn sm" onClick={() => open(r)}>Edit</button>
           </div>
@@ -356,7 +356,7 @@ export function BillingSection({ onNotify }: { onNotify?: Notify }) {
       <div className="border-t border-line">
         {INVOICES.map(inv => (
           <div key={inv.id} className="nx-row">
-            <div className="flex-1"><strong>{inv.label}</strong><p>{inr(plan.price)} · issued {inv.date}</p></div>
+            <div className="flex-1"><strong>{inv.label}</strong><p>{inr(plan.price)}, issued {inv.date}</p></div>
             <button type="button" className="nx-btn sm" onClick={() => download(inv)}>Download</button>
           </div>
         ))}
@@ -386,7 +386,7 @@ export function BillingSection({ onNotify }: { onNotify?: Notify }) {
                   className={`nx-option text-left flex! justify-between! items-center! ${pick === p.id ? 'active' : ''} ${tooSmall ? 'opacity-50' : ''}`}
                   onClick={() => setPick(p.id)}>
                   <span><strong className="block text-[14px]">{p.name}{p.id === planId ? ' (current)' : ''}</strong>
-                    <span className="text-[12px] text-ink-3 font-normal">{p.convs.toLocaleString('en-IN')} conversations · {p.replies.toLocaleString('en-IN')} AI replies · {p.seats} seats{tooSmall ? ` · you have ${team.length} members` : ''}</span></span>
+                    <span className="text-[12px] text-ink-3 font-normal">{p.convs.toLocaleString('en-IN')} conversations, {p.replies.toLocaleString('en-IN')} AI replies, {p.seats} seats{tooSmall ? `, you have ${team.length} members` : ''}</span></span>
                   <strong className="text-[14px]">{inr(p.price)}</strong>
                 </button>
               );
@@ -457,13 +457,13 @@ export function NotificationsSection({ onNotify }: { onNotify?: Notify }) {
 
       <div className="nx-callout block! mt-4">
         <div className="flex items-center justify-between">
-          <div><strong className="text-ink text-[13px] block">Quiet hours</strong><span className="text-[12px] text-ink-3">Hold email and WhatsApp alerts during these hours. In-app alerts still appear.</span></div>
-          <Toggle on={prefs.quiet} label="Quiet hours" onChange={v => { setPrefs(p => ({ ...p, quiet: v })); onNotify?.(v ? 'Quiet hours on' : 'Quiet hours off', v ? `Alerts held from ${prefs.from} to ${prefs.to}.` : 'Alerts are sent at any time.'); }} />
+          <div><strong className="text-ink text-[13px] block">Off hours</strong><span className="text-[12px] text-ink-3">Hold email and WhatsApp alerts during these hours. In-app alerts still appear.</span></div>
+          <Toggle on={prefs.quiet} label="Off hours" onChange={v => { setPrefs(p => ({ ...p, quiet: v })); onNotify?.(v ? 'Off hours on' : 'Off hours off', v ? `Alerts held from ${prefs.from} to ${prefs.to}.` : 'Alerts are sent at any time.'); }} />
         </div>
         {prefs.quiet && (
           <div className="flex items-center gap-2 mt-3 text-[13px]">
-            From <input type="time" value={prefs.from} onChange={e => setPrefs(p => ({ ...p, from: e.target.value }))} aria-label="Quiet hours start" className="w-[130px]" />
-            to <input type="time" value={prefs.to} onChange={e => setPrefs(p => ({ ...p, to: e.target.value }))} aria-label="Quiet hours end" className="w-[130px]" />
+            From <input type="time" value={prefs.from} onChange={e => setPrefs(p => ({ ...p, from: e.target.value }))} aria-label="Off hours start" className="w-[130px]" />
+            to <input type="time" value={prefs.to} onChange={e => setPrefs(p => ({ ...p, to: e.target.value }))} aria-label="Off hours end" className="w-[130px]" />
           </div>
         )}
       </div>

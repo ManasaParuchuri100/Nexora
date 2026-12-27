@@ -161,14 +161,14 @@ export function nextAttemptDate(temperature: Temperature = 'WARM', from = new Da
   return daysFromNowAt(CADENCE_DAYS[temperature] ?? 3, 10, from);
 }
 
-/** Human-friendly due label, e.g. "2 days overdue", "Today · 2:00 PM", "Tomorrow · 10:00 AM". */
+/** Human-friendly due label, e.g. "2 days overdue", "Today, 2:00 PM", "Tomorrow, 10:00 AM". */
 export function formatDue(task: FollowUp, now = new Date()): string {
   const due = new Date(task.dueAt);
   const time = due.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
   if (task.completedAt) {
     const done = new Date(task.completedAt);
     return sameDay(done, now)
-      ? `Completed today · ${done.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}`
+      ? `Completed today, ${done.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}`
       : `Completed ${done.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`;
   }
   const diff = due.getTime() - now.getTime();
@@ -180,12 +180,12 @@ export function formatDue(task: FollowUp, now = new Date()): string {
     const days = Math.floor(hours / 24);
     return `${days} day${days === 1 ? '' : 's'} overdue`;
   }
-  if (sameDay(due, now)) return `Today · ${time}`;
+  if (sameDay(due, now)) return `Today, ${time}`;
   const tomorrow = new Date(now.getTime() + DAY);
-  if (sameDay(due, tomorrow)) return `Tomorrow · ${time}`;
+  if (sameDay(due, tomorrow)) return `Tomorrow, ${time}`;
   const days = Math.ceil(diff / DAY);
-  if (days < 7) return `${due.toLocaleDateString('en-US', { weekday: 'long' })} · ${time}`;
-  return `${due.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} · ${time}`;
+  if (days < 7) return `${due.toLocaleDateString('en-US', { weekday: 'long' })}, ${time}`;
+  return `${due.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}, ${time}`;
 }
 
 /* --------------------------------------------------------------------------
@@ -212,7 +212,7 @@ export function isPausedByHandoff(task: FollowUp, leadHandlingMode?: 'AI' | 'HUM
 }
 
 /* --------------------------------------------------------------------------
-   Seeds — realistic tasks relative to "now", tied to real seed lead ids
+   Seeds — sample tasks relative to "now", tied to seed lead ids
    -------------------------------------------------------------------------- */
 
 export function createSeedFollowUps(): FollowUp[] {
@@ -517,13 +517,13 @@ export function planNextStep(
   if (outcome === 'sent' || outcome === 'no_response') {
     if (task.purpose === 'nurture' || task.purpose === 'reactivation' || attempt >= max) {
       const dueAt = daysFromNowAt(NURTURE_DAYS, 10, now);
-      return { kind: 'nurture', dueAt, label: `Move to nurture · check back ${dueAt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}` };
+      return { kind: 'nurture', dueAt, label: `Move to nurture, check back ${dueAt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}` };
     }
     const dueAt = nextAttemptDate(temperature, now);
     return {
       kind: 'attempt',
       dueAt,
-      label: `Attempt ${attempt + 1} of ${max} · ${dueAt.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}, 10:00 AM`,
+      label: `Attempt ${attempt + 1} of ${max}, ${dueAt.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}, 10:00 AM`,
     };
   }
   if (outcome === 'meeting_booked') {

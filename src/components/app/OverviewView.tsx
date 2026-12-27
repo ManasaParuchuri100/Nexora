@@ -5,9 +5,7 @@ import {
   Clock, 
   Trophy, 
   AlertTriangle, 
-  Sparkles, 
   Calendar as CalendarIcon, 
-  ArrowRight, 
   X, 
   Phone, 
   Globe, 
@@ -21,7 +19,7 @@ import {
   Megaphone,
   UserX,
   Target,
-  TrendingUp,
+  TrendingUp
 } from 'lucide-react';
 import { StatMetric, Lead, Campaign, TrendingTopic, NavCategory, SubCategory } from '../../types';
 import { useInboxCounts, getTopPricingConversation } from '../../data/conversations';
@@ -43,6 +41,7 @@ import {
   BRAND_COLORS,
   ChannelBrand
 } from '../ui';
+import { AiIcon } from '../ui/AiIcon';
 
 interface OverviewViewProps {
   metrics: StatMetric[];
@@ -98,11 +97,11 @@ function getDayGroup(timestamp: number): string {
   return d.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short' });
 }
 
-const JOURNEY: Array<{ title: string; body: string; cta: string; icon: React.ComponentType<{ className?: string }>; go: [NavCategory, SubCategory] }> = [
-  { title: 'Find customers', body: 'Review recommended companies, approve personalised outreach and engage decision-makers.', cta: 'Review prospects', icon: Target, go: ['prospecting', 'default'] },
-  { title: 'Engage & qualify', body: 'Respond to enquiries and interested replies. Confirm requirements and schedule follow-ups.', cta: 'Open Inbox', icon: MessageSquare, go: ['inbox', 'inbox'] },
-  { title: 'Win & measure', body: 'Manage deals, record won contracts and track recurring revenue.', cta: 'View leads', icon: Sparkles, go: ['leads', 'all-leads'] },
-  { title: 'Market intelligence', body: 'Research competitors, improve SEO and AI visibility, and act on growth recommendations.', cta: 'Review growth plan', icon: TrendingUp, go: ['market', 'recommendations'] },
+const JOURNEY: Array<{ title: string; body: string; cta: string; go: [NavCategory, SubCategory] }> = [
+  { title: 'Find customers', body: 'Review recommended companies, approve personalised outreach and engage decision-makers.', cta: 'Review prospects', go: ['prospecting', 'default'] },
+  { title: 'Engage & qualify', body: 'Respond to enquiries and interested replies. Confirm requirements and schedule follow-ups.', cta: 'Open Inbox', go: ['inbox', 'inbox'] },
+  { title: 'Win & measure', body: 'Manage deals, record won contracts and track recurring revenue.', cta: 'View leads', go: ['leads', 'all-leads'] },
+  { title: 'Market intelligence', body: 'Research competitors, improve SEO and AI visibility, and act on growth recommendations.', cta: 'Review growth plan', go: ['market', 'recommendations'] },
 ];
 
 export default function OverviewView({
@@ -159,7 +158,7 @@ export default function OverviewView({
         timestamp: now - 3 * 60 * 1000,
         icon: UserCheck,
         iconBg: 'bg-ok-soft text-ok',
-        description: 'New WhatsApp lead · Rahul Sharma',
+        description: 'New WhatsApp lead, Rahul Sharma',
         relativeTime: '3m ago',
         score: 92,
         category: 'leads',
@@ -168,9 +167,9 @@ export default function OverviewView({
       {
         id: 'act-2',
         timestamp: now - 18 * 60 * 1000,
-        icon: Sparkles,
+        icon: AiIcon,
         iconBg: 'bg-brand-soft text-brand',
-        description: 'Qualified as Hot · Aster Labs',
+        description: 'Qualified as Hot, Aster Labs',
         relativeTime: '18m ago',
         score: 92,
         category: 'leads',
@@ -181,7 +180,7 @@ export default function OverviewView({
         timestamp: now - 42 * 60 * 1000,
         icon: MessageSquare,
         iconBg: 'bg-warn-soft text-warn',
-        description: 'Handoff requested · John Carter · Instagram',
+        description: 'Handoff requested, John Carter, Instagram',
         relativeTime: '42m ago',
         category: 'inbox',
         subCategory: 'inbox'
@@ -191,7 +190,7 @@ export default function OverviewView({
         timestamp: now - 3 * 3600 * 1000,
         icon: CalendarIcon,
         iconBg: 'bg-info-soft text-info',
-        description: 'Demo call scheduled · Marcus Vance',
+        description: 'Demo call scheduled, Marcus Vance',
         relativeTime: '3h ago',
         score: 87,
         category: 'leads',
@@ -202,7 +201,7 @@ export default function OverviewView({
         timestamp: now - 22 * 3600 * 1000,
         icon: FileText,
         iconBg: 'bg-brand-soft text-brand',
-        description: 'Proposal Dispatched · Meridian Health · ₹6.5L',
+        description: 'Proposal Dispatched, Meridian Health, ₹6.5L',
         relativeTime: 'Yesterday',
         score: 88,
         category: 'leads',
@@ -213,7 +212,7 @@ export default function OverviewView({
         timestamp: now - 28 * 3600 * 1000,
         icon: MessageSquare,
         iconBg: 'bg-danger-soft text-danger',
-        description: 'Low-intent inquiry disqualified · Inactive profile',
+        description: 'Low-intent inquiry disqualified, Inactive profile',
         relativeTime: 'Yesterday',
         category: 'inbox',
         subCategory: 'inbox'
@@ -223,7 +222,7 @@ export default function OverviewView({
         timestamp: now - 3 * 86400 * 1000,
         icon: Megaphone,
         iconBg: 'bg-brand-soft text-brand',
-        description: 'Multichannel campaign launched · Autumn Studio Push',
+        description: 'Multichannel campaign launched, Autumn Studio Push',
         relativeTime: '3d ago',
         category: 'campaigns',
         subCategory: 'campaign-list'
@@ -233,7 +232,7 @@ export default function OverviewView({
         timestamp: now - 5 * 86400 * 1000,
         icon: CheckCircle2,
         iconBg: 'bg-ok-soft text-ok',
-        description: 'Deal Closed & Won · Apex Architectures (₹4.8L)',
+        description: 'Deal Closed & Won, Apex Architectures (₹4.8L)',
         relativeTime: '5d ago',
         score: 100,
         category: 'leads',
@@ -244,7 +243,7 @@ export default function OverviewView({
         timestamp: now - 8 * 86400 * 1000,
         icon: AlertTriangle,
         iconBg: 'bg-warn-soft text-warn',
-        description: 'Cold lead flagged · Budget below threshold',
+        description: 'Cold lead flagged, Budget below threshold',
         relativeTime: '8d ago',
         score: 35,
         category: 'leads',
@@ -255,7 +254,7 @@ export default function OverviewView({
         timestamp: now - 14 * 86400 * 1000,
         icon: Phone,
         iconBg: 'bg-info-soft text-info',
-        description: 'Discovery Call completed · BlueSky Design Studio',
+        description: 'Discovery Call completed, BlueSky Design Studio',
         relativeTime: '14d ago',
         score: 75,
         category: 'leads',
@@ -264,7 +263,7 @@ export default function OverviewView({
       {
         id: 'act-11',
         timestamp: now - 22 * 86400 * 1000,
-        icon: Sparkles,
+        icon: AiIcon,
         iconBg: 'bg-brand-soft text-brand',
         description: 'Instagram ad campaign generated 24 new qualified leads',
         relativeTime: '22d ago',
@@ -276,7 +275,7 @@ export default function OverviewView({
         timestamp: now - 29 * 86400 * 1000,
         icon: CheckCircle2,
         iconBg: 'bg-ok-soft text-ok',
-        description: 'Contract signed · UrbanLiving Studio ($18,500)',
+        description: 'Contract signed, UrbanLiving Studio ($18,500)',
         relativeTime: '29d ago',
         score: 95,
         category: 'leads',
@@ -414,7 +413,7 @@ export default function OverviewView({
       id: 'needs-you-row-1',
       show: inboxCounts.needsYou > 0,
       title: `${inboxCounts.needsYou} conversation${inboxCounts.needsYou === 1 ? '' : 's'} need${inboxCounts.needsYou === 1 ? 's' : ''} you`,
-      detail: `${inboxCounts.waitingForHuman} waiting for a person · longest wait ${inboxCounts.oldestWaitingMinutes >= 60 ? `${Math.floor(inboxCounts.oldestWaitingMinutes / 60)} h` : `${inboxCounts.oldestWaitingMinutes}m`}`,
+      detail: `${inboxCounts.waitingForHuman} waiting for a person, longest wait ${inboxCounts.oldestWaitingMinutes >= 60 ? `${Math.floor(inboxCounts.oldestWaitingMinutes / 60)} h` : `${inboxCounts.oldestWaitingMinutes}m`}`,
       icon: Clock,
       iconBg: 'bg-danger-soft text-danger',
       onClick: () => onNavigate('inbox', 'inbox')
@@ -550,7 +549,6 @@ export default function OverviewView({
 
       {/* Page header */}
       <PageHeader
-        eyebrow="Workspace / Overview"
         title={`${getGreeting()}.`}
         subtitle="A clear view of what needs attention and what is driving growth."
         actions={
@@ -580,7 +578,7 @@ export default function OverviewView({
                 <p>{desc as string}</p>
               </div>
               <button type="button" className={`nx-btn sm ${primary ? 'primary' : ''}`} onClick={go as () => void}>
-                {cta as string} →
+                {cta as string}
               </button>
             </div>
           ))}
@@ -595,21 +593,15 @@ export default function OverviewView({
                 <h2 className="m-0 text-[26px] leading-[1.2] font-semibold tracking-[-0.02em] !text-white" style={{ color: "#fff" }}>Find customers. Engage every lead. Grow your business.</h2>
                 <p className="m-0 mt-2 text-[14px] text-white/75">AI agents connect customer acquisition, lead engagement, campaigns and market intelligence in one marketing OS.</p>
               </div>
-              <span className="text-[12px] text-white/80 border border-white/25 rounded-[8px] px-3 py-1.5">Demo workspace</span>
             </div>
-            <div className="grid gap-[14px] sm:grid-cols-2 lg:grid-cols-4">
-              {JOURNEY.map(j => {
-                const Icon = j.icon;
-                return (
-                  <button key={j.title} type="button" onClick={() => onNavigate(j.go[0], j.go[1])}
-                    className="nx-panel p-5 text-left flex flex-col min-h-[190px] hover:border-line-strong transition-colors cursor-pointer">
-                    <span className="w-9 h-9 rounded-[9px] bg-brand-soft text-brand grid place-items-center"><Icon className="w-[18px] h-[18px]" /></span>
-                    <span className="text-[16px] font-semibold text-ink mt-4">{j.title}</span>
-                    <span className="text-[13px] text-ink-2 leading-[1.55] mt-1.5">{j.body}</span>
-                    <span className="mt-auto pt-4 text-[13px] font-semibold text-brand">{j.cta} →</span>
-                  </button>
-                );
-              })}
+            <div className="grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-4 px-1 pt-2">
+              {JOURNEY.map(j => (
+                <div key={j.title} className="flex flex-col items-start">
+                  <h3 className="m-0 text-[16px] font-semibold text-ink">{j.title}</h3>
+                  <p className="m-0 mt-1.5 text-[13px] text-ink-2 leading-[1.55]">{j.body}</p>
+                  <button type="button" onClick={() => onNavigate(j.go[0], j.go[1])} className="nx-link mt-3 p-0 min-h-0! bg-transparent! border-0! text-[13px] font-semibold text-brand cursor-pointer">{j.cta}</button>
+                </div>
+              ))}
             </div>
           </section>
 
@@ -639,7 +631,7 @@ export default function OverviewView({
                         className={`nx-btn sm ${i === 0 ? 'primary' : ''}`}
                         onClick={row.onClick}
                       >
-                        {rowActionLabels[Number(row.id.slice(-1)) - 1] || 'Review'} →
+                        {rowActionLabels[Number(row.id.slice(-1)) - 1] || 'Review'}
                       </button>
                     </div>
                   );
@@ -659,9 +651,9 @@ export default function OverviewView({
           {/* Recommendation */}
           {isSuggestionVisible && topPricing && (
             <div className="nx-insight">
-              <div className="nx-spark"><Sparkles className="w-[18px] h-[18px]" /></div>
+              <div className="nx-spark"><AiIcon className="w-[18px] h-[18px]" /></div>
               <div className="flex-1 min-w-0">
-                <span className="eyebrow">{BRAND_NAME} recommends · Needs approval</span>
+                <span className="eyebrow">{BRAND_NAME} recommends, Needs approval</span>
                 <h3>
                   {topPricing.company} asked about pricing and wants to start in {topPricing.qualification?.timeline || '30 days'}
                 </h3>
@@ -677,7 +669,7 @@ export default function OverviewView({
                       if (match) onSelectLead(match);
                     }}
                   >
-                    Review lead →
+                    Review lead
                   </button>
                   <button type="button" className="nx-btn sm" onClick={() => onNavigate('inbox', 'asked-pricing')}>
                     Open conversation
@@ -687,7 +679,7 @@ export default function OverviewView({
                   </button>
                 </div>
               </div>
-              <span className="hidden sm:inline text-[13px] font-semibold text-brand whitespace-nowrap">High intent · 92</span>
+              <span className="hidden sm:inline text-[13px] font-semibold text-brand whitespace-nowrap">High intent, 92</span>
             </div>
           )}
 
@@ -809,7 +801,7 @@ export default function OverviewView({
                 ))}
               </div>
               <div className="mt-auto pt-4 border-t border-line mt-4">
-                <button type="button" className="nx-link" onClick={() => setShowSourceInfo(true)}>Source versus capture method →</button>
+                <button type="button" className="nx-link" onClick={() => setShowSourceInfo(true)}>Source versus capture method</button>
               </div>
             </section>
           </div>
@@ -845,10 +837,10 @@ export default function OverviewView({
                         </div>
                         <div className="flex-1 min-w-0">
                           <button type="button" className="nx-inline-link text-[14px]" onClick={() => onSelectLead(l)}>
-                            {l.name} · {l.company}
+                            {l.name}, {l.company}
                           </button>
                           {customCallTitle(call) && <p className="text-ink! font-semibold">{customCallTitle(call)}</p>}
-                          <p>{formatDue(call, callNow)} · Host: {call.owner}</p>
+                          <p>{formatDue(call, callNow)}, Host: {call.owner}</p>
                           <div className="mt-1.5"><CallChip task={call} onNotify={onNotify} /></div>
                         </div>
                       </div>
@@ -857,7 +849,7 @@ export default function OverviewView({
                 </div>
               )}
               <button type="button" className="nx-link mt-1 text-[13px]" onClick={() => onNavigate('leads', 'follow-ups')}>
-                Open follow-ups →
+                Open follow-ups
               </button>
             </section>
 
@@ -873,19 +865,19 @@ export default function OverviewView({
                   <span className="eyebrow">Lead recovery</span>
                   <h3>Reconnect with dormant leads</h3>
                   <p>{Math.max(3, Math.round(stats.newLeads / 2))} previous enquiries may be ready for a follow-up.</p>
-                  <button type="button" className="nx-link" onClick={() => onNavigate('leads', 'follow-ups')}>Review opportunity →</button>
+                  <button type="button" className="nx-link" onClick={() => onNavigate('leads', 'follow-ups')}>Review opportunity</button>
                 </div>
                 <div className="nx-actioncard">
                   <span className="eyebrow">Pricing</span>
                   <h3>Answer pricing questions</h3>
                   <p>{inboxCounts.askedForPricing} lead{inboxCounts.askedForPricing === 1 ? '' : 's'} asked about pricing and are waiting for a quote.</p>
-                  <button type="button" className="nx-link" onClick={() => onNavigate('inbox', 'asked-pricing')}>Open conversations →</button>
+                  <button type="button" className="nx-link" onClick={() => onNavigate('inbox', 'asked-pricing')}>Open conversations</button>
                 </div>
                 <div className="nx-actioncard">
                   <span className="eyebrow">Campaigns</span>
                   <h3>Plan your next campaign</h3>
                   <p>Turn this week's qualified demand into a re-engagement campaign.</p>
-                  <button type="button" className="nx-link" onClick={() => onNavigate('campaigns', 'campaign-list')}>Open campaigns →</button>
+                  <button type="button" className="nx-link" onClick={() => onNavigate('campaigns', 'campaign-list')}>Open campaigns</button>
                 </div>
               </div>
             </section>

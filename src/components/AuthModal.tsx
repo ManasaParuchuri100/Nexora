@@ -3,19 +3,18 @@ import {
   X, 
   Lock, 
   Mail, 
-  ArrowRight, 
   Check, 
   Eye, 
   EyeOff, 
-  Sparkles, 
   Building, 
   User, 
   Shield, 
   AlertCircle, 
   ArrowLeft, 
   CheckCircle2, 
-  Loader2 
+  Loader2
 } from 'lucide-react';
+import { AiIcon } from './ui/AiIcon';
 
 export interface UserSession {
   name: string;
@@ -358,7 +357,7 @@ export default function AuthModal({
             <div className="mb-5 p-3.5 bg-brand-soft border border-line-strong/30 rounded-[8px] shadow-sm">
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center space-x-1.5 text-ok  text-[12px] font-semibold">
-                  <Sparkles className="w-3.5 h-3.5" />
+                  <AiIcon className="w-3.5 h-3.5" />
                   <span className="uppercase tracking-wider">Instant Demo Access</span>
                 </div>
                 <span className="text-[11px] text-ink-2 ">No password required</span>
@@ -381,7 +380,6 @@ export default function AuthModal({
                 ) : (
                   <>
                     <span>⚡ 1-Click Demo Login (Acme Studio)</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
                   </>
                 )}
               </button>
@@ -506,7 +504,6 @@ export default function AuthModal({
                 ) : (
                   <>
                     <span>Log In to Workspace</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
                   </>
                 )}
               </button>
@@ -614,7 +611,6 @@ export default function AuthModal({
                   ) : (
                     <>
                       <span>Start 14-Day Free Trial</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
                     </>
                   )}
                 </button>
@@ -627,7 +623,7 @@ export default function AuthModal({
         <div className="mt-6 pt-4 border-t border-line-subtle flex flex-col sm:flex-row items-center justify-between gap-2 text-[12px]  text-ink-3">
           <div className="flex items-center space-x-1.5">
             <Shield className="w-3 h-3 text-ink-2" />
-            <span>256-bit encrypted · SOC-2 compliant</span>
+            <span>256-bit encrypted, SOC-2 compliant</span>
           </div>
 
           <div>

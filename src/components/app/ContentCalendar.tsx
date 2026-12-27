@@ -127,7 +127,7 @@ export default function ContentCalendar({
         }}
         onDragEnd={() => { setDragId(null); setOverKey(null); }}
         onClick={() => setOpenPost(e.post)}
-        title={`${timeLabel(e.at)} · ${e.post.title}${movable ? ' (drag to reschedule)' : ''}`}
+        title={`${timeLabel(e.at)}, ${e.post.title}${movable ? ' (drag to reschedule)' : ''}`}
         aria-label={`${e.post.title}, ${formatPostTime(e.at)}, ${e.post.status}`}
         className={`w-full text-left rounded-[6px]! border px-1.5 py-1 min-h-0! text-[12px] leading-tight ${tone} ${
           movable ? 'cursor-grab active:cursor-grabbing' : 'cursor-pointer opacity-80'
@@ -135,7 +135,7 @@ export default function ContentCalendar({
       >
         <span className="font-bold tabular-nums">{timeLabel(e.at)}</span>
         <span className={`block ${roomy ? 'whitespace-normal' : 'truncate'}`}>{e.post.title}</span>
-        {roomy && <span className="block text-[11px] opacity-80 truncate">{e.post.platforms.join(' · ')}</span>}
+        {roomy && <span className="block text-[11px] opacity-80 truncate">{e.post.platforms.join(', ')}</span>}
       </button>
     );
   };
@@ -250,7 +250,7 @@ export default function ContentCalendar({
           <div className="grid gap-1.5">
             {posts.filter(p => !postDate(p)).map(p => (
               <button key={p.id} type="button" onClick={() => setOpenPost(p)} className="text-left rounded-[8px]! border border-line px-3 py-2 min-h-0! hover:bg-surface-hover text-[13px] text-ink">
-                {p.title} <span className="text-ink-3">· {p.scheduledTime}</span>
+                {p.title} <span className="text-ink-3">{p.scheduledTime}</span>
               </button>
             ))}
           </div>
@@ -332,7 +332,7 @@ function PostDialog({
   return (
     <NxModal
       title={post.title}
-      subtitle={<span className="inline-flex items-center gap-2">{post.platforms.join(' · ')} <StatusBadge status={post.status} /></span>}
+      subtitle={<span className="inline-flex items-center gap-2">{post.platforms.join(', ')} <StatusBadge status={post.status} /></span>}
       onClose={onClose}
       width={540}
       footer={

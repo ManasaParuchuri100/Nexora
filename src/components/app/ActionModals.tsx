@@ -3,7 +3,6 @@ import {
   X, 
   Check, 
   Megaphone, 
-  Sparkles, 
   UserPlus, 
   Calendar, 
   CheckCircle2,
@@ -91,7 +90,7 @@ export default function ActionModals({
       source: leadSource,
       status: 'New',
       value: leadValue.trim(),
-      lastActivity: 'Just added · Manual entry',
+      lastActivity: 'Just added, Manual entry',
       score: 0
     };
 
@@ -489,7 +488,6 @@ export default function ActionModals({
                     >
                       Select All
                     </button>
-                    <span className="text-ink-3">·</span>
                     <button
                       type="button"
                       onClick={() => setSchedulePlatforms([])}
@@ -605,7 +603,7 @@ export default function ActionModals({
             <div className="flex items-start justify-between">
               <div>
                 <span className="text-[12px] font-semibold uppercase tracking-wider text-teal-600 dark:text-teal-400 block mb-1">
-                  LEAD PROFILE · SCORE {selectedLead.score}/100
+                  LEAD PROFILE, SCORE {selectedLead.score}/100
                 </span>
                 <h3 className={`text-2xl sm:text-3xl font-bold tracking-tight ${
                   isLight ? 'text-slate-900' : 'text-ink'

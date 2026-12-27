@@ -41,7 +41,7 @@ const EXEC_GROUPS: Array<{ key: keyof CampaignBlueprint['execution']; label: str
   { key: 'optimization', label: 'Optimization' },
 ];
 
-const fmtDate = (s: string) => s.replace(/&rarr;/g, '→');
+const fmtDate = (s: string) => s.replace(/&rarr;/g, 'to');
 
 function KV({ k, children }: { k: string; children: React.ReactNode }) {
   return (
@@ -127,7 +127,6 @@ export default function CampaignBlueprintView({
     <div className="w-full animate-fadeIn">
       <PageHeader
         compact
-        eyebrow="Campaigns / Plan"
         title={<>{blueprint.campaignName}{campaign && <span className="ml-3 align-middle"><StatusBadge status={campaign.status} /></span>}</>}
         subtitle={`Plan generated ${blueprint.createdAt} from your goals, audience, budget and timeline.`}
         actions={
@@ -148,8 +147,8 @@ export default function CampaignBlueprintView({
           { l: 'Objective', v: o.objective },
           { l: 'Budget', v: `${o.budget.replace('Total: ', '').replace('Daily: ', '')}${o.budget.startsWith('Daily') ? ' per day' : ''}` },
           { l: 'Channels', v: `${o.primaryChannels.length}` },
-          { l: 'Phases', v: `${blueprint.roadmap.length} · ${execTotal} tasks` },
-          { l: 'Content', v: `${linkedAssets.length} linked · ${linkedAssets.filter(a => a.status === 'Scheduled' || a.status === 'Published').length} scheduled` },
+          { l: 'Phases', v: `${blueprint.roadmap.length}, ${execTotal} tasks` },
+          { l: 'Content', v: `${linkedAssets.length} linked, ${linkedAssets.filter(a => a.status === 'Scheduled' || a.status === 'Published').length} scheduled` },
           { l: 'Ad platforms', v: 'Not connected' },
         ].map(m => (
           <div key={m.l} className="min-w-0">
@@ -208,10 +207,9 @@ export default function CampaignBlueprintView({
                   <button type="button" onClick={() => setOpenPhase(open ? null : p.id)}
                     aria-expanded={open}
                     className="w-full flex items-center gap-3 py-[14px] bg-transparent border-0 cursor-pointer text-left min-h-0!">
-                    <span className="nx-alerticon muted">{i + 1}</span>
                     <span className="flex-1 min-w-0">
                       <strong className="block text-[14px] text-ink capitalize">{p.name.toLowerCase()}</strong>
-                      <span className="block text-[12px] text-ink-3">{p.suggestedTimeline} · {p.responsible}</span>
+                      <span className="block text-[12px] text-ink-3">{p.suggestedTimeline}, {p.responsible}</span>
                     </span>
                     <span className="text-ink-3 text-[13px]">{open ? '−' : '+'}</span>
                   </button>
@@ -234,7 +232,7 @@ export default function CampaignBlueprintView({
           <section className="nx-panel nx-pad">
             <div className="nx-sectionhead">
               <div><h2>Content in your library</h2><p>Drafts linked to this campaign.</p></div>
-              <button type="button" className="nx-btn sm" onClick={() => onNavigateToModule?.('content', 'create')}>Create content →</button>
+              <button type="button" className="nx-btn sm" onClick={() => onNavigateToModule?.('content', 'create')}>Create content</button>
             </div>
             {linkedAssets.length === 0 ? (
               <p className="text-[13px] text-ink-3 m-0">Nothing linked yet. Choose this campaign when you create content and it will appear here.</p>
@@ -244,7 +242,7 @@ export default function CampaignBlueprintView({
                   <div key={a.id} className="nx-row">
                     <div className="flex-1 min-w-0">
                       <strong>{a.title}</strong>
-                      <p>{a.type} · {a.platform} · {a.createdAt}</p>
+                      <p>{a.type}, {a.platform}, {a.createdAt}</p>
                     </div>
                     {a.status && <StatusBadge status={a.status} />}
                   </div>
@@ -254,7 +252,7 @@ export default function CampaignBlueprintView({
           </section>
           <section className="nx-panel nx-pad">
             <div className="nx-sectionhead"><div><h2>Content plan</h2><p>What to publish, where and when.</p></div>
-              <button type="button" className="nx-btn sm" onClick={() => onNavigateToModule?.('creative-lab', 'create')}>Create content →</button></div>
+              <button type="button" className="nx-btn sm" onClick={() => onNavigateToModule?.('creative-lab', 'create')}>Create content</button></div>
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead><tr><th>Content</th><th>Platform</th><th>Purpose</th><th>Timing</th><th>CTA</th></tr></thead>
@@ -322,7 +320,7 @@ export default function CampaignBlueprintView({
                       <strong>{st.title}</strong>
                       <p>{st.description}</p>
                     </div>
-                    <span className="nx-inline-link">Open →</span>
+                    <span className="nx-inline-link">Open</span>
                   </button>
                 ))}
               </div>
@@ -347,7 +345,7 @@ export default function CampaignBlueprintView({
           <Panel title="Automation opportunities" sub="Nexora can run these for you.">
             <Bullets items={blueprint.leadStrategy.automationOpportunities} />
             <div className="nx-split" />
-            <button type="button" className="nx-btn sm" onClick={() => onNavigateToModule?.('leads', 'lead-automation')}>Set up automation →</button>
+            <button type="button" className="nx-btn sm" onClick={() => onNavigateToModule?.('leads', 'lead-automation')}>Set up automation</button>
           </Panel>
         </div>
       )}

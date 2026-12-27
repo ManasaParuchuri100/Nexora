@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Sparkles, ChevronDown, ChevronUp, RotateCcw } from 'lucide-react';
+import { ChevronDown, ChevronUp, RotateCcw } from 'lucide-react';
 import { CategoryType } from './CategoryNav';
+import { AiIcon } from '../../ui/AiIcon';
 
 export interface StructuredFormsState {
   emailForm: {
@@ -297,7 +298,7 @@ export default function StructuredBriefForms({
                           emailForm: { ...emailForm, senderPersona: e.target.value }
                         })
                       }
-                      placeholder="e.g. Julian Vance · Atelier Director"
+                      placeholder="e.g. Julian Vance, Atelier Director"
                       className={`w-full text-xs px-2.5 py-1.5 rounded-[8px] border focus:outline-none ${
                         'bg-surface border-line text-ink'
                       }`}
@@ -452,7 +453,7 @@ export default function StructuredBriefForms({
                   socialForm: { ...socialForm, keyTakeaways: e.target.value }
                 })
               }
-              placeholder="1. Red notification badges hijack executive dopamine.\n2. Hairline layouts recover 40% working memory.\n3. Subtract the noise. Multiply the depth."
+              placeholder="1. Red notification badges hijack executive dopamine.\n2. Hairline layouts keep attention on the work.\n3. Subtract the noise. Multiply the depth."
               className={`w-full text-xs p-3 rounded-[8px] border focus:outline-none resize-none leading-relaxed transition-colors ${
                 'bg-surface-raised border-line text-ink focus:border-line-strong'
               }`}
@@ -649,7 +650,7 @@ export default function StructuredBriefForms({
                   headlineForm: { ...headlineForm, coreTransformation: e.target.value }
                 })
               }
-              placeholder="Replaces chaotic, badge-heavy CRM clutter with serene, hairline precision and quiet focus."
+              placeholder="Replaces chaotic, badge-heavy CRM clutter with serene, hairline precision and calm focus."
               className={`w-full text-xs p-3 rounded-[8px] border focus:outline-none resize-none leading-relaxed transition-colors ${
                 'bg-surface-raised border-line text-ink focus:border-line-strong'
               }`}
@@ -795,7 +796,7 @@ export default function StructuredBriefForms({
                   'bg-surface-raised border-line text-ink focus:border-line-strong'
                 }`}
               >
-                <option value="Quiet, Measured & Articulate">Quiet, Measured & Articulate</option>
+                <option value="Calm, Measured & Articulate">Calm, Measured & Articulate</option>
                 <option value="Bold, Direct & Urgent">Bold, Direct & Urgent</option>
                 <option value="Documentary Narrator (Cinematic)">Documentary Narrator (Cinematic)</option>
                 <option value="Conversational Founder Walkthrough">Conversational Founder Walkthrough</option>
@@ -1039,7 +1040,7 @@ export default function StructuredBriefForms({
                   thoughtLeadershipForm: { ...thoughtLeadershipForm, coreThesis: e.target.value }
                 })
               }
-              placeholder="Productivity tools should behave like quiet architecture, not carnival barkers."
+              placeholder="Productivity tools should behave like calm architecture, not carnival barkers."
               className={`w-full text-xs p-3 rounded-[8px] border focus:outline-none resize-none leading-relaxed transition-colors ${
                 'bg-surface-raised border-line text-ink focus:border-line-strong'
               }`}
@@ -1145,7 +1146,7 @@ export default function StructuredBriefForms({
                           thoughtLeadershipForm: { ...thoughtLeadershipForm, authorBio: e.target.value }
                         })
                       }
-                      placeholder="e.g. Evelyn Vance · Principal Partner"
+                      placeholder="e.g. Evelyn Vance, Principal Partner"
                       className={`w-full text-xs px-2.5 py-1.5 rounded-[8px] border focus:outline-none ${
                         'bg-surface border-line text-ink'
                       }`}
@@ -1320,7 +1321,7 @@ export default function StructuredBriefForms({
                         heroBriefForm: { ...heroBriefForm, colorPalette: e.target.value }
                       })
                     }
-                    placeholder="Deep Forest Obsidian (#071C1A), Soft Sage (#A9BFA5), Warm Parchment (#E8E9D8)"
+                    placeholder="Deep Navy (#070B14), Cyan (#22D3EE), Mist (#F5F7FA)"
                     className={`w-full text-xs px-2.5 py-1.5 rounded-[8px] border focus:outline-none ${
                       'bg-surface border-line text-ink'
                     }`}
@@ -1464,7 +1465,7 @@ export default function StructuredBriefForms({
             </>
           ) : (
             <>
-              <Sparkles className="w-3.5 h-3.5" />
+              <AiIcon className="w-3.5 h-3.5" />
               <span>Generate</span>
             </>
           )}

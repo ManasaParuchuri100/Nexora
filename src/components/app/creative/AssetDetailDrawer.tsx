@@ -34,9 +34,9 @@ export default function AssetDetailDrawer({ asset, copied, onCopy, onClose, onUp
     ['Platform', asset.platform],
     ['Campaign', asset.campaign || 'Not linked'],
     ['Created', asset.createdAt],
-    ['Version', `${asset.version ?? 1}${(asset.versions?.length ?? 0) > 0 ? ` · ${asset.versions!.length} earlier` : ''}`],
+    ['Version', `${asset.version ?? 1}${(asset.versions?.length ?? 0) > 0 ? `, ${asset.versions!.length} earlier` : ''}`],
     ['Length', `${words} words`],
-    ...(asset.scheduledFor ? [['Scheduled', `${asset.scheduledFor.channel} · ${asset.scheduledFor.at}`] as [string, React.ReactNode]] : []),
+    ...(asset.scheduledFor ? [['Scheduled', `${asset.scheduledFor.channel}, ${asset.scheduledFor.at}`] as [string, React.ReactNode]] : []),
   ];
 
   return (
@@ -46,7 +46,7 @@ export default function AssetDetailDrawer({ asset, copied, onCopy, onClose, onUp
         <div className="px-7 pt-6 pb-5 border-b border-line-subtle shrink-0">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
-              <div className="eyebrow">{asset.type} · {asset.platform}</div>
+              <div className="eyebrow">{asset.type}, {asset.platform}</div>
               <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-ink mt-2 mb-0">{asset.title}</h2>
               <div className="flex flex-wrap items-center gap-2 mt-3">
                 <StatusBadge status={status} />

@@ -80,7 +80,7 @@ export function createInitialConversations(): ConversationItem[] {
       stage: 'Qualified',
       score: 92,
       temperature: 'HOT',
-      intelPill: 'Aster Labs · Pune · Hot',
+      intelPill: 'Aster Labs, Pune, Hot',
       whyPoints: ['+ asked for pricing twice', '+ clear budget ₹5-8L', '+ requested live call'],
       qualification: {
         requirement: true,
@@ -137,7 +137,7 @@ export function createInitialConversations(): ConversationItem[] {
       stage: 'Qualified',
       score: 89,
       temperature: 'HOT',
-      intelPill: 'Kavya Interiors · Pricing Inquiry',
+      intelPill: 'Kavya Interiors, Pricing Inquiry',
       whyPoints: ['+ asked for commercial price sheet', '+ multi-store expansion', '+ verified store owner'],
       qualification: {
         requirement: true,
@@ -195,7 +195,7 @@ export function createInitialConversations(): ConversationItem[] {
       stage: 'Proposal',
       score: 95,
       temperature: 'HOT',
-      intelPill: 'Nordic Design · 3d Overdue Follow-up',
+      intelPill: 'Nordic Design, 3d Overdue Follow-up',
       whyPoints: ['+ 3 days overdue on proposal follow-up', '+ enterprise budget €12k', '+ founder reviewed proposal'],
       qualification: {
         requirement: true,
@@ -244,7 +244,7 @@ export function createInitialConversations(): ConversationItem[] {
       stage: 'Engaged',
       score: 87,
       temperature: 'HOT',
-      intelPill: 'Apex Velocity · Ready to Book Demo',
+      intelPill: 'Apex Velocity, Ready to Book Demo',
       whyPoints: ['+ confirmed engineering budget $10k', '+ ready to schedule walkthrough', '+ 18 engineers'],
       qualification: {
         requirement: true,
@@ -301,7 +301,7 @@ export function createInitialConversations(): ConversationItem[] {
       stage: 'Engaged',
       score: 79,
       temperature: 'WARM',
-      intelPill: 'Nura Wellness · 2d Overdue',
+      intelPill: 'Nura Wellness, 2d Overdue',
       whyPoints: ['+ clinical compliance questions', '+ 2 clinics in Bengaluru', '+ timeline Q4 rollout'],
       qualification: {
         requirement: true,
@@ -342,7 +342,7 @@ export function createInitialConversations(): ConversationItem[] {
       stage: 'Qualified',
       score: 94,
       temperature: 'HOT',
-      intelPill: 'Mehta FinTech · AI Automated Qualification',
+      intelPill: 'Mehta FinTech, AI Automated Qualification',
       whyPoints: ['+ verified founder', '+ ₹10L budget stated', '+ automated qualification complete'],
       qualification: {
         requirement: true,
@@ -357,7 +357,7 @@ export function createInitialConversations(): ConversationItem[] {
           id: 'm-v1',
           sender: 'customer',
           senderName: 'Vikram',
-          text: 'Hi, we are building a private wealth advisory and need quiet CRM tools.',
+          text: 'Hi, we are building a private wealth advisory and need calm CRM tools.',
           time: '12:30 PM'
         },
         {
@@ -400,7 +400,7 @@ export function createInitialConversations(): ConversationItem[] {
       stage: 'Engaged',
       score: 84,
       temperature: 'WARM',
-      intelPill: 'Form & Light · Instagram Inquiry',
+      intelPill: 'Form & Light, Instagram Inquiry',
       whyPoints: ['+ architectural studio lead', '+ interested in asset syndication', '+ responsive to AI'],
       qualification: {
         requirement: true,
@@ -415,7 +415,7 @@ export function createInitialConversations(): ConversationItem[] {
           id: 'm-p1',
           sender: 'customer',
           senderName: 'Priya',
-          text: 'Hey! Loved your recent post about quiet aesthetics. How does your studio sync work?',
+          text: 'Hey! Loved your recent post about calm aesthetics. How does your studio sync work?',
           time: '10:05 AM'
         },
         {
@@ -444,7 +444,7 @@ export function createInitialConversations(): ConversationItem[] {
       stage: 'Won',
       score: 98,
       temperature: 'HOT',
-      intelPill: 'Iberia Mobility · Deal Closed',
+      intelPill: 'Iberia Mobility, Deal Closed',
       whyPoints: ['+ annual contract signed', '+ €18,000 ARR', '+ onboarded via European datacenter'],
       qualification: {
         requirement: true,
@@ -488,7 +488,7 @@ export function createInitialConversations(): ConversationItem[] {
       stage: 'Won',
       score: 82,
       temperature: 'WARM',
-      intelPill: 'Lumière Atelier · Starter Checkout',
+      intelPill: 'Lumière Atelier, Starter Checkout',
       whyPoints: ['+ self-serve starter checkout', '+ €450/mo active', '+ automated onboarding email sent'],
       qualification: {
         requirement: true,
@@ -525,7 +525,7 @@ export function createInitialConversations(): ConversationItem[] {
       stage: 'Qualified',
       score: 91,
       temperature: 'HOT',
-      intelPill: 'Vanguard Arch · Whitepaper Shared',
+      intelPill: 'Vanguard Arch, Whitepaper Shared',
       whyPoints: ['+ downloaded architectural case study', '+ 4 partner studios', '+ budget confirmed $8k/mo'],
       qualification: {
         requirement: true,
@@ -540,7 +540,7 @@ export function createInitialConversations(): ConversationItem[] {
           id: 'm-j1',
           sender: 'customer',
           senderName: 'David',
-          text: 'Hello, our architecture team is reviewing quiet CRM workflows for our studio.',
+          text: 'Hello, our architecture team is reviewing calm CRM workflows for our studio.',
           time: '9:45 AM'
         },
         {

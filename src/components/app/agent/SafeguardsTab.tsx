@@ -13,9 +13,8 @@ export default function SafeguardsTab({ cfg, setCfg, onNavigate }: TabProps) {
     <div className="nx-grid nx-two">
       <Card title="Agent responsibilities" sub="The scope of the agent's automated activity.">
         <div className="border-t border-line">
-          {RESPONSIBILITIES.map((r, i) => (
+          {RESPONSIBILITIES.map(r => (
             <div key={r.title} className="nx-row">
-              <div className="nx-alerticon text-[16px]">{i + 1}</div>
               <div className="flex-1 min-w-0">
                 <strong>{r.title}</strong>
                 <p>{r.detail}</p>
@@ -38,8 +37,8 @@ export default function SafeguardsTab({ cfg, setCfg, onNavigate }: TabProps) {
         <p className="text-[13px] text-ink-3 my-2">The agent stops contacting anyone who replies STOP or UNSUBSCRIBE, or asks not to be contacted. This setting is always on.</p>
         <div className="nx-split" />
         <h3 className="font-display text-[14px] font-semibold text-ink m-0">Escalation rules</h3>
-        <p className="text-[13px] text-ink-3 my-2">Customer asks for a human · AI is uncertain · pricing exception · sensitive request</p>
-        <button type="button" className="nx-btn sm" onClick={() => onNavigate('settings', 'ai-automation')}>Edit escalation rules →</button>
+        <p className="text-[13px] text-ink-3 my-2">Customer asks for a human, AI is uncertain, pricing exception, sensitive request</p>
+        <button type="button" className="nx-btn sm" onClick={() => onNavigate('settings', 'ai-automation')}>Edit escalation rules</button>
       </Card>
     </div>
   );

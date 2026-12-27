@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { 
   X,
-  Sparkles, 
   MessageSquare, 
   Send, 
   UserCheck, 
@@ -44,6 +43,7 @@ import { buildCustomerHistory, HistoryKind } from '../../../lib/leadHistory';
 import { useFollowUps, useNow, formatDue, customCallTitle } from '../../../data/followUps';
 import { FollowUpRow, FollowUpModals, AnyFollowUpModal, CallChip } from '../followups/FollowUpKit';
 import { BRAND_NAME } from '../../../config/brand';
+import { AiIcon } from '../../ui/AiIcon';
 
 interface LeadIntelligenceWorkspaceProps {
   key?: React.Key | string | number;
@@ -443,7 +443,7 @@ export default function LeadIntelligenceWorkspace({
     icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
     count?: number;
   }> = [
-    { id: 'qualification', label: 'AI qualification', icon: Sparkles },
+    { id: 'qualification', label: 'AI qualification', icon: AiIcon },
     { id: 'conversation', label: 'Conversation', icon: MessageSquare, count: conversationMessages.length },
     { id: 'info', label: 'Lead info & source', icon: Building2 },
     { id: 'timeline', label: 'Customer history', icon: Clock, count: history.length },
@@ -507,9 +507,9 @@ export default function LeadIntelligenceWorkspace({
                 <h1 className="text-[26px] leading-[1.2] font-bold tracking-[-1px] text-ink mt-1 mb-1 truncate">{lead.name}</h1>
                 <p className="text-[14px] text-ink-3 m-0 truncate">
                   {lead.company}
-                  {lead.title ? ` · ${lead.title}` : ''}
-                  {lead.location ? ` · ${lead.location}` : ''}
-                  {` · ${channelBadge.name}`}
+                  {lead.title ? `, ${lead.title}` : ''}
+                  {lead.location ? `, ${lead.location}` : ''}
+                  {`, ${channelBadge.name}`}
                 </p>
               </div>
             </div>
@@ -551,8 +551,8 @@ export default function LeadIntelligenceWorkspace({
           <div className="flex items-center gap-[7px] flex-wrap mt-4">
             <span className="nx-tag">{lead.stage || 'New'}</span>
             <span className={`nx-tag ${tempTag}`}>
-              {temperature === 'HOT' ? 'Hot' : temperature === 'WARM' ? 'Warm' : 'Cold'} · {lead.score}/100
-              {lead.temperatureOverride ? ' · override' : ''}
+              {temperature === 'HOT' ? 'Hot' : temperature === 'WARM' ? 'Warm' : 'Cold'}, {lead.score}/100
+              {lead.temperatureOverride ? ', override' : ''}
             </span>
             <span className="nx-tag teal">{handlingMode === 'HUMAN' ? 'Human owned' : 'AI owned'}</span>
             <span className="nx-tag">{channelBadge.name}</span>
@@ -561,7 +561,7 @@ export default function LeadIntelligenceWorkspace({
           {nextCall && (
             <div className="nx-callbar mt-3">
               <span className="text-[12px] font-bold text-ink">{customCallTitle(nextCall) || 'Upcoming call'}</span>
-              <span className="text-[12px] text-ink-2">{formatDue(nextCall, followUpNow)} · Host: {nextCall.owner}</span>
+              <span className="text-[12px] text-ink-2">{formatDue(nextCall, followUpNow)}, Host: {nextCall.owner}</span>
               <CallChip task={nextCall} onNotify={onNotify} />
               <button type="button" className="nx-link text-[12px] ml-auto" onClick={() => setFuModal({ type: 'call', editing: nextCall })}>
                 Reschedule
@@ -613,7 +613,7 @@ export default function LeadIntelligenceWorkspace({
           {/* ========================================================
               TAB 1: AI QUALIFICATION
              ======================================================== */}
-          {renderSectionHeader('qualification', `${lead.score}/100 · ${verifiedCount} of ${qualificationChecks.length} criteria verified`)}
+          {renderSectionHeader('qualification', `${lead.score}/100, ${verifiedCount} of ${qualificationChecks.length} criteria verified`)}
           {openSections.has('qualification') && (
             <div className="nx-section-body">
             <div className="space-y-[16px]">
@@ -717,7 +717,7 @@ export default function LeadIntelligenceWorkspace({
 
               {/* Recommended next action */}
               <div className="nx-insight">
-                <div className="nx-spark"><Sparkles className="w-[18px] h-[18px]" /></div>
+                <div className="nx-spark"><AiIcon className="w-[18px] h-[18px]" /></div>
                 <div className="flex-1 min-w-0">
                   <span className="eyebrow">Next best action</span>
                   <h3>{aiRecommendation}</h3>
@@ -732,7 +732,7 @@ export default function LeadIntelligenceWorkspace({
                         if (onNotify) onNotify('Follow-up task', `Follow-up queued for ${lead.name}.`);
                       }}
                     >
-                      Schedule follow-up →
+                      Schedule follow-up
                     </button>
                     <button type="button" className="nx-btn sm" onClick={handleGenerateAiReply}>
                       Draft with AI
@@ -747,7 +747,7 @@ export default function LeadIntelligenceWorkspace({
           {/* ========================================================
               TAB 2: CONVERSATION (UNIFIED WITH useConversations)
              ======================================================== */}
-          {renderSectionHeader('conversation', `${conversationMessages.length} message${conversationMessages.length === 1 ? '' : 's'} · ${channelBadge.name}`)}
+          {renderSectionHeader('conversation', `${conversationMessages.length} message${conversationMessages.length === 1 ? '' : 's'}, ${channelBadge.name}`)}
           {openSections.has('conversation') && (
             <div className="nx-section-body">
             <div className="space-y-4">
@@ -818,7 +818,6 @@ export default function LeadIntelligenceWorkspace({
                                 <span className="font-semibold text-info">Agent ({msg.senderName})</span>
                               </>
                             )}
-                            <span>·</span>
                             <span className="text-[11px] font-mono tabular-nums">{msg.time}</span>
                           </div>
 
@@ -847,7 +846,7 @@ export default function LeadIntelligenceWorkspace({
                       disabled={isAiGenerating}
                       className="text-xs font-semibold text-brand hover:underline flex items-center space-x-1.5 cursor-pointer disabled:opacity-50"
                     >
-                      <Sparkles className={`w-3.5 h-3.5 ${isAiGenerating ? 'animate-spin' : ''}`} />
+                      <AiIcon className={`w-3.5 h-3.5 ${isAiGenerating ? 'animate-spin' : ''}`} />
                       <span>{isAiGenerating ? 'Generating response...' : 'Generate AI Reply'}</span>
                     </button>
 
@@ -858,7 +857,7 @@ export default function LeadIntelligenceWorkspace({
                         'text-ink-3 hover:text-ink'
                       }`}
                     >
-                      {handlingMode === 'AI' ? 'Take Over Conversation →' : 'Hand Back to AI 🤖'}
+                      {handlingMode === 'AI' ? 'Take Over Conversation' : 'Hand back to AI'}
                     </button>
                   </div>
 
@@ -1099,7 +1098,7 @@ export default function LeadIntelligenceWorkspace({
           {/* ========================================================
               TAB 4: ACTIVITY TIMELINE
              ======================================================== */}
-          {renderSectionHeader('timeline', `${history.length} event${history.length === 1 ? '' : 's'} · messages, AI decisions, owner, bookings and outcomes`)}
+          {renderSectionHeader('timeline', `${history.length} event${history.length === 1 ? '' : 's'}, messages, AI decisions, owner, bookings and outcomes`)}
           {openSections.has('timeline') && (
             <div className="nx-section-body">
             <div className="space-y-4">
@@ -1108,7 +1107,7 @@ export default function LeadIntelligenceWorkspace({
               }`}>
                 <div className="flex items-center justify-between pb-3 border-b border-line-subtle">
                   <span className="font-display text-[16px] font-semibold tracking-[-0.3px] text-ink normal-case">Customer history</span>
-                  <span className="text-xs tabular-nums text-ink-3">{history.length} events · newest first</span>
+                  <span className="text-xs tabular-nums text-ink-3">{history.length} events, newest first</span>
                 </div>
 
                 <ol className="list-none m-0 p-0">
@@ -1148,7 +1147,7 @@ export default function LeadIntelligenceWorkspace({
           {/* ========================================================
               TAB 5: FOLLOW-UPS, NOTES & TAGS
              ======================================================== */}
-          {renderSectionHeader('notes', `${followUps.length} follow-up${followUps.length === 1 ? '' : 's'} · ${notes.length} note${notes.length === 1 ? '' : 's'} · ${tags.length} tag${tags.length === 1 ? '' : 's'}`)}
+          {renderSectionHeader('notes', `${followUps.length} follow-up${followUps.length === 1 ? '' : 's'}, ${notes.length} note${notes.length === 1 ? '' : 's'}, ${tags.length} tag${tags.length === 1 ? '' : 's'}`)}
           {openSections.has('notes') && (
             <div className="nx-section-body">
             <div className="space-y-6">
@@ -1160,7 +1159,7 @@ export default function LeadIntelligenceWorkspace({
                     <h2>Follow-ups</h2>
                     <p>
                       {openLeadFollowUps.length
-                        ? `${openLeadFollowUps.length} open · next ${formatDue(openLeadFollowUps[0], followUpNow).toLowerCase()}`
+                        ? `${openLeadFollowUps.length} open, next ${formatDue(openLeadFollowUps[0], followUpNow).toLowerCase()}`
                         : 'Nothing scheduled for this lead.'}
                     </p>
                   </div>
@@ -1360,7 +1359,6 @@ export default function LeadIntelligenceWorkspace({
         <div className="border-t border-line px-[27px] py-3.5 flex flex-wrap items-center justify-between gap-3 shrink-0 bg-surface">
           <div className="flex items-center gap-2 text-[12px] text-ink-3">
             <span>Assigned: <b className="text-ink">{lead.assignee?.name || 'Unassigned'}</b></span>
-            <span>·</span>
             <span className={`nx-tag ${handlingMode === 'HUMAN' ? 'amber' : 'green'}`}>
               {handlingMode === 'HUMAN' ? 'Human attention active' : 'AI qualifier active'}
             </span>

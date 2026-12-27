@@ -26,7 +26,7 @@ export function ApprovalsNotice({ onReview }: { onReview: () => void }) {
   return (
     <div className="shrink-0 flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 mb-3 rounded-[10px] bg-warn-soft text-[13px] text-ink" role="status">
       <span><strong>{n} agent {n === 1 ? 'message is' : 'messages are'} waiting for your approval.</strong> Nothing is sent until you approve it.</span>
-      <button type="button" className="nx-btn sm" onClick={onReview}>Review approvals →</button>
+      <button type="button" className="nx-btn sm" onClick={onReview}>Review approvals</button>
     </div>
   );
 }
@@ -41,9 +41,9 @@ export function ChannelHealthNotice({ onReconnect }: { onReconnect: () => void }
     <div className="shrink-0 flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 mb-3 rounded-[10px] bg-danger-soft text-[13px] text-ink" role="alert">
       <span>
         <strong>{broken.map(c => c.name).join(' and ')} {broken.length === 1 ? 'is' : 'are'} not connected.</strong>{' '}
-        {broken.map(c => `${c.name}: last successful sync ${c.lastSync && c.lastSync !== '—' ? c.lastSync : 'never'}`).join(' · ')}. Messages on {broken.length === 1 ? 'it' : 'them'} will not be sent or received.
+        {broken.map(c => `${c.name}: last successful sync ${c.lastSync && c.lastSync !== '—' ? c.lastSync : 'never'}`).join(', ')}. Messages on {broken.length === 1 ? 'it' : 'them'} will not be sent or received.
       </span>
-      <button type="button" className="nx-btn sm" onClick={onReconnect}>Reconnect →</button>
+      <button type="button" className="nx-btn sm" onClick={onReconnect}>Reconnect</button>
     </div>
   );
 }

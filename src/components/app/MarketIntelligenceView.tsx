@@ -71,7 +71,7 @@ function Recommendations({ onNavigateTo, onNotify }: Pick<Props, 'onNavigateTo' 
             <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
               <div>
                 <h2 className="font-display text-[16px] font-semibold text-ink m-0">{r.title}</h2>
-                <p className="text-[12px] text-ink-3 mt-1 mb-0">Seen {r.seen} · relevance {r.relevance.toLowerCase()}</p>
+                <p className="text-[12px] text-ink-3 mt-1 mb-0">Seen {r.seen}, relevance {r.relevance.toLowerCase()}</p>
               </div>
               {st === 'Dismissed' ? <Badge>Dismissed</Badge> : (
                 <ol className="flex items-center gap-1.5 m-0 p-0 list-none" aria-label="Progress">
@@ -104,14 +104,14 @@ function Recommendations({ onNavigateTo, onNotify }: Pick<Props, 'onNavigateTo' 
               )}
               {st === 'Approved' && (
                 <>
-                  <button type="button" className="nx-btn primary sm" onClick={() => run(r.id, r.action.kind)}>{r.action.label} →</button>
+                  <button type="button" className="nx-btn primary sm" onClick={() => run(r.id, r.action.kind)}>{r.action.label}</button>
                   <button type="button" className="nx-btn sm" onClick={() => set(r.id, 'New')}>Undo approval</button>
                 </>
               )}
               {st === 'Executed' && (
                 <>
-                  <span className="text-[13px] text-ok font-bold">Actioned · measuring the result</span>
-                  <button type="button" className="nx-btn sm ml-auto" onClick={() => run(r.id, r.action.kind)}>{r.action.label} again →</button>
+                  <span className="text-[13px] text-ok font-bold">Actioned, measuring the result</span>
+                  <button type="button" className="nx-btn sm ml-auto" onClick={() => run(r.id, r.action.kind)}>{r.action.label} again</button>
                 </>
               )}
               {st === 'Dismissed' && <button type="button" className="nx-btn sm" onClick={() => set(r.id, 'New')}>Restore</button>}
@@ -135,7 +135,7 @@ function Competitors() {
         observation="Two competitors changed their offer or pricing this week."
         recommendation="Review how your consultation offer and starting price compare before your next campaign."
         evidence="From public pages and the Meta Ad Library"
-        freshness="Checked 2 days ago · sample data"
+        freshness="Checked 2 days ago, sample data"
       />
       <div className="nx-callout block!">
         <strong className="text-ink text-[13px]">What this shows</strong>
@@ -153,7 +153,7 @@ function Competitors() {
             {c.changes.map(ch => (
               <div key={ch.text} className="py-2 border-t border-line first:border-t-0">
                 <p className="text-[13px] text-ink m-0 leading-[1.55]">{ch.text}</p>
-                <p className="text-[12px] text-ink-3 mt-1 mb-0">{ch.source} · {ch.seen} · relevance {ch.relevance.toLowerCase()}</p>
+                <p className="text-[12px] text-ink-3 mt-1 mb-0">{ch.source}, {ch.seen}, relevance {ch.relevance.toLowerCase()}</p>
               </div>
             ))}
           </section>
@@ -173,7 +173,7 @@ function Trends({ onNavigateTo }: Pick<Props, 'onNavigateTo'>) {
         observation={`${gaps.length} rising searches have no page of yours in the results: ${gaps.map(g => `“${g.term}”`).join(', ')}.`}
         recommendation="Create one useful page or post for each. We can't promise a ranking, but covering what people ask is the reliable way to appear."
         evidence="Search demand, sample data"
-        freshness={gsc ? 'Your Search Console positions' : 'Connect Search Console to see your real positions'}
+        freshness={gsc ? 'Your Search Console positions' : 'Connect Search Console to see your own positions'}
         action={{ label: 'Create content', onClick: () => onNavigateTo?.('content', 'create') }}
       />
       <section className="nx-panel overflow-x-auto">
@@ -193,7 +193,7 @@ function Trends({ onNavigateTo }: Pick<Props, 'onNavigateTo'>) {
           </tbody>
         </table>
       </section>
-      <p className="text-[12px] text-ink-3 m-0">Search demand is sample data. Positions are real only after Google Search Console is connected.</p>
+      <p className="text-[12px] text-ink-3 m-0">Search demand is sample data. Positions reflect your site only after Google Search Console is connected.</p>
     </div>
   );
 }
@@ -230,7 +230,6 @@ export default function MarketIntelligenceView({ activeSubCategory, onNavigateSu
   return (
     <div className="space-y-[16px] pb-12 animate-fadeIn text-ink">
       <PageHeader
-        eyebrow="Intelligence / Market Intelligence"
         title="Market Intelligence"
         subtitle="What is changing in your market, and what to do about it."
       />

@@ -657,10 +657,9 @@ export default function NexoraApp({
 
             {!isInbox && (
               <div className="nx-footerhint flex items-center gap-2 flex-wrap">
-                <span>{`TECAVY ${BRAND_NAME.toUpperCase()}`} · {isFirstRun ? 'First-run workspace' : 'Sample workspace data'}</span>
+                <span>{`TECAVY ${BRAND_NAME.toUpperCase()}`}, {isFirstRun ? 'First-run workspace' : 'Sample workspace data'}</span>
                 {import.meta.env.DEV && (
                   <>
-                    <span>·</span>
                     <button
                       type="button"
                       id="toggle-first-run-mode-btn"
@@ -768,7 +767,7 @@ export default function NexoraApp({
                 {[
                   [`${BRAND_NAME} architecture`, 'Learn how WhatsApp qualifiers and human escalation work together in one loop.'],
                   ['Keyboard shortcuts', 'Press ⌘K for search, L for a new lead, P for a post, C for content, M for a campaign.'],
-                  ['Support', 'Email support@tecavy.io · WhatsApp +91 98201 44820'],
+                  ['Support', 'Email support@tecavy.io, WhatsApp +91 98201 44820'],
                 ].map(([title, desc]) => (
                   <div key={title} className="py-4 first:pt-0">
                     <h3 className="text-[14px] font-bold text-ink">{title}</h3>

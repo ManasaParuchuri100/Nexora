@@ -9,18 +9,18 @@ const MAX = 9;
 
 /** Sample pages to pick from in this demo. Names and numbers are made up. */
 const CATALOG: Competitor[] = [
-  { id: 'c1', name: 'Urban Nest Interiors', followers: '48.2K', note: 'Interior design · Mumbai' },
-  { id: 'c2', name: 'Casa Verde Studio', followers: '31.7K', note: 'Residential interiors · Pune' },
-  { id: 'c3', name: 'Hearth & Home Design', followers: '22.4K', note: 'Home decor · Bengaluru' },
-  { id: 'c4', name: 'Studio Meraki', followers: '19.8K', note: 'Boutique design · Delhi' },
-  { id: 'c5', name: 'Oakline Interiors', followers: '64.5K', note: 'Modular kitchens · Hyderabad' },
-  { id: 'c6', name: 'Maison Pune', followers: '12.1K', note: 'Luxury interiors · Pune' },
-  { id: 'c7', name: 'Livable Spaces', followers: '27.9K', note: 'Office interiors · Pune' },
-  { id: 'c8', name: 'Nova Habitat', followers: '35.0K', note: 'Turnkey interiors · Chennai' },
-  { id: 'c9', name: 'The Design Loft', followers: '16.3K', note: 'Interior design · Ahmedabad' },
-  { id: 'c10', name: 'Greywood Studio', followers: '9.6K', note: 'Furniture and interiors · Jaipur' },
-  { id: 'c11', name: 'Terra & Tone', followers: '14.2K', note: 'Residential interiors · Kochi' },
-  { id: 'c12', name: 'Archway Interiors', followers: '41.0K', note: 'Commercial interiors · Mumbai' },
+  { id: 'c1', name: 'Urban Nest Interiors', followers: '48.2K', note: 'Interior design, Mumbai' },
+  { id: 'c2', name: 'Casa Verde Studio', followers: '31.7K', note: 'Residential interiors, Pune' },
+  { id: 'c3', name: 'Hearth & Home Design', followers: '22.4K', note: 'Home decor, Bengaluru' },
+  { id: 'c4', name: 'Studio Meraki', followers: '19.8K', note: 'Boutique design, Delhi' },
+  { id: 'c5', name: 'Oakline Interiors', followers: '64.5K', note: 'Modular kitchens, Hyderabad' },
+  { id: 'c6', name: 'Maison Pune', followers: '12.1K', note: 'Luxury interiors, Pune' },
+  { id: 'c7', name: 'Livable Spaces', followers: '27.9K', note: 'Office interiors, Pune' },
+  { id: 'c8', name: 'Nova Habitat', followers: '35.0K', note: 'Turnkey interiors, Chennai' },
+  { id: 'c9', name: 'The Design Loft', followers: '16.3K', note: 'Interior design, Ahmedabad' },
+  { id: 'c10', name: 'Greywood Studio', followers: '9.6K', note: 'Furniture and interiors, Jaipur' },
+  { id: 'c11', name: 'Terra & Tone', followers: '14.2K', note: 'Residential interiors, Kochi' },
+  { id: 'c12', name: 'Archway Interiors', followers: '41.0K', note: 'Commercial interiors, Mumbai' },
 ];
 
 export function useCompetitors() {
@@ -102,7 +102,7 @@ export default function CompetitorTracking({ open, setOpen, list, setList, onNot
                   <div key={c.id} className="flex items-center gap-3 py-3 border-b border-line-subtle">
                     <div className="flex-1 min-w-0">
                       <p className="m-0 text-[14px] font-medium text-ink truncate">{c.name}</p>
-                      <p className="m-0 text-[12px] text-ink-3 truncate">{c.note}{c.followers ? ` · ${c.followers} followers` : ''}</p>
+                      <p className="m-0 text-[12px] text-ink-3 truncate">{c.note}{c.followers ? `, ${c.followers} followers` : ''}</p>
                     </div>
                     {on ? (
                       <button type="button" className="nx-btn sm" onClick={() => remove(list.find(x => x.name.toLowerCase() === c.name.toLowerCase())!.id)}>Remove</button>

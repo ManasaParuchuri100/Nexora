@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Sparkles, ArrowRight } from 'lucide-react';
+import { } from 'lucide-react';
 import { CategoryType } from './CategoryNav';
+import { AiIcon } from '../../ui/AiIcon';
 
 interface QuickGenerateFormProps {
   onQuickGenerate: (prompt: string, variationsCount: number, detectedCategory: CategoryType) => void;
@@ -162,7 +163,7 @@ export default function QuickGenerateForm({
               </>
             ) : (
               <>
-                <Sparkles className="w-3.5 h-3.5" />
+                <AiIcon className="w-3.5 h-3.5" />
                 <span>Generate</span>
               </>
             )}

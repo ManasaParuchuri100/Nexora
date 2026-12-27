@@ -43,7 +43,7 @@ export interface Sequence {
 }
 
 export interface QueueItem { id: string; lead: string; channel: MessageChannel; kind: 'Follow-up' | 'Reminder' | 'Reply'; when: string; text: string }
-export type LogStatus = 'Replied' | 'Delivered' | 'Sent' | 'Skipped' | 'Rejected' | 'Held for quiet hours';
+export type LogStatus = 'Replied' | 'Delivered' | 'Sent' | 'Skipped' | 'Rejected' | 'Held for off hours';
 export interface LogItem { id: string; when: string; lead: string; channel: MessageChannel; kind: string; text: string; status: LogStatus }
 
 export interface AgentConfig {
@@ -136,7 +136,7 @@ export const DEFAULT_AGENT: AgentConfig = {
     { id: 'l3', when: '09:55', lead: 'Neha Gupta', channel: 'Email', kind: 'Follow-up', text: 'Hi Neha, sharing the commercial pricing sheet we discussed. Let me know if you would like a walkthrough.', status: 'Delivered' },
     { id: 'l4', when: '09:30', lead: 'Aarav Singhania', channel: 'WhatsApp', kind: 'Follow-up', text: 'Hi Aarav, checking in on the proposal. Any questions I can help with?', status: 'Replied' },
     { id: 'l5', when: 'Yesterday', lead: 'Julian Montgomery', channel: 'Email', kind: 'Follow-up', text: 'Hi Julian, a quick note to see if you had a chance to review our offer.', status: 'Sent' },
-    { id: 'l6', when: 'Yesterday', lead: 'Aysha Hayes', channel: 'WhatsApp', kind: 'Follow-up', text: 'Hi Aysha, we noticed you were interested in our studio plan. Would a short call help?', status: 'Held for quiet hours' },
+    { id: 'l6', when: 'Yesterday', lead: 'Aysha Hayes', channel: 'WhatsApp', kind: 'Follow-up', text: 'Hi Aysha, we noticed you were interested in our studio plan. Would a short call help?', status: 'Held for off hours' },
     { id: 'l7', when: 'Yesterday', lead: 'Vikram Mehta', channel: 'WhatsApp', kind: 'Reminder', text: 'Hi Vikram, a reminder about our call today at 4 PM.', status: 'Delivered' },
     { id: 'l8', when: 'Mon', lead: 'Priya Menon', channel: 'Email', kind: 'Follow-up', text: 'Hi Priya, final check-in on your enquiry. We are happy to help whenever you are ready.', status: 'Skipped' },
   ],

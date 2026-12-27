@@ -56,7 +56,7 @@ const STEPS: Array<{ id: Step; label: string }> = [
   { id: 'activate', label: 'Activate' },
 ];
 
-const INDUSTRIES = ['Interior design', 'Real estate', 'Education', 'Healthcare', 'Retail', 'Professional services'];
+const INDUSTRIES = ['Interior design', 'Property', 'Education', 'Healthcare', 'Retail', 'Professional services'];
 const TONES: OnboardingData['aiTone'][] = ['Professional', 'Friendly', 'Premium', 'Conversational'];
 const CHANNELS = [
   { id: 'whatsapp', name: 'WhatsApp', placeholder: '+91 98765 43210' },
@@ -257,7 +257,7 @@ export default function OnboardingFlow({ isOpen, onClose, onOpenLogin, onComplet
   const Nav = ({ canNext, nextLabel = 'Continue', onNext }: { canNext: boolean; nextLabel?: string; onNext?: () => void }) => (
     <div className="flex justify-between gap-2 pt-4 mt-2 border-t border-line">
       <button type="button" className="nx-btn" onClick={back} disabled={stepIdx === 0}>Back</button>
-      <button type="button" className="nx-btn primary" onClick={onNext ?? next} disabled={!canNext}>{nextLabel} →</button>
+      <button type="button" className="nx-btn primary" onClick={onNext ?? next} disabled={!canNext}>{nextLabel}</button>
     </div>
   );
 
@@ -306,7 +306,7 @@ export default function OnboardingFlow({ isOpen, onClose, onOpenLogin, onComplet
                 <button type="button" className="nx-btn primary w-full justify-center" onClick={createAccount} disabled={creating}>
                   {creating ? <><Loader2 className="w-4 h-4 animate-spin mr-2" />Creating workspace…</> : 'Create account'}
                 </button>
-                <p className="text-[12px] text-ink-3 mt-3 mb-0">Demo: no account is created on a server. We confirm your email in a real product.</p>
+                <p className="text-[12px] text-ink-3 mt-3 mb-0">Demo: no account is created on a server. We confirm your email in the live product.</p>
               </>
             )}
 
@@ -468,12 +468,12 @@ export default function OnboardingFlow({ isOpen, onClose, onOpenLogin, onComplet
                   ))}
                 </div>
                 <div className="nx-callout block! mt-4 text-[13px] text-ink-2">
-                  <strong className="text-ink">{businessName || 'Your business'}</strong> · {industryValue || '—'} · {location || '—'}<br />
-                  {approved.length} approved answer{approved.length === 1 ? '' : 's'} · tone {tone.toLowerCase()} · {Object.keys(channels).length} channel{Object.keys(channels).length === 1 ? '' : 's'} connected
+                  <strong className="text-ink">{businessName || 'Your business'}</strong>, {industryValue || '—'}, {location || '—'}<br />
+                  {approved.length} approved answer{approved.length === 1 ? '' : 's'}, tone {tone.toLowerCase()}, {Object.keys(channels).length} channel{Object.keys(channels).length === 1 ? '' : 's'} connected
                 </div>
                 <div className="flex justify-between gap-2 pt-4 mt-4 border-t border-line">
                   <button type="button" className="nx-btn" onClick={back}>Back</button>
-                  <button type="button" className="nx-btn primary" onClick={activate} disabled={!readiness[4].done}>Activate Nexora →</button>
+                  <button type="button" className="nx-btn primary" onClick={activate} disabled={!readiness[4].done}>Activate Nexora</button>
                 </div>
                 {!readiness[4].done && <p className="text-[13px] text-ink-3 mt-2 mb-0" role="status">Finish the open items to activate.</p>}
               </>

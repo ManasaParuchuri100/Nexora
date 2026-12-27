@@ -7,17 +7,16 @@ import {
   CheckCircle2, 
   Clock, 
   Send, 
-  Sparkles, 
   TrendingUp, 
   User, 
   Paperclip, 
   MessageSquare, 
-  ArrowRight,
   ShieldCheck,
   Phone
 } from 'lucide-react';
 import { Lead, LeadStage, LeadTag } from '../../../types';
 import { useTheme } from '../../../context/ThemeContext';
+import { AiIcon } from '../../ui/AiIcon';
 
 interface LeadDetailModalProps {
   lead: Lead | null;
@@ -151,11 +150,6 @@ export default function LeadDetailModal({
                         : 'border-line-subtle bg-surface-raised text-ink-3 hover:text-ink-2'
                   }`}
                 >
-                  <div className={`text-[11px] uppercase font-bold mb-0.5 ${
-                    isCurrent ? 'text-teal-100' : 'opacity-60'
-                  }`}>
-                    0{i + 1}
-                  </div>
                   <div className="truncate">{st}</div>
                 </button>
               );
@@ -269,7 +263,7 @@ export default function LeadDetailModal({
           }`}>
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-2">
-                <Sparkles className="w-4 h-4 text-teal-600 dark:text-teal-400" />
+                <AiIcon className="w-4 h-4 text-teal-600 dark:text-teal-400" />
                 <span className={`text-xs font-bold uppercase tracking-wider ${
                   isLight ? 'text-teal-900' : 'text-ink'
                 }`}>

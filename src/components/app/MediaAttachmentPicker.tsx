@@ -9,10 +9,10 @@ import {
   Plus, 
   Paperclip, 
   Check, 
-  Sparkles,
   Trash2
 } from 'lucide-react';
 import { MediaAttachment } from '../../types';
+import { AiIcon } from '../ui/AiIcon';
 
 export const NEXORA_STUDIO_ASSETS: MediaAttachment[] = [
   {
@@ -38,7 +38,7 @@ export const NEXORA_STUDIO_ASSETS: MediaAttachment[] = [
   },
   {
     id: 'sample-manifesto',
-    name: 'the-quiet-horizon-manifesto.pdf',
+    name: 'the-calm-horizon-manifesto.pdf',
     type: 'document',
     url: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=1000&auto=format&fit=crop&q=80',
     size: '3.1 MB'
@@ -187,7 +187,7 @@ export default function MediaAttachmentPicker({
                 : 'text-ink-2 border-line hover:text-ink'
             }`}
           >
-            <Sparkles className="w-3 h-3 text-ink-2" />
+            <AiIcon className="w-3 h-3 text-ink-2" />
             <span>{showAssetDrawer ? 'Hide Sample Assets' : 'Sample Studio Assets'}</span>
           </button>
 
@@ -297,7 +297,7 @@ export default function MediaAttachmentPicker({
             <span className="text-ink-2 underline underline-offset-2">Click to browse</span> or drag and drop media files
           </p>
           <p className="text-[11px] text-ink-3  mt-0.5">
-            PNG, JPG, WebP, SVG, MP4, PDF · Up to {maxAttachments} items
+            PNG, JPG, WebP, SVG, MP4, PDF, Up to {maxAttachments} items
           </p>
         </div>
       </div>
@@ -417,7 +417,7 @@ export default function MediaAttachmentPicker({
 
             <div className="flex items-center justify-between text-xs  pt-2 border-t border-line-subtle">
               <span className="text-ink-2">
-                Format: <span className="text-ink uppercase">{previewItem.type}</span> · {previewItem.size || 'Standard asset'}
+                Format: <span className="text-ink uppercase">{previewItem.type}</span>, {previewItem.size || 'Standard asset'}
               </span>
               <button
                 type="button"

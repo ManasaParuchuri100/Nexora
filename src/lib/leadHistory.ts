@@ -58,7 +58,7 @@ export function buildCustomerHistory(lead: Lead, convo: ConversationItem | undef
     } else {
       const first = firstHuman;
       firstHuman = false;
-      events.push({ id: `m-${m.id}`, t, when: m.time, kind: 'message', title: first ? `First human reply · ${m.senderName}` : `${m.senderName} replied`, detail: clip(m.text) });
+      events.push({ id: `m-${m.id}`, t, when: m.time, kind: 'message', title: first ? `First human reply, ${m.senderName}` : `${m.senderName} replied`, detail: clip(m.text) });
     }
   });
   if (convo?.aiAlert?.isPaused) {
@@ -89,7 +89,7 @@ export function buildCustomerHistory(lead: Lead, convo: ConversationItem | undef
         t: new Date(f.dueAt).getTime(),
         when: formatDue(f),
         kind: isCall ? 'booking' : 'followup',
-        title: isCall ? `${f.title} · ${f.meeting?.confirmed ? 'confirmed' : 'link sent, not confirmed'}` : f.title,
+        title: isCall ? `${f.title}, ${f.meeting?.confirmed ? 'confirmed' : 'link sent, not confirmed'}` : f.title,
         detail: f.owner === 'AI' ? 'Scheduled by the Engagement Agent' : `Owner: ${f.owner}`,
       });
     }

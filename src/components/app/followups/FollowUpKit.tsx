@@ -5,14 +5,13 @@ import {
   MessageSquare,
   CheckSquare,
   Clock,
-  Sparkles,
   X,
   MoreHorizontal,
   PauseCircle,
   CornerDownRight,
   AlertTriangle,
   Video,
-  Copy,
+  Copy
 } from 'lucide-react';
 import { Lead } from '../../../types';
 import {
@@ -52,6 +51,7 @@ import {
   confirmCall,
 } from '../../../data/followUps';
 import { PlatformLogo, PLATFORM_LABELS, PLATFORM_COLORS } from '../../ui';
+import { AiIcon } from '../../ui/AiIcon';
 
 export type Notify = (title: string, desc: string, action?: { label: string; onClick: () => void }) => void;
 
@@ -279,7 +279,7 @@ export function ReviewSendModal({
       subtitle={
         <>
           To <b className="text-ink">{lead?.name || 'Lead'}</b>
-          {lead?.company ? ` · ${lead.company}` : ''} via {task.channel || 'WhatsApp'} · {formatDue(task)}
+          {lead?.company ? `, ${lead.company}` : ''} via {task.channel || 'WhatsApp'}, {formatDue(task)}
         </>
       }
       onClose={onClose}
@@ -292,7 +292,7 @@ export function ReviewSendModal({
             </button>
           )}
           <button type="button" className="nx-btn primary" disabled={empty} onClick={sendNow}>
-            Send now →
+            Send now
           </button>
         </>
       }
@@ -309,7 +309,7 @@ export function ReviewSendModal({
           <div className="flex items-center justify-between gap-3">
             <span>{draft.trim().length} characters</span>
             <button type="button" className="nx-link text-[12px] inline-flex items-center gap-1" onClick={() => setDraft(aiDraftFor(lead, task.purpose || 'follow_up', task.title))}>
-              <Sparkles className="w-3.5 h-3.5" /> Redraft with AI
+              <AiIcon className="w-3.5 h-3.5" /> Redraft with AI
             </button>
           </div>
         }
@@ -317,7 +317,7 @@ export function ReviewSendModal({
         <textarea value={draft} onChange={e => setDraft(e.target.value)} rows={6} autoFocus />
       </Field>
       {lead && (
-        <div className="nx-kv mt-1"><span>Lead</span><b>{lead.stage || lead.status} · {temperature.charAt(0) + temperature.slice(1).toLowerCase()} · {lead.score}/100</b></div>
+        <div className="nx-kv mt-1"><span>Lead</span><b>{lead.stage || lead.status}, {temperature.charAt(0) + temperature.slice(1).toLowerCase()}, {lead.score}/100</b></div>
       )}
       <div className="nx-kv"><span>If there's no reply</span><b>{plan.label}</b></div>
     </NxModal>
@@ -448,7 +448,7 @@ export function ScheduleCallModal({
     if (errors.length || !when || !platform) return;
     if (editing) {
       rescheduleCall(editing.id, when, platform, firstName(lead), title.trim() || `${PLATFORM_LABELS[platform]} call${lead?.name ? ` with ${lead.name}` : ''}`);
-      onNotify?.('Call rescheduled', `${PLATFORM_LABELS[platform]} · ${shortDate(when)}. ${lead?.name || 'The lead'} will get an updated reminder.`);
+      onNotify?.('Call rescheduled', `${PLATFORM_LABELS[platform]}, ${shortDate(when)}. ${lead?.name || 'The lead'} will get an updated reminder.`);
     } else {
       const { reminder } = scheduleCall({
         leadId,
@@ -462,7 +462,7 @@ export function ScheduleCallModal({
       });
       onNotify?.(
         'Call scheduled',
-        `${PLATFORM_LABELS[platform]} with ${lead?.name || 'the lead'} · ${shortDate(when)}. Visible to the whole team${reminder ? '; a reminder is sent automatically' : ''}.`
+        `${PLATFORM_LABELS[platform]} with ${lead?.name || 'the lead'}, ${shortDate(when)}. Visible to the whole team${reminder ? '; a reminder is sent automatically' : ''}.`
       );
     }
     onClose();
@@ -471,7 +471,7 @@ export function ScheduleCallModal({
   return (
     <NxModal
       title={editing ? 'Reschedule call' : 'Schedule a call'}
-      subtitle={<>{!editing && onChangeType && <><button type="button" className="nx-inline-link" onClick={onChangeType}>← Change type</button>{' · '}</>}{lead ? <>With <b className="text-ink">{lead.name}</b>{lead.company ? ` · ${lead.company}` : ''} · Host: {host}</> : 'Pick the lead, time and platform.'}</>}
+      subtitle={<>{!editing && onChangeType && <><button type="button" className="nx-inline-link" onClick={onChangeType}>← Change type</button>{', '}</>}{lead ? <>With <b className="text-ink">{lead.name}</b>{lead.company ? `, ${lead.company}` : ''}, Host: {host}</> : 'Pick the lead, time and platform.'}</>}
       onClose={onClose}
       width={480}
       footer={
@@ -622,7 +622,7 @@ export function LogOutcomeModal({
       OUTCOME_LABELS[outcome],
       callText ||
         (res.next
-          ? `Next: ${res.next.purpose === 'nurture' ? 'nurture check-in' : res.next.purpose === 'no_show' ? 'rebooking message (needs approval)' : res.next.attempt && res.next.attempt > 1 ? `attempt ${res.next.attempt} of ${res.next.maxAttempts ?? MAX_ATTEMPTS}` : res.next.title} · ${shortDate(new Date(res.next.dueAt))}.`
+          ? `Next: ${res.next.purpose === 'nurture' ? 'nurture check-in' : res.next.purpose === 'no_show' ? 'rebooking message (needs approval)' : res.next.attempt && res.next.attempt > 1 ? `attempt ${res.next.attempt} of ${res.next.maxAttempts ?? MAX_ATTEMPTS}` : res.next.title}, ${shortDate(new Date(res.next.dueAt))}.`
           : outcome === 'not_interested' && markLost
           ? `${lead?.name || 'Lead'} marked as lost. No further follow-ups.`
           : 'Done. Nothing else is scheduled from this follow-up.')
@@ -633,7 +633,7 @@ export function LogOutcomeModal({
   return (
     <NxModal
       title={task.kind === 'call' ? 'Log call' : task.kind === 'task' ? 'Complete task' : 'Log outcome'}
-      subtitle={<>{task.title} · <b className="text-ink">{lead?.name || 'Lead'}</b>{lead?.company ? ` · ${lead.company}` : ''}</>}
+      subtitle={<>{task.title}, <b className="text-ink">{lead?.name || 'Lead'}</b>{lead?.company ? `, ${lead.company}` : ''}</>}
       onClose={onClose}
       footer={
         <>
@@ -806,7 +806,7 @@ export function AddFollowUpModal({
     };
     if (editing) {
       updateFollowUp(editing.id, payload);
-      onNotify?.('Follow-up updated', `${title.trim()} · ${shortDate(due)}.`);
+      onNotify?.('Follow-up updated', `${title.trim()}, ${shortDate(due)}.`);
     } else {
       addFollowUp({
         ...payload,
@@ -816,7 +816,7 @@ export function AddFollowUpModal({
       });
       onNotify?.(
         'Follow-up scheduled',
-        `${lead?.name || 'Lead'} · ${shortDate(alignToBusinessHours(due))}${owner === 'AI' && isMessage ? (autoSend ? ' · the AI will send it automatically' : ' · waiting for your approval') : ''}.`
+        `${lead?.name || 'Lead'}, ${shortDate(alignToBusinessHours(due))}${owner === 'AI' && isMessage ? (autoSend ? ', the AI will send it automatically' : ', waiting for your approval') : ''}.`
       );
     }
     onClose();
@@ -920,7 +920,7 @@ export function AddFollowUpModal({
           hint={
             <div className="flex justify-end">
               <button type="button" className="nx-link text-[12px] inline-flex items-center gap-1" onClick={() => setDraft(kind === 'email' ? emailDraftFor(lead, purpose, title || 'our last conversation', owner === 'AI' ? 'The team' : owner) : aiDraftFor(lead, purpose, title || 'our last conversation'))} disabled={!lead}>
-                <Sparkles className="w-3.5 h-3.5" /> Draft with AI
+                <AiIcon className="w-3.5 h-3.5" /> Draft with AI
               </button>
             </div>
           }
@@ -1027,7 +1027,7 @@ export function CallChip({ task, onNotify }: { task: FollowUp; onNotify?: Notify
   return (
     <span className="nx-callchip">
       <span style={{ color: PLATFORM_COLORS[p] }}><PlatformLogo platform={p} className="w-3.5 h-3.5" /></span>
-      {PLATFORM_LABELS[p]} · {task.meeting.durationMins} min
+      {PLATFORM_LABELS[p]}, {task.meeting.durationMins} min
       {!task.completedAt && (
         <button type="button" onClick={() => copyText(task.meeting!.link, onNotify)} aria-label="Copy join link" title={task.meeting.link}>
           <Copy className="w-3 h-3" /> Copy link
@@ -1116,7 +1116,7 @@ export function FollowUpRow({
     const before = task.dueAt;
     const target = snoozeFollowUp(task.id, opt);
     setMenu(null);
-    onNotify?.('Follow-up rescheduled', `${task.title} · ${shortDate(target)}.`, {
+    onNotify?.('Follow-up rescheduled', `${task.title}, ${shortDate(target)}.`, {
       label: 'Undo',
       onClick: () => updateFollowUp(task.id, { dueAt: before, snoozeCount: task.snoozeCount }),
     });
@@ -1146,8 +1146,7 @@ export function FollowUpRow({
           {task.title}
           {!compact && lead && !(isCall && task.title.includes(lead.name)) && (
             <>
-              {' '}
-              <span className="text-ink-3 font-normal">·</span>{' '}
+              {', '}
               <button type="button" className="nx-inline-link" onClick={() => onOpenLead?.(lead)}>
                 {lead.company || lead.name}
               </button>
@@ -1155,8 +1154,7 @@ export function FollowUpRow({
           )}
           {!compact && lead && isCall && task.title.includes(lead.name) && (
             <>
-              {' '}
-              <span className="text-ink-3 font-normal">·</span>{' '}
+              {', '}
               <button type="button" className="nx-inline-link" onClick={() => onOpenLead?.(lead)}>
                 {lead.company}
               </button>
@@ -1166,7 +1164,7 @@ export function FollowUpRow({
         <p className="text-[12px] text-ink-3 mt-[3px] mb-0 truncate">
           <span className={bucket === 'overdue' ? 'text-danger font-bold' : bucket === 'today' ? 'text-warn font-bold' : ''}>{meta[0]}</span>
           {meta.slice(1).map((m, i) => (
-            <span key={i}> · {m}</span>
+            <span key={i}>, {m}</span>
           ))}
         </p>
 
@@ -1174,12 +1172,12 @@ export function FollowUpRow({
           {isCall && <CallChip task={task} onNotify={onNotify} />}
           {isCall && !task.completedAt && (
             task.meeting?.confirmed
-              ? <span className="nx-tag green">Confirmed{task.meeting.eventId ? <> · <code className="nx-code !bg-transparent !p-0">{task.meeting.eventId}</code></> : null}</span>
-              : <span className="nx-tag amber">Link sent · not confirmed</span>
+              ? <span className="nx-tag green">Confirmed{task.meeting.eventId ? <>, <code className="nx-code !bg-transparent !p-0">{task.meeting.eventId}</code></> : null}</span>
+              : <span className="nx-tag amber">Link sent, not confirmed</span>
           )}
           {!compact && lead && (
             <span className={`nx-tag ${temperature === 'HOT' ? 'red' : temperature === 'WARM' ? 'amber' : ''}`}>
-              {temperature.charAt(0) + temperature.slice(1).toLowerCase()} · {lead.score}
+              {temperature.charAt(0) + temperature.slice(1).toLowerCase()}, {lead.score}
             </span>
           )}
           {task.purpose && task.purpose !== 'follow_up' && task.purpose !== 'meeting' && <span className="nx-tag teal">{PURPOSE_LABELS[task.purpose]}</span>}
@@ -1188,11 +1186,11 @@ export function FollowUpRow({
           )}
           {replied && <span className="nx-tag red">Customer replied — review before sending</span>}
           {paused && (
-            <span className="nx-tag amber inline-flex items-center gap-1"><PauseCircle className="w-3 h-3" /> Paused · human handling</span>
+            <span className="nx-tag amber inline-flex items-center gap-1"><PauseCircle className="w-3 h-3" /> Paused, human handling</span>
           )}
-          {!paused && !replied && awaiting && <span className="nx-tag amber">AI draft · needs approval</span>}
+          {!paused && !replied && awaiting && <span className="nx-tag amber">AI draft, needs approval</span>}
           {!paused && !replied && !awaiting && task.owner === 'AI' && isMessage && !task.completedAt && (
-            <span className="nx-tag green">Approved · sends automatically</span>
+            <span className="nx-tag green">Approved, sends automatically</span>
           )}
           {(task.snoozeCount ?? 0) > 0 && !task.completedAt && (
             <span className="nx-tag">Rescheduled {task.snoozeCount}×</span>
@@ -1227,7 +1225,7 @@ export function FollowUpRow({
         )}
         {primary && (
           <button type="button" className={`nx-btn sm ${primary.primary ? 'primary' : ''}`} onClick={primary.run}>
-            {primary.label}{primary.primary ? ' →' : ''}
+            {primary.label}{primary.primary ? '' : ''}
           </button>
         )}
         {task.completedAt ? (
@@ -1308,7 +1306,7 @@ export function FollowUpRow({
                       const to = lead?.assignee?.name || 'You';
                       updateFollowUp(task.id, { owner: to, approval: undefined });
                       setMenu(null);
-                      onNotify?.('Assigned to a person', `${task.title} → ${to}. The AI won't send it.`);
+                      onNotify?.('Assigned to a person', `${task.title} is now with ${to}. The AI won't send it.`);
                     }}
                   >
                     Assign to {lead?.assignee?.name || 'me'}
@@ -1368,7 +1366,7 @@ export function AddChooserModal({ lead, onClose, onPick }: { lead?: Lead; onClos
   return (
     <NxModal
       title="Add"
-      subtitle={lead ? <>For <b className="text-ink">{lead.name}</b>{lead.company ? ` · ${lead.company}` : ''}. What do you want to do?</> : 'What do you want to do?'}
+      subtitle={lead ? <>For <b className="text-ink">{lead.name}</b>{lead.company ? `, ${lead.company}` : ''}. What do you want to do?</> : 'What do you want to do?'}
       onClose={onClose}
       width={500}
       footer={<button type="button" className="nx-btn" onClick={onClose}>Cancel</button>}

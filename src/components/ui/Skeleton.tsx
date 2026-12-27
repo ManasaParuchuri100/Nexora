@@ -1,6 +1,6 @@
 import React from 'react';
 
-/** A quiet placeholder for content that is still loading. Respects reduced motion. */
+/** A calm placeholder for content that is still loading. Respects reduced motion. */
 export function Skeleton({ className = '', lines = 1 }: { className?: string; lines?: number }) {
   return (
     <div className={`grid gap-2 ${className}`} role="status" aria-label="Loading">

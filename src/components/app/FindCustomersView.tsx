@@ -1,9 +1,10 @@
 import React, { useMemo, useState } from 'react';
-import { Search, ShieldCheck, Sparkles, Target } from 'lucide-react';
+import { Search, ShieldCheck, Target } from 'lucide-react';
 import { NavCategory, SubCategory } from '../../types';
 import { PageHeader, Tabs } from '../ui';
 import { usePersisted } from './settings/store';
 import { CHANNEL_OPTIONS, EXCLUDED_SEED, INITIAL_DRAFTS, OutreachDraft, PROSPECTS, Prospect } from '../../data/prospecting';
+import { AiIcon } from '../ui/AiIcon';
 
 type Tab = 'recommendations' | 'outreach' | 'activity';
 
@@ -42,22 +43,21 @@ export default function FindCustomersView({ onNavigate, onNotify }: Props) {
   return (
     <div className="space-y-[16px] pb-12 animate-fadeIn text-ink">
       <PageHeader
-        eyebrow="Customers / Find customers"
         title="Find customers"
         subtitle="Review recommended companies and let the agent prepare personalised outreach for your approval."
       />
 
       <section className="nx-panel nx-pad flex flex-wrap items-center gap-4" aria-label="Active research brief">
-        <span className="w-10 h-10 rounded-[10px] bg-brand-soft text-brand grid place-items-center shrink-0"><Sparkles className="w-5 h-5" /></span>
+        <span className="w-10 h-10 rounded-[10px] bg-brand-soft text-brand grid place-items-center shrink-0"><AiIcon className="w-5 h-5" /></span>
         <div className="flex-1 min-w-[220px]">
-          <p className="m-0 text-[16px] font-semibold text-ink">UAE real estate pilot</p>
-          <p className="m-0 text-[13px] text-ink-3">Real estate agencies · United Arab Emirates · 11–200 employees</p>
+          <p className="m-0 text-[16px] font-semibold text-ink">UAE property pilot</p>
+          <p className="m-0 text-[13px] text-ink-3">Property agencies, United Arab Emirates, 11–200 employees</p>
         </div>
         <button type="button" className="nx-btn" onClick={() => onNavigate('campaigns', 'create-campaign')}>Set up campaign</button>
         <button type="button" className="nx-btn primary" onClick={() => onNotify?.('Sample research run', 'Three sample companies were refreshed. No external data was fetched.')}>Find prospects</button>
       </section>
 
-      <p className="m-0 inline-flex items-center gap-2 text-[13px] text-ink-3"><ShieldCheck className="w-4 h-4 text-ok" aria-hidden="true" />Demo · Sample businesses, profiles and drafts. No external data or messages.</p>
+      <p className="m-0 inline-flex items-center gap-2 text-[13px] text-ink-3"><ShieldCheck className="w-4 h-4 text-ok" aria-hidden="true" />Demo, Sample businesses, profiles and drafts. No external data or messages.</p>
 
       <Tabs<Tab>
         idPrefix="prospect"
@@ -107,7 +107,7 @@ export default function FindCustomersView({ onNavigate, onNotify }: Props) {
                 <div>
                   <span className="inline-block text-[11px] font-semibold text-brand bg-brand-soft rounded-full px-2.5 py-0.5 mb-2">AI-recommended prospect</span>
                   <h2 className="text-[24px] font-semibold tracking-[-0.02em] m-0">{current.name}</h2>
-                  <p className="m-0 mt-1 text-[13px] text-ink-3">{current.city} · {current.size}</p>
+                  <p className="m-0 mt-1 text-[13px] text-ink-3">{current.city}, {current.size}</p>
                 </div>
                 <div className="text-right shrink-0"><strong className="text-[32px] text-brand tabular-nums">{current.fit}</strong><span className="text-ink-3">/100</span><p className="m-0 text-[12px] text-ink-3">Sample fit score</p></div>
               </div>
@@ -169,14 +169,14 @@ export default function FindCustomersView({ onNavigate, onNotify }: Props) {
             <section className="nx-panel nx-pad nx-create" aria-label={`Outreach to ${draft.company}`}>
               <span className="inline-block text-[11px] font-semibold text-warn bg-warn-soft rounded-full px-2.5 py-0.5 mb-2">Draft ready</span>
               <h2 className="text-[22px] font-semibold tracking-[-0.02em] m-0">{draft.company}</h2>
-              <p className="m-0 mt-1 text-[13px] text-ink-3">{draft.contact} · {draft.role} · fictional profile</p>
+              <p className="m-0 mt-1 text-[13px] text-ink-3">{draft.contact}, {draft.role}, fictional profile</p>
 
               <div className="nx-field mt-5">
                 <label>Outreach channel</label>
                 <div className="flex flex-wrap gap-[7px]" role="group" aria-label="Outreach channel">
                   {CHANNEL_OPTIONS.map(c => (
                     <button key={c.id} type="button" aria-pressed={draft.channel === c.id} className={`nx-chip ${draft.channel === c.id ? 'active' : ''}`} onClick={() => upDraft(draft.id, { channel: c.id })}>
-                      {c.id} <span className="text-ink-3 font-normal">· {c.note}</span>
+                      {c.id} <span className="text-ink-3 font-normal">{c.note}</span>
                     </button>
                   ))}
                 </div>
@@ -186,18 +186,18 @@ export default function FindCustomersView({ onNavigate, onNotify }: Props) {
 
               <div className="nx-field">
                 <label>Recipient / route</label>
-                <p className="m-0 text-[14px] text-ink-2">{draft.contact} · {draft.role} · fictional professional profile</p>
+                <p className="m-0 text-[14px] text-ink-2">{draft.contact}, {draft.role}, fictional professional profile</p>
               </div>
 
               <div className="nx-field">
-                <label htmlFor="outreach-text">Sample outreach · personalised message</label>
+                <label htmlFor="outreach-text">Sample outreach, personalised message</label>
                 <textarea id="outreach-text" rows={7} value={draft.text} onChange={e => upDraft(draft.id, { text: e.target.value })} />
                 <div className="flex items-center justify-between mt-2">
                   <button type="button" className="min-h-0! p-0! bg-transparent! border-0! text-[13px] text-brand font-medium hover:underline cursor-pointer"
                     onClick={() => upDraft(draft.id, { text: `Hi ${draft.contact.split(' ')[0]}, ${draft.company} caught our eye. Nexora answers every enquiry within a minute, qualifies it and books the next step. Open to a short walkthrough this week?` })}>
                     Regenerate sample draft
                   </button>
-                  <span className="text-[12px] text-ink-3">Edits save locally · no messages sent</span>
+                  <span className="text-[12px] text-ink-3">Edits save locally, no messages sent</span>
                 </div>
               </div>
 
@@ -214,7 +214,7 @@ export default function FindCustomersView({ onNavigate, onNotify }: Props) {
         <div className="space-y-[16px]">
           <section className="nx-panel nx-pad">
             <h2 className="text-[16px] font-semibold m-0">Acquisition activity</h2>
-            <p className="m-0 mt-1 text-[13px] text-ink-3">Review simulated runs and outcomes. This is not real conversion or usage data.</p>
+            <p className="m-0 mt-1 text-[13px] text-ink-3">Review simulated runs and outcomes. These are not actual conversion or usage figures.</p>
             <div className="nx-grid nx-thirds mt-4" style={{ gridTemplateColumns: 'repeat(4, minmax(0, 1fr))' }}>
               {[['Sample outreach', String(approved.length)], ['Interested replies', '0'], ['Positive reply rate', '—'], ['Opt-outs', '0']].map(([l, v]) => (
                 <div key={l} className="nx-metric"><span className="text-[13px] text-ink-3">{l}</span><div className="nx-number tabular-nums">{v}</div></div>
@@ -223,7 +223,7 @@ export default function FindCustomersView({ onNavigate, onNotify }: Props) {
           </section>
           <section className="nx-panel nx-pad">
             <h2 className="text-[16px] font-semibold m-0 mb-3">Research runs</h2>
-            <div className="nx-row"><div className="flex-1"><strong>UAE real estate pilot</strong><p>Sample run · today · Company websites · Careers · Public business signals</p></div><span className="text-[13px] text-ink-2">6 sample candidates</span></div>
+            <div className="nx-row"><div className="flex-1"><strong>UAE property pilot</strong><p>Sample run, today, Company websites, Careers, Public business signals</p></div><span className="text-[13px] text-ink-2">6 sample candidates</span></div>
           </section>
           <section className="nx-panel nx-pad">
             <div className="flex items-center justify-between"><h2 className="text-[16px] font-semibold m-0">Excluded contacts</h2>

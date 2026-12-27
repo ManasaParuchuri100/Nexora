@@ -10,7 +10,7 @@ const FAQS: Faq[] = [
 const ESCALATE = ['price', 'pricing', 'cost', 'discount', 'refund', 'complaint', 'legal'];
 const BOOK = ['book', 'appointment', 'call', 'visit', 'demo', 'schedule'];
 
-/** Try one enquiry before the agent talks to a real customer. Nothing here is sent. */
+/** Try one enquiry before the agent talks to a customer. Nothing here is sent. */
 export default function TestEnquiry({ cfg }: Pick<TabProps, 'cfg'>) {
   const [text, setText] = useState('What are your opening hours?');
   const [out, setOut] = useState<null | { kind: 'faq' | 'handoff' | 'book' | 'none'; faq?: Faq; reason?: string }>(null);
@@ -25,7 +25,7 @@ export default function TestEnquiry({ cfg }: Pick<TabProps, 'cfg'>) {
   };
 
   return (
-    <Card title="Try a test enquiry" sub="See what the agent would do before it speaks to a real customer. Nothing is sent.">
+    <Card title="Try a test enquiry" sub="See what the agent would do before it speaks to a customer. Nothing is sent.">
       <div className="nx-create grid gap-3">
         <div className="flex flex-wrap gap-2">
           <input value={text} onChange={e => { setText(e.target.value); setOut(null); }} aria-label="Test enquiry" className="flex-1 min-w-[240px]" placeholder="Type a customer question" onKeyDown={e => e.key === 'Enter' && run()} />

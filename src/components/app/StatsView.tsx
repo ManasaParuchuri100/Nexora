@@ -1,6 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { 
-  ArrowUpRight, 
   TrendingUp, 
   ChevronRight,
   Filter,
@@ -514,7 +513,7 @@ export default function StatsView() {
               <span>Custom Dates 📅</span>
               {leadRangeMode === 'CUSTOM' && (
                 <span className="ml-1 text-[11px] bg-surface text-ink-2 px-1.5 py-0.2 border border-line">
-                  {customStartDate.slice(5)} → {customEndDate.slice(5)}
+                  {customStartDate.slice(5)} to {customEndDate.slice(5)}
                 </span>
               )}
             </button>
@@ -634,7 +633,7 @@ export default function StatsView() {
             {/* Bottom Actions */}
             <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-line-subtle">
               <div className="text-[12px]  text-ink-2">
-                Range preview: <span className="text-ink">{pendingStartDate}</span> &rarr; <span className="text-ink">{pendingEndDate}</span>
+                Range preview: <span className="text-ink">{pendingStartDate}</span> to <span className="text-ink">{pendingEndDate}</span>
               </div>
               <div className="flex items-center gap-2">
                 <button
@@ -677,7 +676,7 @@ export default function StatsView() {
             <span>Y: Number of leads</span>
             {leadHoverIndex !== null && leadGrowthData.points[leadHoverIndex] ? (
               <span className="text-ink font-medium bg-surface-hover px-2.5 py-0.5 border border-line">
-                {leadGrowthData.points[leadHoverIndex].date} &rarr;{' '}
+                {leadGrowthData.points[leadHoverIndex].date} on{' '}
                 <strong className="text-ok">
                   {leadGrowthData.points[leadHoverIndex].count} leads
                 </strong>
@@ -1063,7 +1062,7 @@ export default function StatsView() {
             <span>Platform: {socialPlatform}</span>
             {socialHoverIndex !== null ? (
               <span className="text-ink font-medium bg-surface-hover px-2.5 py-0.5 border border-line">
-                {socialData.points[socialHoverIndex].date} &rarr;{' '}
+                {socialData.points[socialHoverIndex].date} on{' '}
                 <strong className="text-ok">
                   {socialData.points[socialHoverIndex].value.toLocaleString()} {socialMetric.toLowerCase()}
                 </strong>
@@ -1236,7 +1235,7 @@ function LeadLineChart({
           y1={paddingTop}
           x2={coords[hoverIndex].x}
           y2={paddingTop + chartHeight}
-          stroke="#E8E9D8"
+          stroke="var(--text-primary)"
           strokeWidth="1"
           strokeDasharray="2 2"
           opacity="0.6"
@@ -1399,7 +1398,7 @@ function SocialLineChart({
           y1={paddingTop}
           x2={coords[hoverIndex].x}
           y2={paddingTop + chartHeight}
-          stroke="#E8E9D8"
+          stroke="var(--text-primary)"
           strokeWidth="1"
           strokeDasharray="2 2"
           opacity="0.6"

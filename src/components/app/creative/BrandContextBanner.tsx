@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Sparkles, Edit3, Check, RotateCcw, ChevronDown, ChevronUp } from 'lucide-react';
+import { Edit3, Check, RotateCcw, ChevronDown, ChevronUp } from 'lucide-react';
+import { AiIcon } from '../../ui/AiIcon';
 
 export interface BrandContext {
   productName: string;
@@ -11,10 +12,10 @@ export interface BrandContext {
 
 export const DEFAULT_BRAND_CONTEXT: BrandContext = {
   productName: 'Nexora Atelier OS',
-  brandVoice: 'Quiet · Precise · Editorial · Premium',
-  audience: 'Creative directors · Studio founders',
-  visualLanguage: 'Minimal · Architectural · Wabi-Sabi',
-  brandConstraints: 'No hype · No excessive emojis · No buzzwords'
+  brandVoice: 'Calm, Precise, Editorial, Premium',
+  audience: 'Creative directors, Studio founders',
+  visualLanguage: 'Minimal, Architectural, Wabi-Sabi',
+  brandConstraints: 'No hype, No excessive emojis, No buzzwords'
 };
 
 interface BrandContextBannerProps {
@@ -48,7 +49,7 @@ export default function BrandContextBanner({
       {/* Sleek Compact Header Bar */}
       <div className="flex items-center justify-between gap-3 px-1 py-1">
         <div className="flex items-center space-x-2.5 truncate">
-          <Sparkles
+          <AiIcon
             className={`w-3.5 h-3.5 shrink-0 ${
               'text-brand'
             }`}
@@ -63,7 +64,6 @@ export default function BrandContextBanner({
           <span className="font-medium truncate text-[12px]">
             {context.productName}
           </span>
-          <span className="hidden sm:inline opacity-40">·</span>
           <span
             className={`hidden sm:inline truncate text-[12px] font-normal ${
               'text-ink-3'

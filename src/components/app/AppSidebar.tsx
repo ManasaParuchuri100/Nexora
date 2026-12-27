@@ -3,8 +3,7 @@ import {
   LayoutDashboard,
   Inbox as InboxIcon, 
   Users, 
-  Sparkles,
-  Wand2,
+  PenLine,
   Megaphone, 
   BarChart3, 
   Radar,
@@ -25,6 +24,7 @@ import { BRAND_NAME, BRAND_COMPANY, BRAND_TAGLINE } from '../../config/brand';
 import { useInboxCounts } from '../../data/conversations';
 import { useFollowUpCounts } from '../../data/followUps';
 import { Avatar } from '../ui';
+import { AiIcon } from '../ui/AiIcon';
 
 export interface NavSectionItem {
   key: string;
@@ -56,7 +56,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { key: 'inbox', label: 'Inbox', icon: InboxIcon, category: 'inbox', sub: 'inbox', isActive: (cat) => cat === 'inbox' || cat === 'engage' },
       // Leads holds All leads, Pipeline and Follow-ups as local tabs.
       { key: 'leads', label: 'Leads', icon: Users, category: 'leads', sub: 'all-leads', remember: true, isActive: (cat) => cat === 'leads' },
-      { key: 'agent', label: 'Engagement Agent', icon: Sparkles, category: 'agent', sub: 'default', isActive: (cat) => cat === 'agent' },
+      { key: 'agent', label: 'Engagement Agent', icon: AiIcon, category: 'agent', sub: 'default', isActive: (cat) => cat === 'agent' },
     ],
   },
   {
@@ -64,7 +64,7 @@ export const NAV_SECTIONS: NavSection[] = [
     items: [
       { key: 'campaigns', label: 'Campaigns', icon: Megaphone, category: 'campaigns', sub: 'campaign-list', isActive: (cat) => cat === 'campaigns' },
       // Content holds Create, Schedule and Library as local tabs.
-      { key: 'content', label: 'Content', icon: Wand2, category: 'content', sub: 'create', remember: true, isActive: (cat) => cat === 'content' },
+      { key: 'content', label: 'Content', icon: PenLine, category: 'content', sub: 'create', remember: true, isActive: (cat) => cat === 'content' },
     ],
   },
   {
@@ -341,7 +341,7 @@ export default function AppSidebar({
 
         {/* User Card */}
         <div className={`mt-3 flex items-center rounded-[10px] border border-line bg-surface-raised ${rail ? 'flex-col gap-1.5 p-1.5' : 'justify-between px-2.5 py-2'}`}>
-          <div className="flex items-center gap-2.5 min-w-0" title={rail ? `${userName} · ${userRole}` : undefined}>
+          <div className="flex items-center gap-2.5 min-w-0" title={rail ? `${userName}, ${userRole}` : undefined}>
             <Avatar name={userName} size="sm" />
             <div className={`min-w-0 ${rail ? 'hidden' : ''}`}>
               <span className="text-xs font-semibold text-ink truncate block">

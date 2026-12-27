@@ -30,7 +30,7 @@ const ACTIVITY_LABEL: Record<string, string> = {
 /* ---------------------------------------------------------------- */
 function LineChart({ current, previous, height = 190 }: { current: Point[]; previous: Point[]; height?: number }) {
   const [hover, setHover] = useState<number | null>(null);
-  // Draw at the real width of the panel so the chart keeps a steady height and readable text.
+  // Draw at the measured width of the panel so the chart keeps a steady height and readable text.
   const box = useRef<HTMLDivElement>(null);
   const [W, setW] = useState(720);
   useEffect(() => {
@@ -221,7 +221,7 @@ function Overview({ d, onGo, visits }: { d: AnalyticsData; onGo: Go; visits: Vis
             { l: 'Average deal value', v: d.ratios.avgDeal, n: 'across won deals' },
             { l: 'Open pipeline', v: d.ratios.pipeline, n: 'in contacted and proposal stages' },
             { l: 'Sales cycle', v: `${d.ratios.cycleDays} days`, n: 'from first message to won' },
-            { l: 'Visit attendance', v: vs.attendance === null ? '—' : `${vs.attendance}%`, n: `${vs.attended} of ${vs.attended + vs.missed} visits attended · ${rupees(vs.perAttended)} per visit` },
+            { l: 'Visit attendance', v: vs.attendance === null ? '—' : `${vs.attendance}%`, n: `${vs.attended} of ${vs.attended + vs.missed} visits attended, ${rupees(vs.perAttended)} per visit` },
           ].map(r => (
             <div key={r.l} className="min-w-0">
               <dt className="text-[12px] text-ink-3">{r.l}</dt>
@@ -246,7 +246,7 @@ function Overview({ d, onGo, visits }: { d: AnalyticsData; onGo: Go; visits: Vis
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[12px] text-ink-3 mb-3">
             <span className="inline-flex items-center gap-1.5"><span className="w-3 h-[3px] bg-brand rounded" />This period</span>
             <span className="inline-flex items-center gap-1.5"><span className="w-3 border-t-2 border-dashed border-ink-3" />Previous period</span>
-            <span className="ml-auto tabular-nums">Average <strong className="text-ink">{d.summary.avgPerDay}</strong> a day · Best <strong className="text-ink">{d.summary.bestLabel}</strong> ({d.summary.bestValue})</span>
+            <span className="ml-auto tabular-nums">Average <strong className="text-ink">{d.summary.avgPerDay}</strong> a day, Best <strong className="text-ink">{d.summary.bestLabel}</strong> ({d.summary.bestValue})</span>
           </div>
           <LineChart current={d.current} previous={d.previous} height={262} />
         </Panel>
@@ -267,7 +267,7 @@ function Overview({ d, onGo, visits }: { d: AnalyticsData; onGo: Go; visits: Vis
           {d.temperature.map((t, i) => (
             <div key={t.label} className="flex items-center justify-between text-[13px] py-1">
               <span className="inline-flex items-center gap-2 text-ink-2"><span className="w-2 h-2 rounded-full" style={{ background: ['var(--primary)', 'var(--text-muted)', 'var(--text-disabled)'][i] }} />{t.label}</span>
-              <span className="tabular-nums text-ink"><strong>{t.count}</strong> <span className="text-ink-3">· {t.pct}%</span></span>
+              <span className="tabular-nums text-ink"><strong>{t.count}</strong><span className="text-ink-3">, {t.pct}%</span></span>
             </div>
           ))}
         </Panel>
@@ -287,7 +287,7 @@ function Overview({ d, onGo, visits }: { d: AnalyticsData; onGo: Go; visits: Vis
               </div>
               <span className="text-right font-semibold text-ink tabular-nums">{f.count}</span>
               <span className="text-right text-ink-2 tabular-nums">{f.rate}%</span>
-              <span className={`text-right tabular-nums ${i > 0 && f.dropOff >= 35 ? 'text-danger font-medium' : 'text-ink-3'}`}>{i === 0 ? '·' : `−${f.dropOff}%`}</span>
+              <span className={`text-right tabular-nums ${i > 0 && f.dropOff >= 35 ? 'text-danger font-medium' : 'text-ink-3'}`}>{i === 0 ? '—' : `−${f.dropOff}%`}</span>
             </div>
           ))}
         </Panel>
@@ -300,7 +300,7 @@ function Overview({ d, onGo, visits }: { d: AnalyticsData; onGo: Go; visits: Vis
           <div className="nx-split" />
           <BarRow label="Within 1 minute" value={d.sla.withinMinute} max={100} suffix="%" />
           <BarRow label="Within 5 minutes" value={d.sla.withinFiveMinutes} max={100} suffix="%" />
-          <button type="button" className="nx-btn sm mt-4" onClick={() => onGo('inbox', 'waiting-human')}>Review handoffs →</button>
+          <button type="button" className="nx-btn sm mt-4" onClick={() => onGo('inbox', 'waiting-human')}>Review handoffs</button>
         </Panel>
       </div>
 
@@ -352,7 +352,7 @@ function VisitOutcomes({ visits, setVisits, onGo }: { visits: VisitBooking[]; se
               <div className="h-[6px] rounded-full bg-surface-raised overflow-hidden my-3" aria-hidden="true">
                 <div className="h-full rounded-full bg-brand" style={{ width: `${st.attendance ?? 0}%` }} />
               </div>
-              <p className="m-0 text-[13px] text-ink-2">{st.booked} booked · {st.attended} attended · {st.missed} missed · {st.won} won{st.upcoming ? ` · ${st.upcoming} upcoming` : ''}</p>
+              <p className="m-0 text-[13px] text-ink-2">{st.booked} booked, {st.attended} attended, {st.missed} missed, {st.won} won{st.upcoming ? `, ${st.upcoming} upcoming` : ''}</p>
               <div className="nx-split" />
               <div className="nx-kv"><span>Spend</span><strong className="text-ink">{rupees(st.spend)}</strong></div>
               <div className="nx-kv"><span>Cost per lead</span><strong className="text-ink">{rupees(st.perLead)}</strong></div>
@@ -489,7 +489,7 @@ function ChannelsTab({ d }: { d: AnalyticsData }) {
               <span className="inline-flex items-center gap-2 text-[14px] font-semibold text-ink"><span className="w-2.5 h-2.5 rounded-full" style={{ background: SERIES[i % SERIES.length] }} />{s.name}</span>
               <span className="text-[12px]"><Change value={s.trend} /></span>
             </div>
-            <p className="m-0 mt-3 text-[26px] font-semibold tracking-[-0.02em] text-ink tabular-nums">{s.leads} <span className="text-[13px] font-normal text-ink-3">leads · {s.share}%</span></p>
+            <p className="m-0 mt-3 text-[26px] font-semibold tracking-[-0.02em] text-ink tabular-nums">{s.leads} <span className="text-[13px] font-normal text-ink-3">leads, {s.share}%</span></p>
             <div className="nx-split" />
             <div className="nx-kv"><span>Conversion</span><strong className="text-ok">{s.conv}%</strong></div>
             <div className="nx-kv"><span>First reply</span><strong className="text-ink">{s.reply}</strong></div>
@@ -564,7 +564,7 @@ function ActivityTab({ d, onGo }: { d: AnalyticsData; onGo: Go }) {
             <span className="text-[12px] text-ink-3 w-[70px] shrink-0 tabular-nums">{a.when}</span>
             <span className="text-[12px] font-medium text-ink-2 w-[78px] shrink-0">{ACTIVITY_LABEL[a.type] || a.type}</span>
             <div className="flex-1 min-w-0 text-[14px] text-ink">{a.text}</div>
-            <button type="button" className="nx-inline-link shrink-0" onClick={() => onGo(a.go.category as NavCategory, a.go.sub as SubCategory)}>Open →</button>
+            <button type="button" className="nx-inline-link shrink-0" onClick={() => onGo(a.go.category as NavCategory, a.go.sub as SubCategory)}>Open</button>
           </div>
         ))}
         {rows.length === 0 && <p className="text-[13px] text-ink-3 py-6 text-center m-0">No activity of this type.</p>}
@@ -651,7 +651,7 @@ export default function AnalyticsView({
             );
           })}
         </div>
-        {!isFirstRun && <span className="hidden md:block text-[12px] text-ink-3 pb-2">{data.range.label} · compared with {data.summary.comparedWith}</span>}
+        {!isFirstRun && <span className="hidden md:block text-[12px] text-ink-3 pb-2">{data.range.label}, compared with {data.summary.comparedWith}</span>}
       </div>
 
       {isFirstRun ? (

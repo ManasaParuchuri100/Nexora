@@ -66,7 +66,7 @@ export function StatCard({
                   : 'text-ink-3'
               }`}
             >
-              {delta.trend === 'up' ? '↑' : delta.trend === 'down' ? '↓' : '→'} {delta.value}
+              {delta.trend === 'up' ? '↑' : delta.trend === 'down' ? '↓' : ''} {delta.value}
             </span>
             <span className="text-ink-3 text-[11px]">{periodText}</span>
           </div>

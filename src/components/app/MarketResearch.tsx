@@ -38,7 +38,7 @@ const KEYWORDS: Array<[string, string, number, string, number]> = [
   ['AI lead automation', 'Commercial', 4800, '#17', 42],
   ['WhatsApp lead management', 'Transactional', 2400, '#9', 31],
   ['AI marketing for small business', 'Commercial', 1900, '#28', 37],
-  ['real estate lead follow-up', 'Transactional', 880, 'Not ranked', 24],
+  ['property lead follow-up', 'Transactional', 880, 'Not ranked', 24],
   ['automated customer engagement', 'Commercial', 1600, '#14', 38],
   ['AI appointment booking', 'Transactional', 720, '#22', 29],
 ];
@@ -80,7 +80,7 @@ export function SeoResearch({ onNotify, onPlan }: { onNotify?: (t: string, d: st
           </div>
         ) : (
           <div className="rounded-[10px] bg-surface-raised p-5 text-[14px] text-ink-2">
-            {sub === 'Backlinks' && 'Sample: 38 referring domains, 6 new this month. Connect Google Search Console in Data sources for real figures.'}
+            {sub === 'Backlinks' && 'Sample: 38 referring domains, 6 new this month. Connect Google Search Console in Data sources for live figures.'}
             {sub === 'Technical audit' && 'Sample checklist: indexing, robots, sitemaps and mobile performance. 4 passed, 2 need review.'}
             {sub === 'Organic traffic' && 'Sample: about 810 organic visits a month, up 6% on the previous month.'}
           </div>
@@ -94,7 +94,7 @@ export function SeoResearch({ onNotify, onPlan }: { onNotify?: (t: string, d: st
 /* ------------------------- AI visibility ------------------------ */
 const AI_ROWS: Array<{ p: string; q: string; vis: 'Absent' | 'Mentioned'; rec: boolean; comp: string; dom: string }> = [
   { p: 'ChatGPT', q: 'Best AI lead automation tools for small businesses', vis: 'Absent', rec: false, comp: 'Atlas Growth', dom: 'atlas.example' },
-  { p: 'ChatGPT', q: 'How to automate real estate enquiries?', vis: 'Mentioned', rec: true, comp: 'Lumen CRM', dom: 'guides.example' },
+  { p: 'ChatGPT', q: 'How to automate property enquiries?', vis: 'Mentioned', rec: true, comp: 'Lumen CRM', dom: 'guides.example' },
   { p: 'Gemini', q: 'Best WhatsApp lead management platform', vis: 'Absent', rec: false, comp: 'Atlas Growth', dom: 'atlas.example' },
   { p: 'Gemini', q: 'How can small firms respond to leads faster?', vis: 'Mentioned', rec: false, comp: 'Lumen CRM', dom: 'industry.example' },
   { p: 'Claude', q: 'What tools connect campaigns and lead follow-ups?', vis: 'Absent', rec: false, comp: 'Lumen CRM', dom: 'lumen.example' },
@@ -162,10 +162,10 @@ export function AiVisibility({ onNotify, onPlan }: { onNotify?: (t: string, d: s
 /* --------------------------- Advertising ------------------------- */
 interface Ad { id: string; adv: string; ch: 'Meta' | 'Google'; fmt: string; headline: string; msg: string; cta: string; span: number; range: string }
 const ADS: Ad[] = [
-  { id: 'a1', adv: 'Atlas Growth', ch: 'Meta', fmt: 'Image', headline: 'Turn enquiries into booked meetings', msg: 'Speed to lead · automation', cta: 'Book a demo →', span: 46, range: '2026-11-03 — 2026-12-18' },
-  { id: 'a2', adv: 'Lumen CRM', ch: 'Google', fmt: 'Search text', headline: 'One inbox. Every conversation.', msg: 'Unified inbox · CRM', cta: 'Start free trial →', span: 21, range: '2026-11-28 — 2026-12-18' },
-  { id: 'a3', adv: 'Atlas Growth', ch: 'Google', fmt: 'Search text', headline: 'Reply to every lead in seconds', msg: 'Speed to lead · response time', cta: 'See how it works →', span: 51, range: '2026-10-29 — 2026-12-19' },
-  { id: 'a4', adv: 'Lumen CRM', ch: 'Meta', fmt: 'Video', headline: 'See your whole pipeline in one place', msg: 'Pipeline visibility', cta: 'Watch the demo →', span: 12, range: '2026-12-07 — 2026-12-19' },
+  { id: 'a1', adv: 'Atlas Growth', ch: 'Meta', fmt: 'Image', headline: 'Turn enquiries into booked meetings', msg: 'Speed to lead, automation', cta: 'Book a demo', span: 46, range: '2026-11-03 — 2026-12-18' },
+  { id: 'a2', adv: 'Lumen CRM', ch: 'Google', fmt: 'Search text', headline: 'One inbox. Every conversation.', msg: 'Unified inbox, CRM', cta: 'Start free trial', span: 21, range: '2026-11-28 — 2026-12-18' },
+  { id: 'a3', adv: 'Atlas Growth', ch: 'Google', fmt: 'Search text', headline: 'Reply to every lead in seconds', msg: 'Speed to lead, response time', cta: 'See how it works', span: 51, range: '2026-10-29 — 2026-12-19' },
+  { id: 'a4', adv: 'Lumen CRM', ch: 'Meta', fmt: 'Video', headline: 'See your whole pipeline in one place', msg: 'Pipeline visibility', cta: 'Watch the demo', span: 12, range: '2026-12-07 — 2026-12-19' },
 ];
 
 export function AdvertisingIntel({ onNotify }: { onNotify?: (t: string, d: string) => void }) {
@@ -194,7 +194,7 @@ export function AdvertisingIntel({ onNotify }: { onNotify?: (t: string, d: strin
             return (
               <article key={a.id} className="rounded-[12px] border border-line-subtle p-5 bg-surface">
                 <p className="m-0 text-[14px] font-semibold text-ink">{a.adv}</p>
-                <p className="m-0 text-[12px] text-ink-3">{a.ch} · {a.fmt}</p>
+                <p className="m-0 text-[12px] text-ink-3">{a.ch}, {a.fmt}</p>
                 <div className="rounded-[10px] bg-surface-raised p-4 mt-3">
                   <p className="m-0 text-[10px] font-semibold tracking-[1.2px] text-ink-3">FICTIONAL CREATIVE CONCEPT</p>
                   <p className="m-0 mt-1.5 text-[16px] font-semibold text-ink">{a.headline}</p>

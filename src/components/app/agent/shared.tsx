@@ -37,11 +37,11 @@ export function Card({ title, sub, action, children, className = '' }: { title?:
   );
 }
 
-/** One question with a quiet set of choices. */
+/** One question with a calm set of choices. */
 export function Choice<T extends string>({ label, hint, options, value, onChange }: { label: string; hint?: string; options: readonly T[]; value: T; onChange: (v: T) => void }) {
   return (
     <div className="nx-field">
-      <label>{label}{hint && <span> · {hint}</span>}</label>
+      <label>{label}{hint && <span>, {hint}</span>}</label>
       <div className="flex flex-wrap gap-[7px]" role="group" aria-label={label}>
         {options.map(o => (
           <button key={o} type="button" aria-pressed={value === o} className={`nx-chip ${value === o ? 'active' : ''}`} onClick={() => onChange(o)}>

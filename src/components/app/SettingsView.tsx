@@ -10,7 +10,6 @@ import {
   Users2, 
   CreditCard, 
   Bell, 
-  Sparkles, 
   Bot, 
   Send, 
   Plus, 
@@ -24,6 +23,7 @@ import {
   UploadCloud
 } from 'lucide-react';
 import { SubCategory } from '../../types';
+import { AiIcon } from '../ui/AiIcon';
 
 export interface OrganizationDocument {
   id: string;
@@ -157,7 +157,6 @@ export default function SettingsView({
     <div className="space-y-[16px] pb-12 animate-fadeIn text-ink select-text">
       
       <PageHeader
-        eyebrow="System / Settings"
         title="Settings"
         subtitle="Teach the AI, connect channels, calibrate qualification, and manage team access."
       />
@@ -169,7 +168,7 @@ export default function SettingsView({
         <div className="lg:col-span-3 border border-line bg-surface-raised rounded-[8px] p-2 space-y-1">
           {[
             { id: 'business', label: 'Business', icon: Building2 },
-            { id: 'ai', label: 'AI Knowledge', icon: Sparkles },
+            { id: 'ai', label: 'AI Knowledge', icon: AiIcon },
             { id: 'channels', label: 'Channels', icon: Radio },
             { id: 'automation', label: 'Automation', icon: Cpu },
             { id: 'team', label: 'Team', icon: Users2 },
@@ -188,7 +187,7 @@ export default function SettingsView({
                 }}
                 className={`w-full flex items-center space-x-2.5 px-3 py-2.5 rounded-[8px] text-xs transition-colors cursor-pointer text-left ${
                   isActive
-                    ? 'bg-surface-hover text-ink font-semibold border-l-2 border-line-strong'
+                    ? 'bg-surface-hover text-ink font-semibold'
                     : 'text-ink-2 hover:text-ink hover:bg-surface-hover'
                 }`}
               >
@@ -402,7 +401,6 @@ export default function SettingsView({
                               </p>
                               <div className="flex items-center space-x-2 text-[11px] text-ink-3 ">
                                 <span>{doc.size}</span>
-                                <span>·</span>
                                 <span className="text-ok flex items-center space-x-0.5">
                                   <Check className="w-2.5 h-2.5" />
                                   <span>Active AI Knowledge</span>
@@ -457,14 +455,14 @@ export default function SettingsView({
                 {/* ┌ Test the AI ───────────────────────────────────┐ (Page 35 spec) */}
                 <div className="p-4 rounded-[8px] bg-surface-raised border border-emerald-500/35 space-y-3">
                   <div className="flex items-center space-x-2">
-                    <Sparkles className="w-3.5 h-3.5 text-ok" />
+                    <AiIcon className="w-3.5 h-3.5 text-ok" />
                     <span className="text-xs uppercase font-semibold text-ok">
                       Test the AI
                     </span>
                   </div>
 
                   <p className="text-[12px] text-ink-2">
-                    Ask a customer question… → see the AI's instant answer live based on your business knowledge.
+                    Ask a customer question and see the AI's instant answer live based on your business knowledge.
                   </p>
 
                   <div className="flex items-center space-x-2">
