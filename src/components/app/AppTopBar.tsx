@@ -242,6 +242,8 @@ export default function AppTopBar({
         {/* Right controls */}
         <div className="flex items-center gap-2 sm:gap-[11px]">
 
+          <span className="hidden xl:inline-flex items-center gap-2 text-[12px] text-ink-3 mr-1 whitespace-nowrap"><span className="w-1.5 h-1.5 rounded-full bg-ok" aria-hidden="true" />Demo workspace · no live actions</span>
+
           <button
             type="button"
             id="topbar-search-button"

@@ -1518,7 +1518,7 @@ export default function LeadsView({
               Real <table> with sticky header, sortable columns, accessibility
              ======================================================== */}
           {viewLayout === 'table' ? (
-            <div className="border-t border-line-subtle bg-transparent -mx-3">
+            <div className="border border-line-subtle bg-surface rounded-[14px] overflow-hidden shadow-card">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead className="sticky top-0 bg-canvas border-b border-line-subtle z-10 text-ink-3 uppercase text-[11px] font-medium tracking-[0.06em]">

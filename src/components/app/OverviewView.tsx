@@ -555,7 +555,6 @@ export default function OverviewView({
         subtitle="A clear view of what needs attention and what is driving growth."
         actions={
           <div className="flex items-center gap-[9px]">
-            {!isFirstRun && <span className="nx-demo">Demo data</span>}
           </div>
         }
       />

@@ -1720,3 +1720,186 @@ table td { padding-top: 15px !important; padding-bottom: 15px !important; }
   padding-left: 28px;
 }
 .nx-create-summary .nx-kv { padding: 9px 0; }
+
+
+/* ==========================================================================
+   PREMIUM POLISH LAYER
+   Same colour tokens. Refines depth, geometry, type, motion and states so every
+   page shares one finish. Kept last so it can refine the rules above.
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius-card: 14px;
+  --radius-control: 10px;
+  --control-height: 40px;
+  --lift-1: 0 1px 2px rgba(15, 23, 42, 0.05), 0 0 0 1px rgba(15, 23, 42, 0.01);
+  --lift-2: 0 2px 4px rgba(15, 23, 42, 0.04), 0 8px 24px -6px rgba(15, 23, 42, 0.10);
+  --lift-3: 0 4px 8px rgba(15, 23, 42, 0.05), 0 20px 44px -10px rgba(15, 23, 42, 0.18);
+  --shadow-card-value: var(--lift-1);
+  --shadow-pop-value: var(--lift-3);
+  --shadow-modal-value: 0 8px 16px rgba(15, 23, 42, 0.08), 0 32px 80px -12px rgba(15, 23, 42, 0.32);
+}
+:root:not([data-theme="light"]) {
+  --lift-1: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 1px 2px rgba(0, 0, 0, 0.30);
+  --lift-2: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 12px 28px -8px rgba(0, 0, 0, 0.55);
+  --lift-3: 0 24px 56px -12px rgba(0, 0, 0, 0.70);
+  --shadow-card-value: var(--lift-1);
+}
+
+/* ---- Type: calm hierarchy, optical spacing --------------------------------- */
+body {
+  font-feature-settings: 'cv11', 'ss03', 'calt';
+  letter-spacing: -0.003em;
+}
+h1, h2, h3, h4 { text-wrap: balance; }
+p { text-wrap: pretty; }
+h1, .page-title { letter-spacing: -0.028em; }
+.nx-sectionhead h2 { font-size: 16px; font-weight: 650; letter-spacing: -0.015em; }
+.nx-sectionhead p { font-size: 13px; color: var(--text-muted); }
+.eyebrow, [class*="tracking-[1.6px]"] { font-feature-settings: 'cv11', 'case'; }
+.nx-number, .tabular-nums { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum', 'cv11'; }
+
+/* ---- Page rhythm ------------------------------------------------------------ */
+main { scroll-behavior: smooth; }
+main > div > div { animation: nxRise .45s var(--ease-out) both; }
+@keyframes nxRise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.grid.gap-\[16px\], .grid.gap-\[17px\], .grid.gap-\[18px\] { gap: 20px; }
+.space-y-\[16px\] > * + *, .space-y-\[18px\] > * + * { margin-top: 20px; }
+
+/* ---- Surfaces: soft depth instead of flat outlines -------------------------- */
+.nx-panel {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--lift-1);
+  transition: box-shadow .25s var(--ease-out), border-color .2s, transform .25s var(--ease-out);
+}
+.nx-pad { padding: 28px; }
+@media (max-width: 767px) { .nx-pad { padding: 20px; } }
+button.nx-panel:hover, a.nx-panel:hover, .nx-panel.cursor-pointer:hover {
+  box-shadow: var(--lift-2);
+  border-color: var(--border);
+  transform: translateY(-2px);
+}
+button.nx-panel:active, .nx-panel.cursor-pointer:active { transform: translateY(0); box-shadow: var(--lift-1); }
+.nx-sectionhead { margin-bottom: 20px; }
+.nx-split { height: 1px; background: var(--border-subtle); margin: 16px 0; }
+.nx-kv { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 7px 0; font-size: 13px; color: var(--text-muted); }
+.nx-kv strong { font-weight: 600; }
+
+/* ---- Metrics ----------------------------------------------------------------- */
+.nx-metric {
+  padding: 22px 24px;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--lift-1);
+  transition: box-shadow .25s var(--ease-out), border-color .2s, transform .25s var(--ease-out);
+}
+.nx-metric:hover { box-shadow: var(--lift-2); border-color: var(--border); transform: translateY(-2px); }
+.nx-metric .nx-number { font-size: 32px; font-weight: 650; letter-spacing: -0.03em; line-height: 1.15; }
+
+/* ---- Buttons ---------------------------------------------------------------- */
+.nx-btn {
+  border-radius: var(--radius-control) !important;
+  font-weight: 550;
+  letter-spacing: -0.005em;
+  border-color: var(--border);
+  box-shadow: 0 1px 1px rgba(15, 23, 42, 0.04);
+  transition: background-color .18s, border-color .18s, color .18s, box-shadow .2s var(--ease-out), transform .12s;
+}
+.nx-btn:hover { border-color: var(--border-strong); box-shadow: 0 2px 6px -1px rgba(15, 23, 42, 0.10); }
+.nx-btn:active { transform: translateY(1px) scale(0.99); box-shadow: none; }
+.nx-btn.primary {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+.nx-btn.primary:hover { box-shadow: 0 6px 16px -4px color-mix(in srgb, var(--primary) 55%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.18); }
+.nx-btn.ghost { box-shadow: none; }
+.nx-btn.ghost:hover { background: var(--accent-subtle); box-shadow: none; }
+.nx-btn:disabled, .nx-btn[disabled] { opacity: .5; cursor: not-allowed; box-shadow: none; transform: none; }
+button { transition: background-color .18s, color .18s, border-color .18s, box-shadow .2s var(--ease-out), opacity .2s; }
+
+/* ---- Inputs ----------------------------------------------------------------- */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea {
+  border-radius: var(--radius-control);
+  transition: border-color .18s, box-shadow .2s var(--ease-out), background-color .18s;
+}
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):hover, select:hover, textarea:hover { border-color: var(--border-strong); }
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus, select:focus, textarea:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 4px var(--accent-subtle);
+  outline: none !important;
+}
+:focus-visible { outline-offset: 3px !important; border-radius: 8px; }
+input::placeholder, textarea::placeholder { color: var(--text-disabled); }
+label { font-weight: 550; color: var(--text-secondary); }
+
+/* ---- Tabs, chips, tags ------------------------------------------------------ */
+.nx-tab { border-radius: 999px; transition: background-color .18s, color .18s, box-shadow .2s var(--ease-out); }
+.nx-tab.active { box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08); }
+.nx-chip { border-radius: 999px !important; transition: background-color .18s, border-color .18s, color .18s, box-shadow .2s var(--ease-out); }
+.nx-chip:hover { border-color: var(--border-strong); }
+.nx-chip.active { box-shadow: 0 0 0 3px var(--accent-subtle); }
+.nx-tag { border-radius: 999px; padding: 3px 10px; font-weight: 600; letter-spacing: 0; }
+[role="tablist"] > [role="tab"] { transition: color .18s, border-color .2s var(--ease-out); }
+
+/* ---- Rows and tables -------------------------------------------------------- */
+.nx-row { padding: 16px 4px; border-top: 1px solid var(--border-subtle); border-radius: 0; transition: background-color .18s; }
+.nx-row:hover { background: color-mix(in srgb, var(--surface-hover) 55%, transparent); }
+.nx-alerticon { border-radius: 12px; }
+table { border-collapse: separate; border-spacing: 0; }
+thead th {
+  font-size: 11px; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--text-muted); background: color-mix(in srgb, var(--surface-raised) 60%, var(--surface));
+  border-bottom: 1px solid var(--border-subtle); padding-top: 12px; padding-bottom: 12px;
+}
+tbody td { border-bottom: 1px solid var(--border-subtle); }
+tbody tr { transition: background-color .15s; }
+tbody tr:hover { background: color-mix(in srgb, var(--surface-hover) 60%, transparent); }
+tbody tr:last-child td { border-bottom: 0; }
+
+/* ---- Progress / bars -------------------------------------------------------- */
+.nx-track { height: 8px; border-radius: 999px; }
+.nx-fill { border-radius: 999px; transition: width .6s var(--ease-out); }
+[role="progressbar"] > div, .rounded-full.overflow-hidden > div { transition: width .6s var(--ease-out); }
+
+/* ---- Navigation shell ------------------------------------------------------- */
+aside nav button, aside nav a { transition: background-color .18s, color .18s, transform .12s; }
+aside nav button:hover { transform: translateX(1px); }
+aside nav button[aria-current="page"], aside nav button.bg-brand-soft {
+  box-shadow: inset 2px 0 0 var(--primary);
+}
+aside nav > div > div:first-child, aside nav .uppercase { letter-spacing: 0.14em; }
+header.sticky {
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom-color: var(--border-subtle);
+}
+
+/* ---- Overlays, drawers, toasts --------------------------------------------- */
+.nx-drawer, [role="dialog"] { border-radius: 18px; box-shadow: var(--shadow-modal-value); }
+.nx-drawer { border-radius: 18px 0 0 18px; }
+.nx-modal { border-radius: 18px; }
+[role="dialog"] { animation: nxPop .28s var(--ease-out) both; }
+@keyframes nxPop { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
+.bg-overlay { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.nx-toast { border-radius: 14px; box-shadow: var(--lift-3); }
+.nx-callout, .nx-insight { border-radius: var(--radius-card); }
+
+/* ---- Details ---------------------------------------------------------------- */
+hr { border-color: var(--border-subtle); }
+img, svg { image-rendering: auto; }
+* { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; border: 3px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-disabled); background-clip: padding-box; border: 3px solid transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+.nx-insight { padding: 20px 24px; gap: 28px; box-shadow: var(--lift-1); }
+.nx-insight .eyebrow, .nx-insight .nx-inline-link { white-space: nowrap; }
+.nx-insight .nx-inline-link { align-self: center; margin-top: 0 !important; font-weight: 600; }

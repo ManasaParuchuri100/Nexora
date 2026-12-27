@@ -598,7 +598,7 @@ export default function CampaignsView({
       </div>
 
       {/* 4. Campaigns Table */}
-      <div className="border-t border-line-subtle -mx-3 overflow-x-auto">
+      <div className="border border-line-subtle bg-surface rounded-[14px] shadow-card overflow-x-auto">
         {/* Table Header with interactive sort triggers */}
         <div className="min-w-[860px] grid grid-cols-12 gap-4 px-3 py-3.5 text-[12px] uppercase tracking-[0.06em] font-medium text-ink-3 border-b border-line-subtle">
           <div 
