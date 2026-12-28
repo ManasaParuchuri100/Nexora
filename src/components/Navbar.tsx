@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Menu, X, Sun, Moon } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { BRAND_COMPANY, BRAND_NAME } from '../config/brand';
+import { MagneticButton } from './ui/motion/MagneticButton';
 
 interface NavbarProps {
   onOpenApp: (mode: 'login' | 'signup') => void;
@@ -48,7 +49,7 @@ export default function Navbar({ onOpenApp, onLaunch }: NavbarProps) {
             <button type="button" className="hidden lg:inline-flex nx-btn ghost" onClick={onLaunch}>Open demo</button>
           )}
           <button type="button" className="hidden sm:inline-flex nx-btn" onClick={() => onOpenApp('login')}>Log in</button>
-          <button type="button" className="nx-btn primary" onClick={() => onOpenApp('signup')}>Get started</button>
+          <MagneticButton className="primary" onClick={() => onOpenApp('signup')}>Get started</MagneticButton>
           <button type="button" className="md:hidden! nx-iconbtn" onClick={() => setOpen(o => !o)} aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'}>
             {open ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>

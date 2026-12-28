@@ -3,6 +3,8 @@ import { ScheduledPost } from '../../types';
 import { formatPostTime, postDate, sameDay, withPostDate } from '../../data/schedule';
 import { Field, NxModal } from './followups/FollowUpKit';
 import { StatusBadge, Tabs } from '../ui';
+import { HoldButton } from '../ui/motion/HoldButton';
+import { startTiltDrag } from '../../lib/dragTilt';
 
 const WEEKDAY_LABELS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const PLATFORMS = ['LinkedIn', 'X (Twitter)', 'Instagram', 'Substack', 'Email'];
@@ -124,6 +126,7 @@ export default function ContentCalendar({
           setDragId(e.post.id);
           ev.dataTransfer.setData('text/plain', e.post.id);
           ev.dataTransfer.effectAllowed = 'move';
+          startTiltDrag(ev);
         }}
         onDragEnd={() => { setDragId(null); setOverKey(null); }}
         onClick={() => setOpenPost(e.post)}
@@ -337,7 +340,7 @@ function PostDialog({
       width={540}
       footer={
         <>
-          {onDelete && !locked && <button type="button" className="nx-btn mr-auto text-danger" onClick={onDelete}>Remove</button>}
+          {onDelete && !locked && <HoldButton className="mr-auto text-danger" onConfirm={onDelete}>Hold to remove</HoldButton>}
           <button type="button" className="nx-btn" onClick={onClose}>Close</button>
           {!locked && <button type="button" className="nx-btn primary" onClick={save}>Reschedule</button>}
         </>

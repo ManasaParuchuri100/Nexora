@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Choice, Card, Switch, TabProps } from './shared';
 import { Emoji, Formality, Length, MESSAGE_CHANNELS, MessageChannel, Scenario, TONES, Tone, composePreview } from './agentData';
+import { ProgressButton } from '../../ui/motion/ProgressButton';
 
 const SCENARIOS: Array<{ id: Scenario; label: string }> = [
   { id: 'first', label: 'Initial response' },
@@ -61,7 +62,7 @@ export default function ToneTab({ cfg, setCfg, onNotify }: TabProps) {
           <Switch on={cfg.matchLanguage} onChange={v => patch({ matchLanguage: v })} label="Match the customer's language" />
         </div>
         <div className="flex justify-end pt-2">
-          <button type="button" className="nx-btn primary" onClick={() => onNotify?.('Communication style saved', `Tone: ${cfg.tone}. Formality: ${cfg.formality}.`)}>Save changes</button>
+          <ProgressButton className="primary" doneLabel="Saved" durationMs={800} onRun={() => onNotify?.('Communication style saved', `Tone: ${cfg.tone}. Formality: ${cfg.formality}.`)}>Save changes</ProgressButton>
         </div>
       </Card>
 

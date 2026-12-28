@@ -1,4 +1,4 @@
-import { copyText } from './settings/store';
+import { copyText, usePersisted } from './settings/store';
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { 
   Copy, 
@@ -20,6 +20,8 @@ import QuickGenerateForm from './creative/QuickGenerateForm';
 import StructuredBriefForms, { StructuredFormsState } from './creative/StructuredBriefForms';
 import OutputWorkspace, { GeneratedVariation } from './creative/OutputWorkspace';
 import { AiIcon } from '../ui/AiIcon';
+import { ExpandSearch } from '../ui/motion/ExpandSearch';
+import { LiquidHeart } from '../ui/motion/LiquidHeart';
 
 interface CreativeLabViewProps {
   activeSubCategory: SubCategory;
@@ -119,6 +121,7 @@ export default function CreativeLabView({
   const [reviewStage, setReviewStage] = useState<ReviewStage>('review');
   const [scheduledSummary, setScheduledSummary] = useState('');
   const [libQuery, setLibQuery] = useState('');
+  const [favorites, setFavorites] = usePersisted<string[]>('nexora_favorite_assets_v1', []);
   const [statusFilter, setStatusFilter] = useState('All');
   const [historyOpen, setHistoryOpen] = useState<string | null>(null);
   const [detailId, setDetailId] = useState<string | null>(null);
@@ -1518,14 +1521,7 @@ Audio: Solo cello harmonics and tactile room tone
             <select value={statusFilter} onChange={e => setStatusFilter(e.target.value)} aria-label="Filter by status" className="w-full sm:w-[170px]">
               {['All', 'Draft', 'Awaiting approval', 'Approved', 'Scheduled', 'Published'].map(o => <option key={o} value={o}>{o === 'All' ? 'All statuses' : o}</option>)}
             </select>
-            <input
-              type="search"
-              value={libQuery}
-              onChange={e => setLibQuery(e.target.value)}
-              placeholder="Search library"
-              aria-label="Search library"
-              className="nx-input w-full sm:w-[220px]"
-            />
+            <ExpandSearch value={libQuery} onChange={setLibQuery} label="Search library" width={240} />
             <div
               className={`text-[12px] shrink-0 ${
                 'text-ink-2'
@@ -1584,12 +1580,15 @@ Audio: Solo cello harmonics and tactile room tone
                       >
                         {asset.type}, {asset.platform}
                       </span>
-                      <span
-                        className={`text-[11px] ${
-                          'text-ink-3'
-                        }`}
-                      >
-                        {asset.createdAt}
+                      <span className="inline-flex items-center gap-1">
+                        <span className="text-[11px] text-ink-3">{asset.createdAt}</span>
+                        <span onClick={e => e.stopPropagation()} onKeyDown={e => e.stopPropagation()}>
+                          <LiquidHeart
+                            on={favorites.includes(asset.id)}
+                            label={favorites.includes(asset.id) ? `Remove ${asset.title} from favourites` : `Add ${asset.title} to favourites`}
+                            onChange={() => setFavorites(prev => (prev.includes(asset.id) ? prev.filter(x => x !== asset.id) : [...prev, asset.id]))}
+                          />
+                        </span>
                       </span>
                     </div>
 

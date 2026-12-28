@@ -4,6 +4,7 @@ import { NavCategory, StatMetric, SubCategory } from '../../types';
 import { AIInsight, EmptyState, PageHeader } from '../ui';
 import RevenueTab from './analytics/RevenueTab';
 import { AnalyticsData, INITIAL_VISITS, Point, RANGES, RangeId, UNATTRIBUTED_LEADS, VISIT_CAMPAIGNS, VISIT_OUTCOMES, VisitBooking, VisitOutcome, getAnalytics, rupees, toCsv, visitStats } from '../../data/analyticsDemo';
+import { ProgressButton } from '../ui/motion/ProgressButton';
 
 interface AnalyticsViewProps {
   activeSubCategory: SubCategory;
@@ -630,10 +631,10 @@ export default function AnalyticsView({
                 {RANGES.map(r => <option key={r.id} value={r.id}>{r.label}</option>)}
               </select>
             </label>
-            <button type="button" onClick={exportCsv} disabled={isFirstRun} className="nx-btn ghost inline-flex items-center gap-1.5">
+            <ProgressButton className="ghost" disabled={isFirstRun} doneLabel="Exported" durationMs={900} onRun={exportCsv}>
               <Download className="w-3.5 h-3.5" />
-              <span>Export CSV</span>
-            </button>
+              Export CSV
+            </ProgressButton>
           </>
         }
       />

@@ -54,6 +54,7 @@ import { BRAND_NAME } from '../config/brand';
 import { setGlobalConversations, useConversations } from '../data/conversations';
 import { getFollowUpsForLead, deleteFollowUp, restoreFollowUp, FollowUp, runFollowUpAutomation } from '../data/followUps';
 import { assertDataIntegrity } from '../lib/pipeline';
+import MotionEnhancers from './app/MotionEnhancers';
 
 interface NexoraAppProps {
   initialMode?: 'login' | 'signup' | 'forgot';
@@ -417,6 +418,7 @@ export default function NexoraApp({
     <div className={`bg-canvas text-ink font-sans relative ${
       isInbox ? 'h-svh overflow-hidden flex flex-col' : 'min-h-svh'
     }`}>
+      <MotionEnhancers />
       {/* Fixed Left Sidebar Navigation (10-item spec) */}
       <AppSidebar
         activeCategory={activeCategory}

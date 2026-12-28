@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import { SubCategory } from '../../types';
 import { AiIcon } from '../ui/AiIcon';
+import { ProgressButton } from '../ui/motion/ProgressButton';
 
 export interface OrganizationDocument {
   id: string;
@@ -313,13 +314,7 @@ export default function SettingsView({
               </div>
 
               <div className="flex items-center justify-end space-x-3 pt-3 border-t border-line-subtle">
-                <button
-                  type="button"
-                  onClick={handleSave}
-                  className="px-4 py-2 bg-brand text-on-brand text-xs font-semibold rounded-[8px]"
-                >
-                  Save changes
-                </button>
+                <ProgressButton className="primary sm" doneLabel="Saved" durationMs={800} onRun={handleSave}>Save changes</ProgressButton>
               </div>
             </div>
           )}
@@ -494,13 +489,7 @@ export default function SettingsView({
               </div>
 
               <div className="flex items-center justify-end space-x-3 pt-3 border-t border-line-subtle">
-                <button
-                  type="button"
-                  onClick={handleSave}
-                  className="px-4 py-2 bg-brand text-on-brand text-xs font-semibold rounded-[8px]"
-                >
-                  Save changes
-                </button>
+                <ProgressButton className="primary sm" doneLabel="Saved" durationMs={800} onRun={handleSave}>Save changes</ProgressButton>
               </div>
             </div>
           )}

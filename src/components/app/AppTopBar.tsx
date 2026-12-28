@@ -18,6 +18,7 @@ import {
 import { NavCategory, SubCategory } from '../../types';
 import { BRAND_NAME, BRAND_COMPANY } from '../../config/brand';
 import { AiIcon } from '../ui/AiIcon';
+import { MagneticButton } from '../ui/motion/MagneticButton';
 
 interface AppTopBarProps {
   activeCategory: NavCategory;
@@ -258,15 +259,14 @@ export default function AppTopBar({
 
           {/* + New */}
           <div className="relative" ref={newMenuRef}>
-            <button
-              type="button"
+            <MagneticButton
               id="topbar-new-button"
               onClick={() => setNewMenuOpen(!newMenuOpen)}
-              className="nx-btn primary sm h-[35px] sm:h-auto"
+              className="primary sm h-[35px] sm:h-auto"
             >
               <Plus className="w-3.5 h-3.5" strokeWidth={2.5} />
               <span className="hidden sm:inline">New</span>
-            </button>
+            </MagneticButton>
 
             {newMenuOpen && (
               <div className={`${menuPanel} w-52 py-1.5`}>

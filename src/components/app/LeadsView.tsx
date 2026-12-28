@@ -63,6 +63,13 @@ import {
 } from '../../data/followUps';
 import FollowUpsView from './followups/FollowUpsView';
 import { AnyFollowUpModal } from './followups/FollowUpKit';
+import { MagneticButton } from '../ui/motion/MagneticButton';
+import { HoldButton } from '../ui/motion/HoldButton';
+import { ProgressButton } from '../ui/motion/ProgressButton';
+import { ExpandSearch } from '../ui/motion/ExpandSearch';
+import { SkeletonReveal } from '../ui/motion/SkeletonReveal';
+import { TableSkeleton } from '../ui/Skeleton';
+import { startTiltDrag } from '../../lib/dragTilt';
 
 type FollowUpModalState = AnyFollowUpModal;
 
@@ -180,12 +187,12 @@ export default function LeadsView({
     if (!getNextFollowUp(l.id)) out.push('No next step');
     return out;
   };
-  // Skeleton loading for 400ms on first render
+  // Skeleton loading on first render, handed over to the content by a shimmer sweep
   const [isLoading, setIsLoading] = useState(true);
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsLoading(false);
-    }, 400);
+    }, 700);
     return () => clearTimeout(timer);
   }, []);
 
@@ -751,6 +758,7 @@ export default function LeadsView({
   const handleDragStart = (e: React.DragEvent<HTMLDivElement>, leadId: string) => {
     e.dataTransfer.setData('text/plain', leadId);
     e.dataTransfer.effectAllowed = 'move';
+    startTiltDrag(e);
   };
 
   const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
@@ -841,14 +849,13 @@ export default function LeadsView({
             {topTab === 'leads' && onNavigateTo && (
               <Button variant="secondary" size="md" onClick={() => onNavigateTo('prospecting', 'default')}>Find customers</Button>
             )}
-            <Button
-              variant="primary"
-              size="md"
-              leadingIcon={<Plus className="w-3.5 h-3.5 stroke-[2.5]" />}
+            <MagneticButton
+              className="primary"
               onClick={topTab === 'leads' ? onAddLeadModal : () => setFollowUpModal({ type: 'new' })}
             >
+              <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
               {topTab === 'leads' ? "Add lead" : "Add"}
-            </Button>
+            </MagneticButton>
           </div>
         }
       />
@@ -1107,27 +1114,7 @@ export default function LeadsView({
               <div className="flex flex-wrap items-center gap-2 relative">
                 
                 {/* Search input */}
-                <div className="relative">
-                  <input
-                    type="text"
-                    aria-label="Search leads"
-                    placeholder="Search leads..."
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    className="text-[13px] px-2.5 py-2 pl-9 pr-7 rounded-none! border-0! border-b! border-b-line-subtle! bg-transparent! text-ink placeholder-ink-3 focus:outline-none focus:border-b-brand! w-48 sm:w-72 transition-all"
-                  />
-                  <Search className="w-4 h-4 text-ink-3 absolute left-3 top-[11px] pointer-events-none" />
-                  {search && (
-                    <button
-                      type="button"
-                      onClick={() => setSearch('')}
-                      className="absolute right-2 top-2 text-ink-3 hover:text-ink cursor-pointer"
-                      aria-label="Clear search"
-                    >
-                      <X className="w-3.5 h-3.5" />
-                    </button>
-                  )}
-                </div>
+                <ExpandSearch value={search} onChange={setSearch} label="Search leads" placeholder="Search leads..." width={260} />
 
                 {/* "+ Filter" Popover Trigger */}
                 <div className="relative">
@@ -1280,15 +1267,10 @@ export default function LeadsView({
 
               {/* Right side: Export CSV button & leads indicator */}
               <div className="flex items-center gap-3">
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  leadingIcon={<Download className="w-3.5 h-3.5" />}
-                  onClick={handleExportCSV}
-                  title="Export filtered leads to CSV"
-                >
+                <ProgressButton className="ghost sm" doneLabel="Exported" durationMs={900} onRun={handleExportCSV}>
+                  <Download className="w-3.5 h-3.5" />
                   Export CSV
-                </Button>
+                </ProgressButton>
                 <div className="text-xs text-ink-3 tabular-nums">
                   {filteredLeads.length} lead{filteredLeads.length === 1 ? '' : 's'}
                 </div>
@@ -1365,9 +1347,9 @@ export default function LeadsView({
                   <span className="text-xs font-medium text-danger">
                     {activeViewChip === 'Archived' ? 'Delete' : 'Archive'} {selectedIds.length} lead{selectedIds.length > 1 ? 's' : ''}? {activeViewChip === 'Archived' ? 'Their conversations and follow-ups are deleted too.' : 'You can restore them from Archived.'}
                   </span>
-                  <Button size="sm" variant="danger" onClick={handleBulkDelete}>
-                    {activeViewChip === 'Archived' ? 'Delete permanently' : 'Confirm archive'}
-                  </Button>
+                  <HoldButton className="sm text-danger" onConfirm={handleBulkDelete}>
+                    {activeViewChip === 'Archived' ? 'Hold to delete' : 'Hold to archive'}
+                  </HoldButton>
                   <Button size="sm" variant="ghost" onClick={() => setIsConfirmingDelete(false)}>
                     Cancel
                   </Button>
@@ -1516,6 +1498,7 @@ export default function LeadsView({
              ======================================================== */}
           {viewLayout === 'table' ? (
             <div className="border border-line-subtle bg-surface rounded-[14px] overflow-hidden shadow-card">
+              <SkeletonReveal loading={isLoading} skeleton={<TableSkeleton rows={7} />}>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead className="sticky top-0 bg-canvas border-b border-line-subtle z-10 text-ink-3 uppercase text-[11px] font-medium tracking-[0.06em]">
@@ -1617,19 +1600,7 @@ export default function LeadsView({
                   </thead>
 
                   <tbody className="divide-y divide-line-subtle">
-                    {isLoading ? (
-                      Array.from({ length: 6 }).map((_, idx) => (
-                        <tr key={`skel-${idx}`} className="animate-pulse">
-                          <td className="py-[18px] pl-3 pr-2 text-left"><div className="w-4 h-4 bg-surface-raised rounded mx-auto" /></td>
-                          <td className="px-6 py-[18px]"><div className="h-4 w-32 bg-surface-raised rounded mb-1" /><div className="h-3 w-20 bg-surface-raised rounded" /></td>
-                          <td className="px-6 py-[18px]"><div className="h-5 w-16 bg-surface-raised rounded-full" /></td>
-                          <td className="px-6 py-[18px]"><div className="h-5 w-16 bg-surface-raised rounded" /></td>
-                          <td className="px-6 py-[18px]"><div className="h-5 w-24 bg-surface-raised rounded-full" /></td>
-                          <td className="px-6 py-[18px] text-right"><div className="h-4 w-16 bg-surface-raised rounded ml-auto" /></td>
-                          <td className="px-6 py-[18px]"><div className="h-4 w-20 bg-surface-raised rounded" /></td>
-                        </tr>
-                      ))
-                    ) : paginatedLeads.length === 0 ? (
+                    {paginatedLeads.length === 0 ? (
                       <tr>
                         <td colSpan={6} className="p-8 text-center text-ink-3">
                           {leads.length === 0 ? (
@@ -1858,6 +1829,7 @@ export default function LeadsView({
                   </tbody>
                 </table>
               </div>
+              </SkeletonReveal>
 
               {/* Table pagination controls with rows per page selector */}
               <div className="p-3.5 border-t border-line-subtle bg-surface-raised flex flex-wrap items-center justify-between gap-3 text-xs text-ink-3">

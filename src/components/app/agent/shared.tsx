@@ -1,6 +1,7 @@
 import React from 'react';
 import { AgentConfig } from './agentData';
 import { NavCategory, SubCategory } from '../../../types';
+import { Toggle } from '../../ui/motion/Toggle';
 
 export interface TabProps {
   cfg: AgentConfig;
@@ -10,17 +11,7 @@ export interface TabProps {
 }
 
 export function Switch({ on, onChange, label, disabled }: { on: boolean; onChange: (v: boolean) => void; label: string; disabled?: boolean }) {
-  return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={on}
-      aria-label={label}
-      disabled={disabled}
-      className={`nx-toggle ${on ? 'on' : ''} ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
-      onClick={() => onChange(!on)}
-    />
-  );
+  return <Toggle on={on} onChange={onChange} label={label} disabled={disabled} />;
 }
 
 export function Card({ title, sub, action, children, className = '' }: { title?: string; sub?: string; action?: React.ReactNode; children: React.ReactNode; className?: string }) {

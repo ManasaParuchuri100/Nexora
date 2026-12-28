@@ -5,6 +5,7 @@ import { PageHeader, Tabs } from '../ui';
 import { usePersisted } from './settings/store';
 import { CHANNEL_OPTIONS, EXCLUDED_SEED, INITIAL_DRAFTS, OutreachDraft, PROSPECTS, Prospect } from '../../data/prospecting';
 import { AiIcon } from '../ui/AiIcon';
+import { LiquidHeart } from '../ui/motion/LiquidHeart';
 
 type Tab = 'recommendations' | 'outreach' | 'activity';
 
@@ -20,6 +21,7 @@ export default function FindCustomersView({ onNavigate, onNotify }: Props) {
   const [dismissed, setDismissed] = usePersisted<string[]>('nexora_prospect_dismissed_v1', []);
   const [drafts, setDrafts] = usePersisted<OutreachDraft[]>('nexora_outreach_v1', INITIAL_DRAFTS);
   const [approved, setApproved] = usePersisted<string[]>('nexora_outreach_approved_v1', []);
+  const [shortlist, setShortlist] = usePersisted<string[]>('nexora_prospect_shortlist_v1', []);
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState(PROSPECTS[0].id);
   const [draftId, setDraftId] = useState(INITIAL_DRAFTS[0].id);
@@ -105,11 +107,17 @@ export default function FindCustomersView({ onNavigate, onNotify }: Props) {
             <section className="nx-panel nx-pad" aria-label={`${current.name} details`}>
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <span className="inline-block text-[11px] font-semibold text-brand bg-brand-soft rounded-full px-2.5 py-0.5 mb-2">AI-recommended prospect</span>
                   <h2 className="text-[24px] font-semibold tracking-[-0.02em] m-0">{current.name}</h2>
                   <p className="m-0 mt-1 text-[13px] text-ink-3">{current.city}, {current.size}</p>
                 </div>
+                <div className="flex items-start gap-2 shrink-0">
+                  <LiquidHeart
+                    on={shortlist.includes(current.id)}
+                    label={shortlist.includes(current.id) ? `Remove ${current.name} from your shortlist` : `Add ${current.name} to your shortlist`}
+                    onChange={() => setShortlist(prev => (prev.includes(current.id) ? prev.filter(x => x !== current.id) : [...prev, current.id]))}
+                  />
                 <div className="text-right shrink-0"><strong className="text-[32px] text-brand tabular-nums">{current.fit}</strong><span className="text-ink-3">/100</span><p className="m-0 text-[12px] text-ink-3">Sample fit score</p></div>
+                </div>
               </div>
 
               <div className="rounded-[10px] border border-line-subtle p-4 mt-5">
@@ -167,7 +175,6 @@ export default function FindCustomersView({ onNavigate, onNotify }: Props) {
 
           {draft && (
             <section className="nx-panel nx-pad nx-create" aria-label={`Outreach to ${draft.company}`}>
-              <span className="inline-block text-[11px] font-semibold text-warn bg-warn-soft rounded-full px-2.5 py-0.5 mb-2">Draft ready</span>
               <h2 className="text-[22px] font-semibold tracking-[-0.02em] m-0">{draft.company}</h2>
               <p className="m-0 mt-1 text-[13px] text-ink-3">{draft.contact}, {draft.role}, fictional profile</p>
 

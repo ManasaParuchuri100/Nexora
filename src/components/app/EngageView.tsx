@@ -41,6 +41,7 @@ import {
   EmptyState 
 } from '../ui';
 import { AiIcon } from '../ui/AiIcon';
+import { Toggle } from '../ui/motion/Toggle';
 
 interface EngageViewProps {
   activeSubCategory: SubCategory;
@@ -1443,13 +1444,10 @@ export default function EngageView({
                 <span className="font-semibold text-ink-3 uppercase text-xs tracking-wider block">Contact preference</span>
                 <p className="m-0 mt-1 text-[12px] text-ink-3">{currentConvo.optedOut ? 'Opted out. Replies and follow-ups are blocked.' : 'Can be messaged.'}</p>
               </div>
-              <button
-                type="button"
-                role="switch"
-                aria-checked={!!currentConvo.optedOut}
-                aria-label="Customer opted out of messages"
-                className={`nx-toggle ${currentConvo.optedOut ? 'on' : ''}`}
-                onClick={() => setConversations(prev => prev.map(c => (c.id === currentConvo.id ? { ...c, optedOut: !c.optedOut } : c)))}
+              <Toggle
+                on={!!currentConvo.optedOut}
+                label="Customer opted out of messages"
+                onChange={() => setConversations(prev => prev.map(c => (c.id === currentConvo.id ? { ...c, optedOut: !c.optedOut } : c)))}
               />
             </div>
 

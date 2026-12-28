@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 
 import { usePersisted } from './settings/store';
+import { LiquidHeart } from '../ui/motion/LiquidHeart';
 
 const Note = ({ children }: { children: React.ReactNode }) => <p className="text-[12px] text-ink-3 mt-3 mb-0">{children}</p>;
 
@@ -193,8 +194,17 @@ export function AdvertisingIntel({ onNotify }: { onNotify?: (t: string, d: strin
             const on = saved.includes(a.id);
             return (
               <article key={a.id} className="rounded-[12px] border border-line-subtle p-5 bg-surface">
-                <p className="m-0 text-[14px] font-semibold text-ink">{a.adv}</p>
-                <p className="m-0 text-[12px] text-ink-3">{a.ch}, {a.fmt}</p>
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="m-0 text-[14px] font-semibold text-ink">{a.adv}</p>
+                    <p className="m-0 text-[12px] text-ink-3">{a.ch}, {a.fmt}</p>
+                  </div>
+                  <LiquidHeart
+                    on={on}
+                    label={on ? `Remove ${a.adv} concept from saved insights` : `Save ${a.adv} concept as an insight`}
+                    onChange={() => { setSaved(p => (on ? p.filter(x => x !== a.id) : [...p, a.id])); onNotify?.(on ? 'Insight removed' : 'Creative insight saved', on ? 'It was removed from your saved insights.' : `${a.adv}'s concept was saved to your growth plan.`); }}
+                  />
+                </div>
                 <div className="rounded-[10px] bg-surface-raised p-4 mt-3">
                   <p className="m-0 text-[10px] font-semibold tracking-[1.2px] text-ink-3">FICTIONAL CREATIVE CONCEPT</p>
                   <p className="m-0 mt-1.5 text-[16px] font-semibold text-ink">{a.headline}</p>
@@ -204,7 +214,6 @@ export function AdvertisingIntel({ onNotify }: { onNotify?: (t: string, d: strin
                 <div className="nx-kv mt-3"><span>Observed span*</span><strong className="text-ink">{a.span} days</strong></div>
                 <p className="m-0 text-[12px] text-ink-3">Sample record {a.range}</p>
                 <p className="m-0 mt-1 text-[12px] text-ink-3">Message: {a.msg}</p>
-                <button type="button" className="nx-btn sm mt-3" aria-pressed={on} onClick={() => { setSaved(p => (on ? p.filter(x => x !== a.id) : [...p, a.id])); onNotify?.(on ? 'Insight removed' : 'Creative insight saved', on ? 'It was removed from your saved insights.' : `${a.adv}'s concept was saved to your growth plan.`); }}>{on ? 'Saved ✓' : 'Save creative insight'}</button>
               </article>
             );
           })}
