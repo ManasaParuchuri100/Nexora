@@ -3,7 +3,6 @@ import { ScheduledPost } from '../../types';
 import { formatPostTime, postDate, sameDay, withPostDate } from '../../data/schedule';
 import { Field, NxModal } from './followups/FollowUpKit';
 import { StatusBadge, Tabs } from '../ui';
-import { HoldButton } from '../ui/motion/HoldButton';
 import { startTiltDrag } from '../../lib/dragTilt';
 
 const WEEKDAY_LABELS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -340,7 +339,7 @@ function PostDialog({
       width={540}
       footer={
         <>
-          {onDelete && !locked && <HoldButton className="mr-auto text-danger" onConfirm={onDelete}>Hold to remove</HoldButton>}
+          {onDelete && !locked && <button type="button" className="nx-btn mr-auto text-danger" onClick={onDelete}>Remove</button>}
           <button type="button" className="nx-btn" onClick={onClose}>Close</button>
           {!locked && <button type="button" className="nx-btn primary" onClick={save}>Reschedule</button>}
         </>

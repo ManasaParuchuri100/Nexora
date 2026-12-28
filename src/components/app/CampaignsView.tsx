@@ -26,8 +26,6 @@ import Pagination from './Pagination';
 import { SAMPLE_BLUEPRINT, generateBlueprintFromForm } from '../../data/campaignBlueprintGenerator';
 import DateRangeCalendarModal, { DateRangeSelection } from './DateRangeCalendarModal';
 import { AiIcon } from '../ui/AiIcon';
-import { MagneticButton } from '../ui/motion/MagneticButton';
-import { ExpandSearch } from '../ui/motion/ExpandSearch';
 
 export type TimelineFilterOption = 'All' | 'Active' | 'Upcoming' | 'Concluded' | 'Q2' | 'Q3' | 'Custom';
 export type ProgressFilterOption = 'All' | 'NotStarted' | 'Early' | 'InProgress' | 'Advanced' | 'Completed';
@@ -385,9 +383,9 @@ export default function CampaignsView({
         title="Campaigns"
         subtitle="Plan, create, approve and measure connected marketing activity."
         actions={
-          <MagneticButton className="primary" onClick={handleOpenCreate}>
+          <button type="button" className="nx-btn primary" onClick={handleOpenCreate}>
             <Plus className="w-4 h-4" /> New campaign
-          </MagneticButton>
+          </button>
         }
       />
 
@@ -483,8 +481,26 @@ export default function CampaignsView({
           })}
         </div>
 
-        <div className="pb-2 sm:pb-0">
-          <ExpandSearch value={search} onChange={setSearch} label="Search campaigns" width={260} />
+        <div className="relative pb-2 sm:pb-0">
+          <input
+            type="text"
+            aria-label="Search campaigns"
+            placeholder="Search campaigns"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="text-[13px] px-2.5 py-2 pl-9 pr-7 rounded-none! border-0! bg-transparent! text-ink placeholder:text-ink-3 focus:outline-none w-full sm:w-64"
+          />
+          <Search className="w-4 h-4 text-ink-3 absolute left-2.5 top-[11px] pointer-events-none" />
+          {search && (
+            <button
+              type="button"
+              onClick={() => setSearch('')}
+              aria-label="Clear search"
+              className="absolute right-1 top-2 min-h-0! p-1 text-ink-3 hover:text-ink cursor-pointer"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          )}
         </div>
       </div>
 

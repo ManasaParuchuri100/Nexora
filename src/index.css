@@ -1960,23 +1960,6 @@ blockquote { margin: 0; padding-left: .42em; }
   100% { transform: translateX(0) scaleX(1) scaleY(1); }
 }
 
-/* 2. Hold to confirm: a fill grows while held and drains back when released early */
-.nx-hold { position: relative; overflow: hidden; isolation: isolate; user-select: none; -webkit-user-select: none; touch-action: none; }
-.nx-hold-fill {
-  position: absolute; inset: 0; z-index: -1; transform: scaleX(0); transform-origin: left center;
-  background: color-mix(in srgb, var(--error) 22%, transparent);
-  transition: transform .38s var(--ease-out);
-}
-.nx-hold.is-holding .nx-hold-fill { transform: scaleX(1); transition: transform var(--hold-ms, 900ms) linear; }
-.nx-hold-label { position: relative; }
-
-/* 3. Magnetic button: the button leans toward the cursor, the label leans further */
-.nx-magnetic { --mx: 0px; --my: 0px; transition: transform .6s cubic-bezier(.34, 1.56, .64, 1), box-shadow .2s, background-color .18s, border-color .18s; }
-.nx-magnetic[data-magnet="on"] { transform: translate3d(var(--mx), var(--my), 0); transition: transform .14s linear, box-shadow .2s, background-color .18s, border-color .18s; }
-.nx-magnetic-label { display: inline-flex; align-items: center; gap: 6px; transition: transform .6s cubic-bezier(.34, 1.56, .64, 1); }
-.nx-magnetic[data-magnet="on"] .nx-magnetic-label { transform: translate3d(calc(var(--mx) * .55), calc(var(--my) * .55), 0); transition: transform .14s linear; }
-.nx-magnetic:active { transform: translate3d(var(--mx), var(--my), 0) scale(.98); }
-
 /* 4. Tab glide: front edge moves first, the back edge catches up */
 .nx-glide-host { position: relative; isolation: isolate; }
 .nx-glide {
@@ -2009,37 +1992,9 @@ blockquote { margin: 0; padding-left: .42em; }
 }
 @keyframes nxShimmer { to { transform: translateX(100%); } }
 
-/* 6. Button to progress bar: the button squeezes into a bar, fills, then returns */
-.nx-prog-wrap { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; }
-.nx-progbtn { position: relative; overflow: hidden; isolation: isolate; width: 100%; min-height: inherit; clip-path: inset(0 0 0 0 round 10px); transition: clip-path .38s var(--ease-out), background-color .3s, border-color .3s; }
-.nx-progbtn-fill { position: absolute; inset: 0; z-index: -1; background: var(--primary); transform: scaleX(0); transform-origin: left center; }
-.nx-progbtn-label { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; transition: opacity .2s, transform .3s var(--ease-out); }
-button.nx-progbtn.is-bar { clip-path: inset(calc(50% - 3px) 0 calc(50% - 3px) 0 round 3px); background: var(--border); border-color: transparent; box-shadow: none; cursor: progress; }
-button.nx-progbtn.is-bar .nx-progbtn-label { opacity: 0; transform: scale(.9); }
-button.nx-progbtn.is-bar .nx-progbtn-fill { animation: nxProgFill var(--prog-ms, 1100ms) cubic-bezier(.4, .1, .3, 1) forwards; }
-@keyframes nxProgFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-button.nx-progbtn.is-done { background: var(--success-background, var(--accent-subtle)); border-color: transparent; color: var(--success, var(--primary)); box-shadow: none; }
-
 /* 7. Origin aware menus: grow from the control that opened them */
 .nx-menu-in { animation: nxMenuGrow .24s var(--ease-out) both !important; }
 @keyframes nxMenuGrow { from { opacity: 0; transform: scale(.8); } to { opacity: 1; transform: scale(1); } }
-
-/* 8. Search that unrolls: the icon stays put, the field grows to the right */
-.nx-xsearch {
-  display: inline-flex; align-items: center; position: relative; height: 36px; width: 36px; overflow: hidden;
-  border-radius: 999px; border: 1px solid var(--border); background: var(--surface);
-  transition: width .36s var(--ease-out), border-color .2s, background-color .2s;
-}
-.nx-xsearch.open { width: var(--xs-w, 240px); max-width: 100%; border-color: var(--border-strong); }
-.nx-xsearch:focus-within { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-.nx-xsearch-btn { flex: none; width: 34px; height: 34px; min-height: 0 !important; display: grid; place-items: center; border: 0 !important; background: transparent !important; color: var(--text-secondary); cursor: pointer; border-radius: 999px !important; padding: 0 !important; }
-.nx-xsearch.open .nx-xsearch-btn { pointer-events: none; }
-.nx-xsearch input {
-  flex: 1 1 auto; min-width: 0; height: 34px; padding: 0 30px 0 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; outline: none;
-  font-size: 13px; opacity: 0; transform: translateX(-10px); transition: opacity .2s, transform .36s var(--ease-out);
-}
-.nx-xsearch.open input { opacity: 1; transform: none; transition-delay: .06s; }
-.nx-xsearch-clear { position: absolute; right: 6px; top: 50%; margin-top: -11px; width: 22px; height: 22px; min-height: 0 !important; display: grid; place-items: center; border: 0 !important; background: transparent !important; color: var(--text-muted); cursor: pointer; padding: 0 !important; border-radius: 999px !important; }
 
 /* 9. Velocity tilt: the dragged copy swings from the grab point */
 .nx-drag-ghost { box-shadow: 0 14px 28px -12px color-mix(in srgb, var(--primary) 38%, hsl(222 60% 6% / .4)) !important; opacity: .96; cursor: grabbing; }
@@ -2070,11 +2025,9 @@ button.nx-progbtn.is-done { background: var(--success-background, var(--accent-s
 @keyframes nxHeartDrain { from { transform: translateY(-2px); } to { transform: translateY(26px); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .nx-toggle::before, .nx-hold-fill, .nx-magnetic, .nx-magnetic-label, .nx-glide, .nx-progbtn, .nx-xsearch, .nx-xsearch input, .nx-heart { transition: none !important; }
+  .nx-toggle::before, .nx-glide, .nx-heart { transition: none !important; }
   .nx-toggle.touched::before, .nx-reveal-in, .nx-reveal-out, .nx-reveal-band, .nx-shimmer::after,
-  .nx-menu-in, .nx-heart.touched .nx-heart-liquid, .nx-heart.touched .nx-heart-wave, .nx-heart.touched .nx-heart-amp,
-  button.nx-progbtn.is-bar .nx-progbtn-fill { animation: none !important; }
-  button.nx-progbtn.is-bar .nx-progbtn-fill { transform: scaleX(1); }
+  .nx-menu-in, .nx-heart.touched .nx-heart-liquid, .nx-heart.touched .nx-heart-wave, .nx-heart.touched .nx-heart-amp { animation: none !important; }
   .nx-reveal-band { display: none; }
   .nx-reveal-in { -webkit-mask-image: none; mask-image: none; }
   .nx-reveal-out { display: none; }

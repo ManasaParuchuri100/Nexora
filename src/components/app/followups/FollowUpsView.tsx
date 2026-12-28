@@ -12,7 +12,6 @@ import {
   getUpcomingCalls,
 } from '../../../data/followUps';
 import { FollowUpRow, FollowUpModals, AnyFollowUpModal, Notify, leadTemperature } from './FollowUpKit';
-import { ExpandSearch } from '../../ui/motion/ExpandSearch';
 
 type Tab = Exclude<FollowUpBucket, never>;
 type OwnerFilter = 'all' | 'ai' | 'people';
@@ -247,7 +246,16 @@ export default function FollowUpsView({
           </div>
 
           <div className="flex items-center gap-2 flex-wrap">
-            <ExpandSearch value={query} onChange={setQuery} label="Search follow-ups" placeholder="Search follow-ups" width={240} />
+            <div className="relative">
+              <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-ink-3 pointer-events-none" />
+              <input
+                className="nx-input pl-8! w-[190px]"
+                placeholder="Search follow-ups"
+                value={query}
+                onChange={e => setQuery(e.target.value)}
+                aria-label="Search follow-ups"
+              />
+            </div>
             <select className="nx-input w-auto!" value={owner} onChange={e => setOwner(e.target.value as OwnerFilter)} aria-label="Owner">
               <option value="all">All owners</option>
               <option value="ai">Engagement Agent</option>

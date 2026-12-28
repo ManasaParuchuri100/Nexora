@@ -6,7 +6,6 @@ import {
 } from '../../data/marketIntel';
 import { usePersisted } from './settings/store';
 import { AdvertisingIntel, AiVisibility, SeoResearch } from './MarketResearch';
-import { ProgressButton } from '../ui/motion/ProgressButton';
 
 type Tab = 'recommendations' | 'competitors' | 'seo' | 'ai' | 'ads' | 'trends' | 'sources';
 
@@ -105,7 +104,7 @@ function Recommendations({ onNavigateTo, onNotify }: Pick<Props, 'onNavigateTo' 
               )}
               {st === 'Approved' && (
                 <>
-                  <ProgressButton className="primary sm" doneLabel="Done" durationMs={1000} onRun={() => run(r.id, r.action.kind)}>{r.action.label}</ProgressButton>
+                  <button type="button" className="nx-btn primary sm" onClick={() => run(r.id, r.action.kind)}>{r.action.label}</button>
                   <button type="button" className="nx-btn sm" onClick={() => set(r.id, 'New')}>Undo approval</button>
                 </>
               )}

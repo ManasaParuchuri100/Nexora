@@ -1,5 +1,4 @@
 import React from 'react';
-import { MagneticButton } from './ui/motion/MagneticButton';
 
 interface HowItWorksProps {
   onOpenApp: () => void;
@@ -27,7 +26,7 @@ export default function HowItWorks({ onOpenApp }: HowItWorksProps) {
         ))}
       </ol>
       <div className="mt-10">
-        <MagneticButton onClick={onOpenApp} className="primary">Get started</MagneticButton>
+        <button type="button" onClick={onOpenApp} className="nx-btn primary">Get started</button>
       </div>
     </section>
   );

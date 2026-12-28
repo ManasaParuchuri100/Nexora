@@ -1,6 +1,5 @@
 import React from 'react';
 import { Clock, Inbox, Users } from 'lucide-react';
-import { MagneticButton } from './ui/motion/MagneticButton';
 
 interface HeroProps {
   onGetStarted: () => void;
@@ -59,7 +58,9 @@ export default function Hero({ onGetStarted, onLearnMore, onLaunch }: HeroProps)
         Nexora answers every enquiry from knowledge you approve, qualifies the lead, and follows up at the right time, so your team only spends time on people who are ready to buy.
       </p>
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-        <MagneticButton onClick={onGetStarted} className="primary h-12 px-6 text-[15px]">Get started</MagneticButton>
+        <button type="button" onClick={onGetStarted} className="nx-btn primary h-12 px-6 text-[15px]">
+          Get started
+        </button>
         {onLaunch ? (
           <button type="button" onClick={onLaunch} className="nx-btn h-12 px-6 text-[15px]">Open the demo workspace</button>
         ) : (

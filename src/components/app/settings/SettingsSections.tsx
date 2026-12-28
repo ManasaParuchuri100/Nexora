@@ -3,7 +3,6 @@ import { Field, NxModal } from '../followups/FollowUpKit';
 import { Badge } from '../../ui';
 import { usePersisted } from './store';
 import { Toggle } from '../../ui/motion/Toggle';
-import { HoldButton } from '../../ui/motion/HoldButton';
 
 type Notify = (title: string, desc: string) => void;
 
@@ -93,7 +92,7 @@ export function TeamSection({ onNotify }: { onNotify?: Notify }) {
                 </select>
                 {confirmId === m.id ? (
                   <span className="flex gap-1.5">
-                    <HoldButton className="sm text-danger" onConfirm={() => { setTeam(prev => prev.filter(x => x.id !== m.id)); setConfirmId(null); onNotify?.('Member removed', `${m.name} no longer has access.`); }}>Hold to remove</HoldButton>
+                    <button type="button" className="nx-btn sm text-danger" onClick={() => { setTeam(prev => prev.filter(x => x.id !== m.id)); setConfirmId(null); onNotify?.('Member removed', `${m.name} no longer has access.`); }}>Confirm</button>
                     <button type="button" className="nx-btn sm" onClick={() => setConfirmId(null)}>Cancel</button>
                   </span>
                 ) : (
@@ -174,7 +173,7 @@ export function ChannelsSection({ onNotify }: { onNotify?: Notify }) {
           width={460}
           footer={
             <>
-              {editing.status === 'Connected' && <HoldButton className="mr-auto text-danger" onConfirm={disconnect}>Hold to disconnect</HoldButton>}
+              {editing.status === 'Connected' && <button type="button" className="nx-btn mr-auto text-danger" onClick={disconnect}>Disconnect</button>}
               <button type="button" className="nx-btn" onClick={() => setEditing(null)}>Cancel</button>
               <button type="button" className="nx-btn primary" onClick={save}>{editing.status === 'Connected' ? 'Save' : 'Connect'}</button>
             </>
@@ -277,7 +276,7 @@ export function AutomationSection({ onNotify }: { onNotify?: Notify }) {
           width={520}
           footer={
             <>
-              {editing !== 'new' && <HoldButton className="mr-auto text-danger" onConfirm={() => { setRules(prev => prev.filter(r => r.id !== (editing as Rule).id)); onNotify?.('Rule deleted', 'The rule was removed.'); setEditing(null); }}>Hold to delete</HoldButton>}
+              {editing !== 'new' && <button type="button" className="nx-btn mr-auto text-danger" onClick={() => { setRules(prev => prev.filter(r => r.id !== (editing as Rule).id)); onNotify?.('Rule deleted', 'The rule was removed.'); setEditing(null); }}>Delete</button>}
               <button type="button" className="nx-btn" onClick={() => setEditing(null)}>Cancel</button>
               <button type="button" className="nx-btn primary" onClick={save}>Save rule</button>
             </>

@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Card, TabProps } from './shared';
 import { setGlobalConversations, getConversations } from '../../../data/conversations';
 import { LogItem, LogStatus, QueueItem } from './agentData';
-import { ProgressButton } from '../../ui/motion/ProgressButton';
 
 const STATUS_TONE: Record<LogStatus, string> = {
   Replied: 'text-ok font-medium',
@@ -73,7 +72,7 @@ export default function ActivityTab({ cfg, setCfg, onNotify }: TabProps) {
                     </>
                   ) : (
                     <>
-                      <ProgressButton className="primary sm" doneLabel="Sent" durationMs={900} onRun={() => resolve(q, 'Sent')}>Approve and send</ProgressButton>
+                      <button type="button" className="nx-btn primary sm" onClick={() => resolve(q, 'Sent')}>Approve and send</button>
                       <button type="button" className="nx-btn sm" onClick={() => { setEditing(q.id); setDraft(q.text); }}>Edit</button>
                       <button type="button" className="nx-btn sm" onClick={() => resolve(q, 'Rejected')}>Reject</button>
                       <button type="button" className="nx-btn ghost sm" onClick={() => skip(q)}>Skip</button>
