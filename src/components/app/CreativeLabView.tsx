@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import { Campaign, GeneratedAsset, ScheduledPost, SubCategory } from '../../types';
 import Pagination from './Pagination';
-import { PageHeader, StatusBadge } from '../ui';
+import { PageHeader, StatusBadge, Tabs } from '../ui';
 import ContentTabs from './ContentTabs';
 import { Field, NxModal } from './followups/FollowUpKit';
 import ReviewAndSchedule, { ReviewStage } from './creative/ReviewAndSchedule';
@@ -1385,15 +1385,17 @@ Audio: Solo cello harmonics and tactile room tone
             {/* Controls: creation mode, campaign link, format */}
             <div className="px-6 sm:px-8 pt-5 pb-4 border-b border-line-subtle space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-                <div className="flex items-center gap-6 shrink-0" role="tablist" aria-label="Creation mode">
-                  {([['quick', 'Quick prompt', AiIcon], ['structured', 'Structured brief', Layers]] as const).map(([id, label, Icon]) => (
-                    <button key={id} type="button" role="tab" aria-selected={createMode === id} onClick={() => setCreateMode(id)}
-                      className={`min-h-0! p-0! py-1.5! bg-transparent! border-0! rounded-none! text-[14px] inline-flex items-center gap-2 cursor-pointer transition-colors ${createMode === id ? 'text-brand font-semibold' : 'text-ink-3 font-medium hover:text-ink'}`}>
-                      <Icon className="w-4 h-4" />
-                      <span>{label}</span>
-                    </button>
-                  ))}
-                </div>
+                <Tabs<'quick' | 'structured'>
+                  label="Creation mode"
+                  panels={false}
+                  className="shrink-0"
+                  value={createMode}
+                  onChange={setCreateMode}
+                  tabs={[
+                    { id: 'quick', label: 'Quick prompt', icon: <AiIcon className="w-4 h-4" /> },
+                    { id: 'structured', label: 'Structured brief', icon: <Layers className="w-4 h-4" /> },
+                  ]}
+                />
 
                 {campaigns.length > 0 && (
                   <label className="flex items-center gap-2 text-[13px] text-ink-3 shrink-0">
@@ -1495,25 +1497,17 @@ Audio: Solo cello harmonics and tactile room tone
               'border-line bg-surface'
             } p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[8px] transition-colors shadow-sm`}
           >
-            <div className="flex items-center space-x-2 overflow-x-auto pb-1 sm:pb-0">
-              {[{ id: 'All', label: 'All', count: assets.length }, ...MAIN_CATEGORIES.map(m => ({
+            <Tabs
+              label="Content type"
+              panels={false}
+              value={typeFilter}
+              onChange={setTypeFilter}
+              tabs={[{ id: 'All', label: 'All', count: assets.length }, ...MAIN_CATEGORIES.map(m => ({
                 id: m.id as string,
                 label: m.label,
                 count: assets.filter(x => getMainCategoryForSub(x.type as CategoryType) === m.id).length,
-              }))].map((f) => {
-                const isSelected = typeFilter === f.id;
-                return (
-                  <button
-                    key={f.id}
-                    type="button"
-                    onClick={() => setTypeFilter(f.id)}
-                    className={`nx-tab ${isSelected ? 'active' : ''}`}
-                  >
-                    {f.label} <span className="nx-tab-count">{f.count}</span>
-                  </button>
-                );
-              })}
-            </div>
+              }))]}
+            />
 
             <select value={statusFilter} onChange={e => setStatusFilter(e.target.value)} aria-label="Filter by status" className="w-full sm:w-[170px]">
               {['All', 'Draft', 'Awaiting approval', 'Approved', 'Scheduled', 'Published'].map(o => <option key={o} value={o}>{o === 'All' ? 'All statuses' : o}</option>)}

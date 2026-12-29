@@ -1,5 +1,6 @@
 import { useTheme } from '../../context/ThemeContext';
 import React, { useState, useEffect } from 'react';
+import { Tabs } from '../ui';
 import { 
   X, 
   Sun, 
@@ -93,45 +94,18 @@ export default function SettingsModal({
         </div>
 
         {/* Tab Navigation Ribbon */}
-        <div className="flex border-b border-line-subtle bg-surface px-6">
-          <button
-            type="button"
-            onClick={() => setActiveTab('appearance')}
-            className={`py-3 px-3.5 text-xs  uppercase tracking-wider transition-all border-b-2 cursor-pointer flex items-center space-x-2 ${
-              activeTab === 'appearance'
-                ? 'border-line-strong text-ink font-semibold bg-surface-hover'
-                : 'border-transparent text-ink-3 hover:text-ink'
-            }`}
-          >
-            <Palette className="w-3.5 h-3.5" />
-            <span>Appearance & Theme</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab('workspace')}
-            className={`py-3 px-3.5 text-xs  uppercase tracking-wider transition-all border-b-2 cursor-pointer flex items-center space-x-2 ${
-              activeTab === 'workspace'
-                ? 'border-line-strong text-ink font-semibold bg-surface-hover'
-                : 'border-transparent text-ink-3 hover:text-ink'
-            }`}
-          >
-            <Sliders className="w-3.5 h-3.5" />
-            <span>Workspace</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab('notifications')}
-            className={`py-3 px-3.5 text-xs  uppercase tracking-wider transition-all border-b-2 cursor-pointer flex items-center space-x-2 ${
-              activeTab === 'notifications'
-                ? 'border-line-strong text-ink font-semibold bg-surface-hover'
-                : 'border-transparent text-ink-3 hover:text-ink'
-            }`}
-          >
-            <Bell className="w-3.5 h-3.5" />
-            <span>Notifications</span>
-          </button>
+        <div className="bg-surface px-5 pt-3 pb-1">
+          <Tabs<'appearance' | 'workspace' | 'notifications'>
+            label="Settings sections"
+            panels={false}
+            value={activeTab}
+            onChange={setActiveTab}
+            tabs={[
+              { id: 'appearance', label: 'Appearance and theme', icon: <Palette className="w-3.5 h-3.5" /> },
+              { id: 'workspace', label: 'Workspace', icon: <Sliders className="w-3.5 h-3.5" /> },
+              { id: 'notifications', label: 'Notifications', icon: <Bell className="w-3.5 h-3.5" /> },
+            ]}
+          />
         </div>
 
         {/* Body Content */}

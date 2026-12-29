@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Choice, Card, Switch, TabProps } from './shared';
 import { Emoji, Formality, Length, MESSAGE_CHANNELS, MessageChannel, Scenario, TONES, Tone, composePreview } from './agentData';
 
+import { Tabs } from '../../ui';
 const SCENARIOS: Array<{ id: Scenario; label: string }> = [
   { id: 'first', label: 'Initial response' },
   { id: 'followup', label: 'Follow-up' },
@@ -66,14 +67,15 @@ export default function ToneTab({ cfg, setCfg, onNotify }: TabProps) {
       </Card>
 
       <Card title="Message preview" sub="A sample message based on the current settings." className="lg:sticky lg:top-[88px]">
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-line-subtle mb-4" role="tablist" aria-label="Message type">
-          {SCENARIOS.map(s => (
-            <button key={s.id} type="button" role="tab" aria-selected={scenario === s.id} onClick={() => setScenario(s.id)}
-              className={`min-h-0! p-0! py-2.5! bg-transparent! border-0! rounded-none! border-b-2! text-[13px] cursor-pointer ${scenario === s.id ? 'border-b-brand! text-ink font-semibold' : 'border-b-transparent! text-ink-3 font-medium hover:text-ink'}`}>
-              {s.label}
-            </button>
-          ))}
-        </div>
+        <Tabs
+          label="Message type"
+          panels={false}
+          size="sm"
+          className="mb-4"
+          value={scenario}
+          onChange={setScenario}
+          tabs={SCENARIOS.map(s => ({ id: s.id, label: s.label }))}
+        />
         <div className="flex items-center gap-2 mb-3 text-[13px] text-ink-3">
           Channel
           <select value={channel} onChange={e => setChannel(e.target.value as MessageChannel)} aria-label="Preview channel" className="bg-transparent! border-0! w-auto! text-ink font-medium text-[13px] min-h-0! h-8 pl-1 pr-2 cursor-pointer">

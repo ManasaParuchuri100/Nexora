@@ -3,27 +3,33 @@ import { useEffect } from 'react';
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------------------------------------------------------------------------------------------
-   Tab pill glide: one indicator per tab list. Its front edge moves first and the back edge
-   catches up, so it stretches as it travels.
+   Tab pill glide: one indicator per tab list, the same everywhere. Its front edge (the one in the
+   direction of travel) arrives first and the back edge catches up, so the pill stretches as it moves.
    --------------------------------------------------------------------------------------------- */
-interface GlideState { el: HTMLElement; mode: 'pill' | 'line'; left: number; right: number }
+const FRONT_MS = 300;
+const BACK_MS = 720;
+const FRONT_EASE = 'cubic-bezier(.22, 1, .36, 1)';
+const BACK_EASE = 'cubic-bezier(.4, .1, .2, 1)';
+
+interface GlideState { el: HTMLElement; left: number }
 const glides = new WeakMap<HTMLElement, GlideState>();
 const tracked = new Set<HTMLElement>();
+/** Re-places the indicator when a tab changes size, for example when its count grows. */
+let sizeWatcher: ResizeObserver | null = null;
+
+const tabsOf = (list: HTMLElement) => Array.from(list.querySelectorAll<HTMLElement>('[role="tab"]'));
 
 function ensureGlide(list: HTMLElement): GlideState | null {
   let g = glides.get(list);
-  const tabs = Array.from(list.querySelectorAll<HTMLElement>(':scope > [role="tab"]'));
-  if (tabs.length < 2) return g ?? null;
-  const mode: 'pill' | 'line' = tabs.some(t => t.classList.contains('nx-tab')) ? 'pill' : 'line';
+  if (tabsOf(list).length < 2) return g ?? null;
   if (!g || !list.contains(g.el)) {
     const el = document.createElement('span');
     el.setAttribute('aria-hidden', 'true');
-    el.className = `nx-glide nx-glide-${mode}`;
+    el.className = 'nx-glide';
     list.appendChild(el);
-    g = { el, mode, left: -1, right: -1 };
+    g = { el, left: -1 };
     glides.set(list, g);
     list.classList.add('nx-glide-host');
-    list.dataset.glide = mode;
   }
   return g;
 }
@@ -31,32 +37,25 @@ function ensureGlide(list: HTMLElement): GlideState | null {
 function placeGlide(list: HTMLElement) {
   const g = ensureGlide(list);
   if (!g) return;
-  const tabs = Array.from(list.querySelectorAll<HTMLElement>(':scope > [role="tab"]'));
-  const sel = tabs.find(t => t.getAttribute('aria-selected') === 'true');
+  const all = tabsOf(list);
+  all.forEach(t => sizeWatcher?.observe(t));
+  const sel = all.find(t => t.getAttribute('aria-selected') === 'true');
   if (!sel || sel.offsetWidth === 0) { g.el.style.opacity = '0'; return; }
-
-  // The built in active styling is replaced by the moving indicator.
-  tabs.forEach(t => {
-    if (g.mode === 'line') t.style.setProperty('border-bottom-color', 'transparent', 'important');
-    else { t.style.setProperty('background-color', 'transparent', 'important'); t.style.setProperty('box-shadow', 'none', 'important'); }
-  });
 
   const left = sel.offsetLeft;
   const right = list.clientWidth - (sel.offsetLeft + sel.offsetWidth);
-  const top = g.mode === 'line' ? sel.offsetTop + sel.offsetHeight - 2 : sel.offsetTop;
-  const height = g.mode === 'line' ? 2 : sel.offsetHeight;
   const first = g.left < 0;
   const movingRight = left > g.left;
-  const quick = '180ms';
-  const slow = '340ms';
-  // Front edge (the one in the direction of travel) uses the short duration.
-  g.el.style.transitionDuration = first || reduced() ? '0ms' : movingRight ? `${slow}, ${quick}, 220ms, 220ms` : `${quick}, ${slow}, 220ms, 220ms`;
+  const edge = (front: boolean) => (front ? `${FRONT_MS}ms ${FRONT_EASE}` : `${BACK_MS}ms ${BACK_EASE}`);
+  g.el.style.transition = first || reduced()
+    ? 'none'
+    : `left ${edge(!movingRight)}, right ${edge(movingRight)}, top ${FRONT_MS}ms ${FRONT_EASE}, height ${FRONT_MS}ms ${FRONT_EASE}, opacity .2s`;
   g.el.style.left = `${left}px`;
   g.el.style.right = `${right}px`;
-  g.el.style.top = `${top}px`;
-  g.el.style.height = `${height}px`;
+  g.el.style.top = `${sel.offsetTop}px`;
+  g.el.style.height = `${sel.offsetHeight}px`;
   g.el.style.opacity = '1';
-  g.left = left; g.right = right;
+  g.left = left;
 }
 
 /* ---------------------------------------------------------------------------------------------
@@ -94,6 +93,7 @@ export default function MotionEnhancers() {
       tracked.forEach(l => { if (!document.contains(l)) tracked.delete(l); });
     };
     const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(refreshGlides); } };
+    sizeWatcher = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(schedule);
 
     const observer = new MutationObserver(records => {
       let glideDirty = false;
@@ -125,6 +125,8 @@ export default function MotionEnhancers() {
     schedule();
     return () => {
       observer.disconnect();
+      sizeWatcher?.disconnect();
+      sizeWatcher = null;
       document.removeEventListener('pointerdown', down, true);
       document.removeEventListener('keydown', key, true);
       window.removeEventListener('resize', onResize);

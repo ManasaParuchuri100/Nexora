@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ChevronDown, ChevronUp, RotateCcw } from 'lucide-react';
 import { CategoryType } from './CategoryNav';
 import { AiIcon } from '../../ui/AiIcon';
+import { Tabs } from '../../ui';
 
 export interface StructuredFormsState {
   emailForm: {
@@ -1433,18 +1434,15 @@ export default function StructuredBriefForms({
           >
             Variations
           </span>
-          <div className="inline-flex gap-4 ml-2">
-            {[1, 3, 5].map((num) => (
-              <button
-                key={num}
-                type="button"
-                onClick={() => onSelectVariationsCount(num)}
-                className={`min-h-0! p-0! py-1! bg-transparent! border-0! rounded-none! border-b-2! text-[14px] cursor-pointer transition-colors ${variationsCount === num ? 'border-b-brand! text-brand font-semibold' : 'border-b-transparent! text-ink-3 font-medium hover:text-ink'}`}
-              >
-                {num}
-              </button>
-            ))}
-          </div>
+          <Tabs
+            label="Variations"
+            panels={false}
+            size="sm"
+            className="ml-2"
+            value={String(variationsCount)}
+            onChange={id => onSelectVariationsCount(Number(id))}
+            tabs={[1, 3, 5].map(n => ({ id: String(n), label: String(n) }))}
+          />
         </div>
 
         {/* Prominent [ GENERATE ] button */}

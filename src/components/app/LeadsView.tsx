@@ -40,7 +40,8 @@ import {
   Badge, 
   BadgeTone,
   Avatar, 
-  EmptyState 
+  EmptyState,
+  Tabs
 } from '../ui';
 import DateRangeCalendarModal, { DateRangeSelection, SortBasis } from './DateRangeCalendarModal';
 import { 
@@ -826,21 +827,18 @@ export default function LeadsView({
         title={topTab === 'leads' ? "Leads & qualification" : "Follow-ups"}
         subtitle={topTab === 'leads' ? "Manage every enquiry through one consistent pipeline." : "Recover conversations without sending unwanted messages."}
         actions={
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-5 text-[13px]" role="tablist" aria-label="Leads sections">
-              {([['leads', 'Leads', leads.length], ['follow-ups', 'Follow-ups', followUpCounts.open]] as const).map(([id, label, count]) => (
-                <button
-                  key={id}
-                  type="button"
-                  role="tab"
-                  aria-selected={topTab === id}
-                  onClick={() => { setTopTab(id); onNavigateSub(id === 'follow-ups' ? 'follow-ups' : 'all-leads'); }}
-                  className={`min-h-0! p-0! bg-transparent! border-0! rounded-none! cursor-pointer ${topTab === id ? 'text-ink font-semibold' : 'text-ink-3 font-medium hover:text-ink'}`}
-                >
-                  {label} <span className="text-ink-3 font-normal tabular-nums ml-0.5">{count}</span>
-                </button>
-              ))}
-            </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <Tabs<'leads' | 'follow-ups'>
+              label="Leads sections"
+              panels={false}
+              className="flex-nowrap!"
+              value={topTab}
+              onChange={id => { setTopTab(id); onNavigateSub(id === 'follow-ups' ? 'follow-ups' : 'all-leads'); }}
+              tabs={[
+                { id: 'leads', label: 'Leads', count: leads.length },
+                { id: 'follow-ups', label: 'Follow-ups', count: followUpCounts.open },
+              ]}
+            />
 
             {topTab === 'leads' && onNavigateTo && (
               <Button variant="secondary" size="md" onClick={() => onNavigateTo('prospecting', 'default')}>Find customers</Button>
@@ -901,12 +899,14 @@ export default function LeadsView({
           {/* Row 2: Saved Views Underline Tabs & Table/Board Switcher */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             
-            {/* Saved Views as Underline Tabs */}
+            {/* Saved views, in the same pill tabs as the rest of the app */}
             <div className="flex items-center gap-3 min-w-0 text-xs">
-            <div className="inline-flex items-center gap-5 overflow-x-auto scrollbar-none max-w-full">
-
-              {/* Built-in Views */}
-              {[
+              <Tabs
+                label="Lead views"
+                panels={false}
+                value={activeViewChip}
+                onChange={handleSelectView}
+                tabs={[
                 { 
                   id: 'All', 
                   label: 'All', 
@@ -914,22 +914,14 @@ export default function LeadsView({
                 },
                 { 
                   id: 'Hot', 
-                  label: (
-                    <span className="inline-flex items-center gap-1">
-                      <Flame className="w-3.5 h-3.5 text-brand" />
-                      Hot
-                    </span>
-                  ), 
+                  label: 'Hot',
+                  icon: <Flame className="w-3.5 h-3.5 text-brand" />, 
                   count: leads.filter(l => deriveTemperature(l.score, l.temperatureOverride) === 'HOT').length 
                 },
                 { 
                   id: 'Needs follow-up', 
-                  label: (
-                    <span className="inline-flex items-center gap-1">
-                      <Clock className="w-3.5 h-3.5 text-warn" />
-                      Needs follow-up
-                    </span>
-                  ), 
+                  label: 'Needs follow-up',
+                  icon: <Clock className="w-3.5 h-3.5 text-warn" />, 
                   count: leads.filter(l => {
                     const task = getNextFollowUp(l.id);
                     if (!task) return false;
@@ -939,119 +931,71 @@ export default function LeadsView({
                 },
                 {
                   id: 'Unattended',
-                  label: (
-                    <span className="inline-flex items-center gap-1">
-                      <AlertTriangle className="w-3.5 h-3.5 text-warn" />
-                      Unattended
-                    </span>
-                  ),
+                  label: 'Unattended',
+                  icon: <AlertTriangle className="w-3.5 h-3.5 text-warn" />,
                   count: leads.filter(l => attentionReasons(l).length > 0).length
                 },
-                ...(archivedLeads.length > 0 ? [{ id: 'Archived', label: <span>Archived</span>, count: archivedLeads.length }] : [])
-              ].map(tab => {
-                const isActive = activeViewChip === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => handleSelectView(tab.id)}
-                    className={`p-0! py-1! min-h-0! bg-transparent! border-0! rounded-none! border-b-2! text-[13px] cursor-pointer transition-colors flex items-center gap-1.5 whitespace-nowrap focus-visible:outline-none ${
-                      isActive
-                        ? 'border-b-brand! text-ink font-semibold'
-                        : 'border-b-transparent! text-ink-3 font-medium hover:text-ink'
-                    }`}
-                  >
-                    <span>{tab.label}</span>
-                    <span className="text-xs tabular-nums font-normal text-ink-3">
-                      {tab.count}
-                    </span>
-                  </button>
-                );
-              })}
-
-              {/* Custom Saved Views */}
-              {savedViews.map(sv => {
-                const isActive = activeViewChip === sv.name;
-                const count = leads.filter(l => (l.company || l.name).toLowerCase().includes(sv.name.toLowerCase())).length;
-                const isEditing = editingViewId === sv.id;
-
-                if (isEditing) {
-                  return (
-                    <div key={sv.id} className="flex items-center gap-1 pb-1.5">
-                      <input
-                        type="text"
-                        value={editingViewName}
-                        onChange={(e) => setEditingViewName(e.target.value)}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter') handleRenameSavedView(sv.id);
-                          if (e.key === 'Escape') setEditingViewId(null);
-                        }}
-                        autoFocus
-                        className="text-xs px-2 py-0.5 rounded border border-line bg-surface text-ink focus:outline-none focus:ring-1 focus:ring-brand w-24"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => handleRenameSavedView(sv.id)}
-                        className="p-1 text-brand hover:text-brand-strong cursor-pointer"
-                        title="Save rename"
-                      >
-                        <Check className="w-3 h-3" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setEditingViewId(null)}
-                        className="p-1 text-ink-3 hover:text-ink cursor-pointer"
-                        title="Cancel rename"
-                      >
-                        <X className="w-3 h-3" />
-                      </button>
-                    </div>
-                  );
-                }
-
-                return (
-                  <div
-                    key={sv.id}
-                    className={`group/view flex items-center gap-1 py-1 border-b-2 transition-colors ${
-                      isActive ? 'border-brand text-ink font-semibold' : 'border-transparent text-ink-3 hover:text-ink'
-                    }`}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => handleSelectView(sv.name)}
-                      className="text-[13px] font-medium cursor-pointer min-h-0! flex items-center gap-1.5 whitespace-nowrap focus-visible:outline-none"
-                    >
-                      <span>{sv.name}</span>
-                      <span className="text-xs tabular-nums font-normal text-ink-3">
-                        {count}
-                      </span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setEditingViewId(sv.id);
-                        setEditingViewName(sv.name);
-                      }}
-                      className="opacity-0 group-hover/view:opacity-100 min-h-0! p-0.5 hover:text-ink cursor-pointer text-ink-3 transition-opacity"
-                      title="Rename view"
-                      aria-label={`Rename ${sv.name} view`}
-                    >
-                      <Edit2 className="w-2.5 h-2.5" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleDeleteSavedView(sv.id, sv.name)}
-                      className="opacity-0 group-hover/view:opacity-100 min-h-0! p-0.5 hover:text-danger cursor-pointer text-ink-3 transition-opacity"
-                      title="Delete view"
-                      aria-label={`Delete ${sv.name} view`}
-                    >
-                      <X className="w-2.5 h-2.5" />
-                    </button>
-                  </div>
-                );
-              })}
-
-            </div>
+                ...(archivedLeads.length > 0 ? [{ id: 'Archived', label: 'Archived', count: archivedLeads.length }] : []),
+                  ...savedViews.map(sv => {
+                    const count = leads.filter(l => (l.company || l.name).toLowerCase().includes(sv.name.toLowerCase())).length;
+                    if (editingViewId === sv.id) {
+                      return {
+                        id: sv.name,
+                        label: sv.name,
+                        editing: (
+                          <div className="flex items-center gap-1 px-1">
+                            <input
+                              type="text"
+                              value={editingViewName}
+                              onChange={(e) => setEditingViewName(e.target.value)}
+                              onKeyDown={(e) => {
+                                if (e.key === 'Enter') handleRenameSavedView(sv.id);
+                                if (e.key === 'Escape') setEditingViewId(null);
+                              }}
+                              autoFocus
+                              aria-label="View name"
+                              className="text-xs px-2 py-0.5 rounded border border-line bg-surface text-ink w-24"
+                            />
+                            <button type="button" onClick={() => handleRenameSavedView(sv.id)} className="p-1 text-brand hover:text-brand-strong cursor-pointer" title="Save rename" aria-label="Save rename">
+                              <Check className="w-3 h-3" />
+                            </button>
+                            <button type="button" onClick={() => setEditingViewId(null)} className="p-1 text-ink-3 hover:text-ink cursor-pointer" title="Cancel rename" aria-label="Cancel rename">
+                              <X className="w-3 h-3" />
+                            </button>
+                          </div>
+                        ),
+                      };
+                    }
+                    return {
+                      id: sv.name,
+                      label: sv.name,
+                      count,
+                      after: (
+                        <span className="group/view inline-flex items-center -ml-1 mr-1">
+                          <button
+                            type="button"
+                            onClick={() => { setEditingViewId(sv.id); setEditingViewName(sv.name); }}
+                            className="opacity-0 focus-visible:opacity-100 group-hover/view:opacity-100 min-h-0! p-1 hover:text-ink cursor-pointer text-ink-3 transition-opacity"
+                            title="Rename view"
+                            aria-label={`Rename ${sv.name} view`}
+                          >
+                            <Edit2 className="w-2.5 h-2.5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteSavedView(sv.id, sv.name)}
+                            className="opacity-0 focus-visible:opacity-100 group-hover/view:opacity-100 min-h-0! p-1 hover:text-danger cursor-pointer text-ink-3 transition-opacity"
+                            title="Delete view"
+                            aria-label={`Delete ${sv.name} view`}
+                          >
+                            <X className="w-2.5 h-2.5" />
+                          </button>
+                        </span>
+                      ),
+                    };
+                  }),
+                ]}
+              />
               {/* "+ Save view" / inline input */}
               {isAddingView ? (
                 <div className="flex items-center gap-1.5 px-1">
@@ -1086,21 +1030,18 @@ export default function LeadsView({
             </div>
 
             {/* View Switcher: Table / Board SegmentedControl */}
-            <div className="shrink-0 self-start sm:self-auto pb-1">
-              <div className="flex items-center gap-4 text-[13px]">
-                {([['table', 'Table', List], ['board', 'Board', LayoutGrid]] as const).map(([id, label, Icon]) => (
-                  <button
-                    key={id}
-                    type="button"
-                    aria-pressed={viewLayout === id}
-                    onClick={() => setViewLayout(id)}
-                    className={`min-h-0! p-0! bg-transparent! border-0! rounded-none! inline-flex items-center gap-1.5 cursor-pointer ${viewLayout === id ? 'text-brand font-semibold' : 'text-ink-3 font-medium hover:text-ink'}`}
-                  >
-                    <Icon className="w-3.5 h-3.5" />
-                    {label}
-                  </button>
-                ))}
-              </div>
+            <div className="shrink-0 self-start sm:self-auto">
+              <Tabs<'table' | 'board'>
+                label="Leads layout"
+                panels={false}
+                size="sm"
+                value={viewLayout}
+                onChange={setViewLayout}
+                tabs={[
+                  { id: 'table', label: 'Table', icon: <List className="w-3.5 h-3.5" /> },
+                  { id: 'board', label: 'Board', icon: <LayoutGrid className="w-3.5 h-3.5" /> },
+                ]}
+              />
             </div>
           </div>
 

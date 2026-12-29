@@ -1549,22 +1549,6 @@ table td { padding-top: 15px !important; padding-bottom: 15px !important; }
 .nx-menu button:hover { background: var(--surface-hover); }
 .nx-menu button.danger { color: var(--error); }
 
-.nx-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 0 !important;
-  padding: 8px 12px;
-  border-radius: var(--radius-control) !important;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--text-secondary);
-  cursor: pointer;
-  transition: background-color .15s, color .15s;
-}
-.nx-tab:hover { color: var(--text-primary); }
-.nx-tab.active { background: var(--accent-subtle); color: var(--primary); }
-.nx-tab-count { font-size: 11px; opacity: .8; font-variant-numeric: tabular-nums; }
 .nx-groupHead {
   font-size: 11px;
   font-weight: 800;
@@ -1808,8 +1792,6 @@ input::placeholder, textarea::placeholder { color: var(--text-disabled); }
 label { font-weight: 550; color: var(--text-secondary); }
 
 /* ---- Tabs, chips, tags ------------------------------------------------------ */
-.nx-tab { border-radius: 999px; transition: background-color .18s, color .18s, box-shadow .2s var(--ease-out); }
-.nx-tab.active { box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08); }
 .nx-chip { border-radius: 999px !important; transition: background-color .18s, border-color .18s, color .18s, box-shadow .2s var(--ease-out); }
 .nx-chip:hover { border-color: var(--border-strong); }
 .nx-chip.active { box-shadow: 0 0 0 3px var(--accent-subtle); }
@@ -1886,7 +1868,7 @@ img, svg { image-rendering: auto; }
 /* Shadows pick up the colour of what they sit on */
 .nx-btn.primary { box-shadow: var(--shadow-brand), inset 0 1px 0 rgba(255, 255, 255, 0.16); }
 .nx-btn.primary:hover { box-shadow: var(--shadow-brand), 0 8px 18px -6px color-mix(in srgb, var(--primary) 60%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.18); }
-.nx-chip.active, .nx-tab.active { box-shadow: var(--shadow-brand-soft); }
+.nx-chip.active { box-shadow: var(--shadow-brand-soft); }
 .nx-insight, .nx-callout { box-shadow: var(--shadow-brand-soft); }
 .nx-toast { box-shadow: var(--shadow-deep); }
 
@@ -1960,15 +1942,44 @@ blockquote { margin: 0; padding-left: .42em; }
   100% { transform: translateX(0) scaleX(1) scaleY(1); }
 }
 
-/* 4. Tab glide: front edge moves first, the back edge catches up */
-.nx-glide-host { position: relative; isolation: isolate; }
+/* 4. Tabs. One pill style everywhere, and one indicator that glides: its front edge moves first and the back edge catches up. */
+.nx-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; position: relative; isolation: isolate; }
+.nx-tab {
+  position: relative;
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 0 !important; padding: 8px 14px;
+  border: 0 !important; border-radius: 999px !important;
+  background: transparent; box-shadow: none;
+  font-size: 14px; font-weight: 600; line-height: 1.25;
+  color: var(--text-secondary); cursor: pointer; white-space: nowrap;
+  transition: color .3s cubic-bezier(.3, .8, .25, 1), background-color .2s;
+}
+@media (max-width: 640px) { .nx-tab { padding: 7px 11px; font-size: 13.5px; } }
+.nx-tabs-sm { flex-wrap: nowrap; gap: 0; }
+.nx-tabs-sm .nx-tab { gap: 5px; padding: 6px 8px; font-size: 13px; }
+.nx-tab svg { flex: none; }
+.nx-tab:hover:not(.active):not([aria-selected="true"]) { color: var(--text-primary); background: color-mix(in srgb, var(--primary) 7%, transparent); }
+.nx-tab.active, .nx-tab[aria-selected="true"] { color: var(--primary); }
+.nx-tab-count {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1;
+  color: var(--text-muted); background: color-mix(in srgb, var(--text-primary) 7%, transparent);
+  transition: color .3s, background-color .3s;
+}
+.nx-tabs-sm .nx-tab-count { min-width: 0; height: auto; padding: 0; font-size: 12px; background: transparent !important; }
+.nx-tab.active .nx-tab-count, .nx-tab[aria-selected="true"] .nx-tab-count { color: var(--primary); background: color-mix(in srgb, var(--primary) 16%, transparent); }
+.nx-tab-count.warn, .nx-tab.active .nx-tab-count.warn, .nx-tab[aria-selected="true"] .nx-tab-count.warn { color: var(--warning); background: var(--warning-background); }
+
 .nx-glide {
   position: absolute; z-index: -1; pointer-events: none; opacity: 0;
-  transition-property: left, right, top, height;
-  transition-timing-function: cubic-bezier(.3, .8, .25, 1);
+  background: color-mix(in srgb, var(--primary) 11%, var(--surface));
+  border-radius: 999px;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--primary) 22%, transparent),
+    0 1px 2px color-mix(in srgb, var(--primary) 16%, transparent),
+    0 6px 14px -8px color-mix(in srgb, var(--primary) 45%, transparent);
 }
-.nx-glide-pill { background: var(--accent-subtle); border-radius: 999px; box-shadow: var(--shadow-brand-soft); }
-.nx-glide-line { background: var(--primary); border-radius: 2px; z-index: 1; }
 
 /* 5. Skeleton handoff: one sweep wipes the skeleton away and uncovers the content */
 @property --nx-sweep { syntax: '<percentage>'; inherits: false; initial-value: -14%; }
@@ -2025,7 +2036,7 @@ blockquote { margin: 0; padding-left: .42em; }
 @keyframes nxHeartDrain { from { transform: translateY(-2px); } to { transform: translateY(26px); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .nx-toggle::before, .nx-glide, .nx-heart { transition: none !important; }
+  .nx-toggle::before, .nx-glide, .nx-tab, .nx-tab-count, .nx-heart { transition: none !important; }
   .nx-toggle.touched::before, .nx-reveal-in, .nx-reveal-out, .nx-reveal-band, .nx-shimmer::after,
   .nx-menu-in, .nx-heart.touched .nx-heart-liquid, .nx-heart.touched .nx-heart-wave, .nx-heart.touched .nx-heart-amp { animation: none !important; }
   .nx-reveal-band { display: none; }

@@ -1,4 +1,5 @@
 import React from 'react';
+import { Tabs } from '../ui';
 import { SubCategory } from '../../types';
 
 export type ContentTab = 'create' | 'schedule' | 'library';
@@ -31,27 +32,12 @@ export default function ContentTabs({
     { id: 'library', label: 'Library', count: libraryCount },
   ];
   return (
-    <div className="flex items-center gap-7 border-b border-line-subtle" role="tablist" aria-label="Content sections">
-      {tabs.map(t => {
-        const on = active === t.id;
-        return (
-          <button
-            key={t.id}
-            type="button"
-            role="tab"
-            id={`content-tab-${t.id}`}
-            aria-selected={on}
-            aria-controls={`content-panel-${t.id}`}
-            onClick={() => onNavigate(TAB_TARGET[t.id])}
-            className={`min-h-0! p-0! py-3! bg-transparent! border-0! rounded-none! border-b-2! text-[14px] cursor-pointer transition-colors flex items-center gap-1.5 ${
-              on ? 'border-b-brand! text-ink font-semibold' : 'border-b-transparent! text-ink-3 font-medium hover:text-ink'
-            }`}
-          >
-            {t.label}
-            {t.count !== undefined && <span className="text-xs tabular-nums font-normal text-ink-3">{t.count}</span>}
-          </button>
-        );
-      })}
-    </div>
+    <Tabs<ContentTab>
+      label="Content sections"
+      idPrefix="content"
+      value={active}
+      onChange={id => onNavigate(TAB_TARGET[id])}
+      tabs={tabs}
+    />
   );
 }

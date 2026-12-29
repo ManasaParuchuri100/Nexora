@@ -3,6 +3,7 @@ import { Card, TabProps } from './shared';
 import { setGlobalConversations, getConversations } from '../../../data/conversations';
 import { LogItem, LogStatus, QueueItem } from './agentData';
 
+import { Tabs } from '../../ui';
 const STATUS_TONE: Record<LogStatus, string> = {
   Replied: 'text-ok font-medium',
   Delivered: 'text-ink-2',
@@ -86,15 +87,14 @@ export default function ActivityTab({ cfg, setCfg, onNotify }: TabProps) {
       </Card>
 
       <Card title="Delivery log" sub="All messages sent by the agent, most recent first.">
-        <div className="flex flex-wrap items-center gap-6 border-b border-line-subtle" role="tablist" aria-label="Filter messages">
-          {filters.map(f => (
-            <button key={f} type="button" role="tab" aria-selected={filter === f} onClick={() => setFilter(f)}
-              className={`min-h-0! p-0! py-2.5! bg-transparent! border-0! rounded-none! border-b-2! text-[13px] cursor-pointer flex items-center gap-1.5 ${filter === f ? 'border-b-brand! text-ink font-semibold' : 'border-b-transparent! text-ink-3 font-medium hover:text-ink'}`}>
-              {f}
-              <span className="text-xs tabular-nums font-normal text-ink-3">{f === 'All' ? cfg.log.length : cfg.log.filter(l => l.status === f).length}</span>
-            </button>
-          ))}
-        </div>
+        <Tabs
+          label="Filter messages"
+          panels={false}
+          className="mb-1"
+          value={filter}
+          onChange={setFilter}
+          tabs={filters.map(f => ({ id: f, label: f, count: f === 'All' ? cfg.log.length : cfg.log.filter(l => l.status === f).length }))}
+        />
         {rows.map(l => (
           <div key={l.id} className="grid grid-cols-[64px_minmax(0,1fr)_auto] gap-x-4 items-start py-4 border-b border-line-subtle last:border-0">
             <span className="text-[12px] text-ink-3 pt-0.5 tabular-nums">{l.when}</span>

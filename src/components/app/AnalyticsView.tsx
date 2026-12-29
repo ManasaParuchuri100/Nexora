@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { CalendarRange, Download } from 'lucide-react';
 import { NavCategory, StatMetric, SubCategory } from '../../types';
-import { AIInsight, EmptyState, PageHeader } from '../ui';
+import { AIInsight, EmptyState, PageHeader, Tabs } from '../ui';
 import RevenueTab from './analytics/RevenueTab';
 import { AnalyticsData, INITIAL_VISITS, Point, RANGES, RangeId, UNATTRIBUTED_LEADS, VISIT_CAMPAIGNS, VISIT_OUTCOMES, VisitBooking, VisitOutcome, getAnalytics, rupees, toCsv, visitStats } from '../../data/analyticsDemo';
 
@@ -368,14 +368,19 @@ function VisitOutcomes({ visits, setVisits, onGo }: { visits: VisitBooking[]; se
         {' '}{UNATTRIBUTED_LEADS} leads have no campaign and are not counted above, so they stay visible here.
         {' '}Select a campaign to see the {visitStats(visits, campaign ?? undefined).attended} attended records behind its figure.
       </p>
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-line-subtle" role="tablist" aria-label="Visit list">
-        {([['all', 'All bookings'], ['attended', `Attended (${visitStats(visits, campaign ?? undefined).attended})`], ['missed', `Review missed visits (${missed})`]] as const).map(([id, label]) => (
-          <button key={id} type="button" role="tab" aria-selected={view === id} onClick={() => setView(id)}
-            className={`min-h-0! p-0! py-2.5! bg-transparent! border-0! rounded-none! border-b-2! text-[13px] cursor-pointer ${view === id ? 'border-b-brand! text-ink font-semibold' : 'border-b-transparent! text-ink-3 font-medium hover:text-ink'}`}>
-            {label}
-          </button>
-        ))}
-        <button type="button" className="min-h-0! p-0! bg-transparent! border-0! text-[13px] text-brand font-medium hover:underline cursor-pointer ml-auto" onClick={() => { setVisits(INITIAL_VISITS); setCampaign(null); setView('all'); }}>
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+        <Tabs
+          label="Visit list"
+          panels={false}
+          value={view}
+          onChange={setView}
+          tabs={[
+            { id: 'all', label: 'All bookings' },
+            { id: 'attended', label: 'Attended', count: visitStats(visits, campaign ?? undefined).attended },
+            { id: 'missed', label: 'Review missed visits', count: missed },
+          ]}
+        />
+        <button type="button" className="nx-inline-link" onClick={() => { setVisits(INITIAL_VISITS); setCampaign(null); setView('all'); }}>
           Reset example
         </button>
       </div>
@@ -549,15 +554,14 @@ function ActivityTab({ d, onGo }: { d: AnalyticsData; onGo: Go }) {
   return (
     <section className="nx-panel nx-pad">
       <div className="nx-sectionhead"><div><h2>Activity log</h2><p>What your team and the AI did, newest first.</p></div></div>
-      <div className="flex flex-wrap items-center gap-6 border-b border-line-subtle mb-1" role="tablist" aria-label="Filter activity">
-        {types.map(t => (
-          <button key={t} type="button" role="tab" aria-selected={filter === t} onClick={() => setFilter(t)}
-            className={`min-h-0! p-0! py-2.5! bg-transparent! border-0! rounded-none! border-b-2! text-[13px] cursor-pointer transition-colors flex items-center gap-1.5 ${filter === t ? 'border-b-brand! text-ink font-semibold' : 'border-b-transparent! text-ink-3 font-medium hover:text-ink'}`}>
-            {t === 'All' ? 'All' : ACTIVITY_LABEL[t] || t}
-            <span className="text-xs tabular-nums font-normal text-ink-3">{count(t)}</span>
-          </button>
-        ))}
-      </div>
+      <Tabs
+        label="Filter activity"
+        panels={false}
+        className="mb-2"
+        value={filter}
+        onChange={setFilter}
+        tabs={types.map(t => ({ id: t, label: t === 'All' ? 'All' : ACTIVITY_LABEL[t] || t, count: count(t) }))}
+      />
       <div>
         {rows.map(a => (
           <div key={a.id} className="nx-row">
@@ -638,19 +642,14 @@ export default function AnalyticsView({
         }
       />
 
-      <div className="flex items-center justify-between gap-4 border-b border-line-subtle">
-        <div className="flex items-center gap-7" role="tablist" aria-label="Analytics sections">
-          {TABS.map(t => {
-            const on = tab === t.id;
-            return (
-              <button key={t.id} type="button" role="tab" id={`analytics-tab-${t.id}`} aria-selected={on} aria-controls={`analytics-panel-${t.id}`}
-                onClick={() => { setTab(t.id); onNavigateSub(t.id === 'activity' ? 'activity-log' : t.id); }}
-                className={`min-h-0! p-0! py-3! bg-transparent! border-0! rounded-none! border-b-2! text-[14px] cursor-pointer transition-colors ${on ? 'border-b-brand! text-ink font-semibold' : 'border-b-transparent! text-ink-3 font-medium hover:text-ink'}`}>
-                {t.label}
-              </button>
-            );
-          })}
-        </div>
+      <div className="flex items-center justify-between gap-4">
+        <Tabs<AnalyticsTab>
+          label="Analytics sections"
+          idPrefix="analytics"
+          value={tab}
+          onChange={id => { setTab(id); onNavigateSub(id === 'activity' ? 'activity-log' : id); }}
+          tabs={TABS}
+        />
         {!isFirstRun && <span className="hidden md:block text-[12px] text-ink-3 pb-2">{data.range.label}, compared with {data.summary.comparedWith}</span>}
       </div>
 

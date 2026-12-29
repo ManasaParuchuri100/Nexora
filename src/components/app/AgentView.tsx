@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { NavCategory, SubCategory } from '../../types';
 import { useConversations } from '../../data/conversations';
-import { PageHeader } from '../ui';
+import { PageHeader, Tabs } from '../ui';
 import { Card, Switch, TabProps, channelDot } from './agent/shared';
 import { MESSAGE_CHANNELS, composePreview, useAgent, useConnectedChannels } from './agent/agentData';
 import ToneTab from './agent/ToneTab';
@@ -163,18 +163,13 @@ export default function AgentView({ onNavigate, onNotify, initialTab }: AgentVie
         }
       />
 
-      <div className="flex items-center gap-7 border-b border-line-subtle overflow-x-auto" role="tablist" aria-label="Engagement agent sections">
-        {tabs.map(t => {
-          const on = tab === t.id;
-          return (
-            <button key={t.id} type="button" role="tab" id={`agent-tab-${t.id}`} aria-selected={on} aria-controls={`agent-panel-${t.id}`} onClick={() => setTab(t.id)}
-              className={`min-h-0! p-0! py-3! bg-transparent! border-0! rounded-none! border-b-2! text-[14px] cursor-pointer whitespace-nowrap flex items-center gap-1.5 transition-colors ${on ? 'border-b-brand! text-ink font-semibold' : 'border-b-transparent! text-ink-3 font-medium hover:text-ink'}`}>
-              {t.label}
-              {t.count !== undefined && <span className="text-xs tabular-nums font-normal text-warn">{t.count}</span>}
-            </button>
-          );
-        })}
-      </div>
+      <Tabs<AgentTab>
+        label="Engagement agent sections"
+        idPrefix="agent"
+        value={tab}
+        onChange={setTab}
+        tabs={tabs.map(t => ({ ...t, countTone: 'warn' as const }))}
+      />
 
       <div role="tabpanel" id={`agent-panel-${tab}`} aria-labelledby={`agent-tab-${tab}`}>
         {tab === 'overview' && <Overview {...props} go={setTab} />}

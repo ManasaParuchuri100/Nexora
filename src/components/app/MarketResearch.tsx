@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 
 import { usePersisted } from './settings/store';
 import { LiquidHeart } from '../ui/motion/LiquidHeart';
+import { Tabs } from '../ui';
 
 const Note = ({ children }: { children: React.ReactNode }) => <p className="text-[12px] text-ink-3 mt-3 mb-0">{children}</p>;
 
@@ -59,11 +60,14 @@ export function SeoResearch({ onNotify, onPlan }: { onNotify?: (t: string, d: st
       <section className="nx-panel nx-pad">
         <h2 className="text-[16px] font-semibold m-0">Search performance &amp; opportunities</h2>
         <p className="m-0 mt-1 text-[13px] text-ink-3">Discover keywords, benchmark competitors and identify site improvements.</p>
-        <div className="flex flex-wrap gap-[7px] my-4" role="group" aria-label="SEO views">
-          {(['Keywords', 'Competitor gaps', 'Backlinks', 'Technical audit', 'Organic traffic'] as const).map(t => (
-            <button key={t} type="button" aria-pressed={sub === t} className={`nx-chip ${sub === t ? 'active' : ''}`} onClick={() => setSub(t)}>{t}</button>
-          ))}
-        </div>
+        <Tabs
+          label="SEO views"
+          panels={false}
+          className="my-4"
+          value={sub}
+          onChange={setSub}
+          tabs={(['Keywords', 'Competitor gaps', 'Backlinks', 'Technical audit', 'Organic traffic'] as const).map(t => ({ id: t, label: t }))}
+        />
         {sub === 'Keywords' || sub === 'Competitor gaps' ? (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px] [&_th:first-child]:text-left">

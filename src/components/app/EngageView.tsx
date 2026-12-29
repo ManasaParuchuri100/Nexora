@@ -36,6 +36,7 @@ import {
   Button, 
   Badge, 
   SegmentedControl, 
+  Tabs,
   Avatar, 
   ProgressBar, 
   EmptyState 
@@ -543,33 +544,20 @@ export default function EngageView({
         
         {/* Top Header: Tabs */}
         <div className="p-[18px] border-b border-line space-y-3">
-          <div className="flex items-center gap-0 flex-nowrap -mx-1">
-            {[
+          <Tabs<InboxFilterTab>
+            label="Conversation filter"
+            panels={false}
+            size="sm"
+            className="-mx-1.5"
+            value={specialFilter === 'all' ? activeTab : null}
+            onChange={id => { setActiveTab(id); setSpecialFilter('all'); }}
+            tabs={[
               { id: 'needs_you', label: 'Needs you', count: tabCounts.needs_you },
               { id: 'all', label: 'All', count: tabCounts.all },
               { id: 'ai_handling', label: 'AI', count: tabCounts.ai_handling },
-              { id: 'closed', label: 'Resolved', count: tabCounts.closed }
-            ].map(tab => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => {
-                  setActiveTab(tab.id as InboxFilterTab);
-                  setSpecialFilter('all');
-                }}
-                className={`min-h-0! rounded-[6px]! py-2 px-2 flex items-center gap-1 transition-colors cursor-pointer text-[13px] font-bold focus-visible:outline-none ${
-                  activeTab === tab.id && specialFilter === 'all'
-                    ? 'bg-brand-soft text-brand'
-                    : 'bg-transparent text-ink-3 hover:text-ink'
-                }`}
-              >
-                <span className="truncate">{tab.label}</span>
-                <span className="text-[11px] tabular-nums font-bold opacity-80">
-                  {tab.count}
-                </span>
-              </button>
-            ))}
-          </div>
+              { id: 'closed', label: 'Resolved', count: tabCounts.closed },
+            ]}
+          />
 
           {/* Search bar + filter popover button */}
           <div className="flex items-center gap-1.5 relative">

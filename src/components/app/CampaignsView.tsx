@@ -1,4 +1,4 @@
-import { PageHeader } from '../ui';
+import { PageHeader, Tabs } from '../ui';
 import React, { useState, useEffect, useMemo } from 'react';
 import { 
   Plus, 
@@ -455,31 +455,18 @@ export default function CampaignsView({
       )}
 
       {/* 2. Status tabs and search */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-line-subtle">
-        <div className="flex items-center gap-6 overflow-x-auto" role="tablist" aria-label="Campaign status">
-          {(['All', 'Active', 'Planning', 'Draft', 'Completed'] as const).map(tab => {
-            const count = tab === 'All' 
-              ? campaigns.length 
-              : campaigns.filter(c => c.status === tab).length;
-            const isSelected = statusFilter === tab;
-
-            return (
-              <button
-                key={tab}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                onClick={() => setStatusFilter(tab)}
-                className={`min-h-0! p-0! py-3! bg-transparent! border-0! rounded-none! border-b-2! text-[13px] transition-colors cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
-                  isSelected ? 'border-b-brand! text-ink font-semibold' : 'border-b-transparent! text-ink-3 font-medium hover:text-ink'
-                }`}
-              >
-                <span>{tab}</span>
-                <span className="text-xs tabular-nums font-normal text-ink-3">{count}</span>
-              </button>
-            );
-          })}
-        </div>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <Tabs
+          label="Campaign status"
+          panels={false}
+          value={statusFilter}
+          onChange={setStatusFilter}
+          tabs={(['All', 'Active', 'Planning', 'Draft', 'Completed'] as const).map(tab => ({
+            id: tab,
+            label: tab,
+            count: tab === 'All' ? campaigns.length : campaigns.filter(c => c.status === tab).length,
+          }))}
+        />
 
         <div className="relative pb-2 sm:pb-0">
           <input

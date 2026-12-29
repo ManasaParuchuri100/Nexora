@@ -204,8 +204,8 @@ export default function FollowUpsView({
           </div>
         </div>
 
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-line pb-3 mb-1">
-          <div className="flex items-center gap-[5px] flex-wrap" role="tablist" aria-label="Follow-up status">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-1">
+          <div className="nx-tabs" role="tablist" aria-label="Follow-up status">
             {TABS.map(t => {
               const active = !special && tab === t.id;
               return (
@@ -222,7 +222,7 @@ export default function FollowUpsView({
                 </button>
               );
             })}
-            <span className="w-px h-5 bg-line mx-1.5 hidden sm:block" />
+            <span className="w-px h-5 bg-line mx-1.5 hidden sm:block" aria-hidden="true" />
             <button
               type="button"
               role="tab"

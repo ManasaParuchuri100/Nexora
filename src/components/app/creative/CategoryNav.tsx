@@ -7,6 +7,7 @@ import {
   Check 
 } from 'lucide-react';
 import { CategoryType } from '../../../types';
+import { Tabs } from '../../ui';
 
 export type { CategoryType };
 export type MainCategory = 'text' | 'images' | 'videos';
@@ -114,26 +115,13 @@ export default function CategoryNav({
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
       {/* 3 Core Category Tabs: Text, Images, Videos */}
-      <div className="flex items-center gap-6" role="tablist" aria-label="Content format">
-        {MAIN_CATEGORIES.map((main) => {
-          const isSelected = activeMain === main.id;
-          return (
-            <button
-              key={main.id}
-              type="button"
-              role="tab"
-              aria-selected={isSelected}
-              onClick={() => handleSelectMain(main.id)}
-              className={`min-h-0! p-0! py-1.5! bg-transparent! border-0! rounded-none! text-[14px] cursor-pointer transition-colors inline-flex items-center gap-2 ${
-                isSelected ? 'text-ink font-semibold' : 'text-ink-3 font-medium hover:text-ink'
-              }`}
-            >
-              <span className={isSelected ? 'text-brand' : ''}>{main.icon}</span>
-              <span>{main.label}</span>
-            </button>
-          );
-        })}
-      </div>
+      <Tabs
+        label="Content format"
+        panels={false}
+        value={activeMain}
+        onChange={handleSelectMain}
+        tabs={MAIN_CATEGORIES.map(main => ({ id: main.id, label: main.label, icon: main.icon }))}
+      />
 
       {/* Sub-Category Dropdown */}
       <div ref={dropdownRef} className="relative flex items-center space-x-2">
