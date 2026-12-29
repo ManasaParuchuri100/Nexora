@@ -12,6 +12,10 @@ const FRONT_EASE = 'cubic-bezier(.22, 1, .36, 1)';
 const BACK_EASE = 'cubic-bezier(.4, .1, .2, 1)';
 
 interface GlideState { el: HTMLElement; left: number }
+interface Placed { left: number; right: number; top: number; height: number; at: number }
+/** Some tab lists are rebuilt when their tab is chosen (Content: Create, Schedule, Library live in different views).
+ *  Remember where each list's indicator last was, so the new copy can glide from there. Keyed by the list's label. */
+const lastPlaced = new Map<string, Placed>();
 const glides = new WeakMap<HTMLElement, GlideState>();
 const tracked = new Set<HTMLElement>();
 /** Re-places the indicator when a tab changes size, for example when its count grows. */
@@ -28,6 +32,13 @@ function ensureGlide(list: HTMLElement): GlideState | null {
     el.className = 'nx-glide';
     list.appendChild(el);
     g = { el, left: -1 };
+    const prev = lastPlaced.get(list.getAttribute('aria-label') ?? '');
+    if (prev && performance.now() - prev.at < 1500) {
+      // Start where the previous copy of this list ended, without animating.
+      Object.assign(el.style, { transition: 'none', left: `${prev.left}px`, right: `${prev.right}px`, top: `${prev.top}px`, height: `${prev.height}px`, opacity: '1' });
+      g.left = prev.left;
+      void el.offsetWidth;
+    }
     glides.set(list, g);
     list.classList.add('nx-glide-host');
   }
@@ -56,6 +67,7 @@ function placeGlide(list: HTMLElement) {
   g.el.style.height = `${sel.offsetHeight}px`;
   g.el.style.opacity = '1';
   g.left = left;
+  lastPlaced.set(list.getAttribute('aria-label') ?? '', { left, right, top: sel.offsetTop, height: sel.offsetHeight, at: performance.now() });
 }
 
 /* ---------------------------------------------------------------------------------------------
