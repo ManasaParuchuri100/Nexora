@@ -1161,28 +1161,28 @@ export function FollowUpRow({
             </>
           )}
         </strong>
-        <p className="text-[12px] text-ink-3 mt-[3px] mb-0 truncate">
+        <p className="text-[12px] text-ink-3 mt-[3px] mb-0">
           <span className={bucket === 'overdue' ? 'text-danger font-bold' : bucket === 'today' ? 'text-warn font-bold' : ''}>{meta[0]}</span>
           {meta.slice(1).map((m, i) => (
             <span key={i}>, {m}</span>
           ))}
+          {/* Facts that used to be separate pills are plain words here, so the row keeps one badge at most. */}
+          {!compact && lead && (
+            <span>, <span className={temperature === 'HOT' ? 'text-danger font-semibold' : temperature === 'WARM' ? 'text-warn font-semibold' : ''}>{temperature.charAt(0) + temperature.slice(1).toLowerCase()} {lead.score}</span></span>
+          )}
+          {task.purpose && task.purpose !== 'follow_up' && task.purpose !== 'meeting' && <span>, {PURPOSE_LABELS[task.purpose]}</span>}
+          {task.attempt && task.purpose === 'follow_up' && !task.completedAt && (
+            <span>, attempt {task.attempt} of {task.maxAttempts ?? MAX_ATTEMPTS}</span>
+          )}
+          {(task.snoozeCount ?? 0) > 0 && !task.completedAt && <span>, rescheduled {task.snoozeCount}×</span>}
         </p>
 
-        <div className="flex items-center gap-[6px] flex-wrap mt-2">
+        <div className="flex items-center gap-[6px] flex-wrap mt-2 empty:hidden">
           {isCall && <CallChip task={task} onNotify={onNotify} />}
           {isCall && !task.completedAt && (
             task.meeting?.confirmed
               ? <span className="nx-tag green">Confirmed{task.meeting.eventId ? <>, <code className="nx-code !bg-transparent !p-0">{task.meeting.eventId}</code></> : null}</span>
               : <span className="nx-tag amber">Link sent, not confirmed</span>
-          )}
-          {!compact && lead && (
-            <span className={`nx-tag ${temperature === 'HOT' ? 'red' : temperature === 'WARM' ? 'amber' : ''}`}>
-              {temperature.charAt(0) + temperature.slice(1).toLowerCase()}, {lead.score}
-            </span>
-          )}
-          {task.purpose && task.purpose !== 'follow_up' && task.purpose !== 'meeting' && <span className="nx-tag teal">{PURPOSE_LABELS[task.purpose]}</span>}
-          {task.attempt && task.purpose === 'follow_up' && !task.completedAt && (
-            <span className="nx-tag">Attempt {task.attempt} of {task.maxAttempts ?? MAX_ATTEMPTS}</span>
           )}
           {replied && <span className="nx-tag red">Customer replied — review before sending</span>}
           {paused && (
@@ -1191,9 +1191,6 @@ export function FollowUpRow({
           {!paused && !replied && awaiting && <span className="nx-tag amber">AI draft, needs approval</span>}
           {!paused && !replied && !awaiting && task.owner === 'AI' && isMessage && !task.completedAt && (
             <span className="nx-tag green">Approved, sends automatically</span>
-          )}
-          {(task.snoozeCount ?? 0) > 0 && !task.completedAt && (
-            <span className="nx-tag">Rescheduled {task.snoozeCount}×</span>
           )}
           {task.completedAt && task.outcome && (
             <span className={`nx-tag ${task.outcome === 'replied' || task.outcome === 'meeting_booked' || task.outcome === 'call_connected' ? 'green' : task.outcome === 'not_interested' || task.outcome === 'no_show' ? 'red' : ''}`}>
