@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Search, Flame, Inbox, CheckCircle2 } from 'lucide-react';
 import { Lead } from '../../../types';
+import { Tabs } from '../../ui';
 import {
   FollowUp,
   FollowUpBucket,
@@ -204,46 +205,23 @@ export default function FollowUpsView({
           </div>
         </div>
 
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-1">
-          <div className="nx-tabs" role="tablist" aria-label="Follow-up status">
-            {TABS.map(t => {
-              const active = !special && tab === t.id;
-              return (
-                <button
-                  key={t.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => { setSpecial(null); setTab(t.id); }}
-                  className={`nx-tab ${active ? 'active' : ''}`}
-                >
-                  {t.label}
-                  <span className="nx-tab-count">{counts[t.id]}</span>
-                </button>
-              );
-            })}
-            <span className="w-px h-5 bg-line mx-1.5 hidden sm:block" aria-hidden="true" />
-            <button
-              type="button"
-              role="tab"
-              aria-selected={approvalOnly}
-              onClick={() => setSpecial(approvalOnly ? null : 'approval')}
-              className={`nx-tab ${approvalOnly ? 'active' : ''}`}
-            >
-              Needs approval
-              <span className="nx-tab-count">{counts.awaitingApproval}</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={callsOnly}
-              onClick={() => setSpecial(callsOnly ? null : 'calls')}
-              className={`nx-tab ${callsOnly ? 'active' : ''}`}
-            >
-              Calls
-              <span className="nx-tab-count">{callCount}</span>
-            </button>
-          </div>
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 pb-1">
+          <Tabs<string>
+            label="Follow-up status"
+            panels={false}
+            plainCounts
+            value={approvalOnly ? 'approval' : callsOnly ? 'calls' : tab}
+            onChange={id => {
+              if (id === 'approval') setSpecial(approvalOnly ? null : 'approval');
+              else if (id === 'calls') setSpecial(callsOnly ? null : 'calls');
+              else { setSpecial(null); setTab(id as Tab); }
+            }}
+            tabs={[
+              ...TABS.map(t => ({ id: t.id as string, label: t.label, count: counts[t.id] })),
+              { id: 'approval', label: 'Needs approval', count: counts.awaitingApproval },
+              { id: 'calls', label: 'Calls', count: callCount },
+            ]}
+          />
 
           <div className="flex items-center gap-2 flex-wrap">
             <div className="relative">

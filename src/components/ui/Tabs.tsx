@@ -25,6 +25,8 @@ export interface TabsProps<T extends string = string> {
   className?: string;
   /** "sm" fits narrow panels. */
   size?: 'md' | 'sm';
+  /** Show counts as plain numbers instead of badges. Use it when a list has many tabs. */
+  plainCounts?: boolean;
   /** Set false when the tabs switch a view but there is no separate panel to link to. */
   panels?: boolean;
 }
@@ -42,6 +44,7 @@ export function Tabs<T extends string = string>({
   label = 'Sections',
   className = '',
   size = 'md',
+  plainCounts = false,
   panels = true,
 }: TabsProps<T>) {
   const refs = useRef<Array<HTMLButtonElement | null>>([]);
@@ -60,7 +63,7 @@ export function Tabs<T extends string = string>({
   };
 
   return (
-    <div role="tablist" aria-label={label} className={`nx-tabs ${size === 'sm' ? 'nx-tabs-sm' : ''} ${className}`}>
+    <div role="tablist" aria-label={label} className={`nx-tabs ${size === 'sm' ? 'nx-tabs-sm' : ''} ${plainCounts ? 'nx-tabs-plain' : ''} ${className}`}>
       {tabs.map((t, i) => {
         if (t.editing) return <React.Fragment key={t.id}>{t.editing}</React.Fragment>;
         const selected = t.id === value;

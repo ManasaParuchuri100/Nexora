@@ -1967,7 +1967,10 @@ blockquote { margin: 0; padding-left: .42em; }
   color: var(--text-muted); background: color-mix(in srgb, var(--text-primary) 7%, transparent);
   transition: color .3s, background-color .3s;
 }
-.nx-tabs-sm .nx-tab-count { min-width: 0; height: auto; padding: 0; font-size: 12px; background: transparent !important; }
+.nx-tabs-sm .nx-tab-count { font-size: 12px; }
+.nx-tabs-sm .nx-tab-count, .nx-tabs-plain .nx-tab-count { min-width: 0; height: auto; padding: 0; background: transparent !important; }
+.nx-tabs-plain .nx-tab { gap: 6px; }
+.nx-tabs-plain .nx-tab-count { font-size: 13px; font-weight: 600; }
 .nx-tab.active .nx-tab-count, .nx-tab[aria-selected="true"] .nx-tab-count { color: var(--primary); background: color-mix(in srgb, var(--primary) 16%, transparent); }
 .nx-tab-count.warn, .nx-tab.active .nx-tab-count.warn, .nx-tab[aria-selected="true"] .nx-tab-count.warn { color: var(--warning); background: var(--warning-background); }
 
