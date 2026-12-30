@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { X } from 'lucide-react';
+import { transitionPage, isViewTransitioning } from '../lib/pageTransition';
 import { useTheme } from '../context/ThemeContext';
 import { 
   NavCategory, 
@@ -190,7 +191,12 @@ export default function NexoraApp({
   // Recomputed on every render, so the sidebar badge follows changes made in Settings or onboarding.
   const setupProgress = getSetupStatus(isFirstRun);
   const lastTab = useRef<Partial<Record<NavCategory, SubCategory>>>({});
+  // A move to another section plays the page transition. A move between tabs of the same section does not: the tab glide covers it.
   const handleSelectNav = (category: NavCategory, subCategory?: SubCategory) => {
+    if (category !== activeCategory) transitionPage(() => selectNavNow(category, subCategory));
+    else selectNavNow(category, subCategory);
+  };
+  const selectNavNow = (category: NavCategory, subCategory?: SubCategory) => {
     if (activeModal === 'lead-details') setActiveModal(null);
 
     // Normalization for routes
@@ -260,7 +266,7 @@ export default function NexoraApp({
     }
 
     try {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: isViewTransitioning() ? 'instant' : 'smooth' });
     } catch {
       // Ignore scroll errors in headless/iframe test runners
     }

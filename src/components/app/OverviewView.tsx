@@ -599,7 +599,7 @@ export default function OverviewView({
                 <div key={j.title} className="flex flex-col items-start">
                   <h3 className="m-0 text-[16px] font-semibold text-ink">{j.title}</h3>
                   <p className="m-0 mt-1.5 text-[13px] text-ink-2 leading-[1.55]">{j.body}</p>
-                  <button type="button" onClick={() => onNavigate(j.go[0], j.go[1])} className="nx-link mt-3 p-0 min-h-0! bg-transparent! border-0! text-[13px] font-semibold text-brand cursor-pointer">{j.cta}</button>
+                  <button type="button" data-morph onClick={() => onNavigate(j.go[0], j.go[1])} className="nx-link mt-3 p-0 min-h-0! bg-transparent! border-0! text-[13px] font-semibold text-brand cursor-pointer">{j.cta}</button>
                 </div>
               ))}
             </div>
