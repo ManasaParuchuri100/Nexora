@@ -2048,30 +2048,30 @@ blockquote { margin: 0; padding-left: .42em; }
 /* PAGE TRANSITION
    The page area cross fades while the sidebar and top bar hold still. A pressed text link morphs into the new heading.
    Only opacity and transform are animated. */
-::view-transition-old(nx-main) { animation: nxPageOut .16s ease-in both; }
-::view-transition-new(nx-main) { animation: nxPageIn .26s ease-out .05s both; }
-::view-transition-group(nx-sidebar), ::view-transition-group(nx-topbar) { animation-duration: .3s; }
-::view-transition-group(nx-morph) { animation-duration: .55s; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+::view-transition-old(nx-main) { animation: nxPageOut .35s ease-in both; }
+::view-transition-new(nx-main) { animation: nxPageIn .6s ease-out .18s both; }
+::view-transition-group(nx-sidebar), ::view-transition-group(nx-topbar) { animation-duration: .6s; }
+::view-transition-group(nx-morph) { animation-duration: 1.1s; animation-timing-function: cubic-bezier(.65, 0, .2, 1); }
 ::view-transition-old(nx-morph), ::view-transition-new(nx-morph) { mix-blend-mode: normal; height: 100%; object-fit: contain; object-position: left center; }
 @keyframes nxPageOut { to { opacity: 0; } }
 @keyframes nxPageIn { from { opacity: 0; } }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* New content rises in after the heading, 45ms apart. The first block (the heading) stays put so it can be the morph target. */
-  main.nx-nav-enter > div > * > :nth-child(n+2) { animation: nxRise .46s cubic-bezier(.22, 1, .36, 1) both; }
-  main.nx-nav-enter > div > * > :nth-child(2) { animation-delay: .08s; }
-  main.nx-nav-enter > div > * > :nth-child(3) { animation-delay: .125s; }
-  main.nx-nav-enter > div > * > :nth-child(4) { animation-delay: .17s; }
-  main.nx-nav-enter > div > * > :nth-child(5) { animation-delay: .215s; }
-  main.nx-nav-enter > div > * > :nth-child(6) { animation-delay: .26s; }
-  main.nx-nav-enter > div > * > :nth-child(n+7) { animation-delay: .3s; }
-  @keyframes nxRise { from { opacity: 0; transform: translateY(12px); } }
+  /* New content rises in after the heading, 90ms apart. The first block (the heading) stays put so it can be the morph target. */
+  main.nx-nav-enter > div > * > :nth-child(n+2) { animation: nxRise .85s cubic-bezier(.22, 1, .36, 1) both; }
+  main.nx-nav-enter > div > * > :nth-child(2) { animation-delay: .35s; }
+  main.nx-nav-enter > div > * > :nth-child(3) { animation-delay: .44s; }
+  main.nx-nav-enter > div > * > :nth-child(4) { animation-delay: .53s; }
+  main.nx-nav-enter > div > * > :nth-child(5) { animation-delay: .62s; }
+  main.nx-nav-enter > div > * > :nth-child(6) { animation-delay: .71s; }
+  main.nx-nav-enter > div > * > :nth-child(n+7) { animation-delay: .8s; }
+  @keyframes nxRise { from { opacity: 0; transform: translateY(16px); } }
 
   /* The sidebar item for the page you landed on lights up once. */
   button[id^="sidebar-nav-"][aria-current="page"]::before {
     content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
     background: color-mix(in srgb, var(--primary) 22%, transparent);
-    animation: nxNavLand .9s cubic-bezier(.3, .6, .3, 1) both;
+    animation: nxNavLand 1.6s cubic-bezier(.3, .6, .3, 1) both;
   }
   @keyframes nxNavLand { 0% { opacity: 0; } 25% { opacity: 1; } 100% { opacity: 0; } }
 }

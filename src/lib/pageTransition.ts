@@ -42,7 +42,7 @@ function markEntering() {
   main.classList.remove('nx-nav-enter');
   void (main as HTMLElement).offsetWidth;
   main.classList.add('nx-nav-enter');
-  window.setTimeout(() => main.classList.remove('nx-nav-enter'), 1100);
+  window.setTimeout(() => main.classList.remove('nx-nav-enter'), 2000);
 }
 
 /** Run a navigation `update` (React state changes) inside the page transition. */
