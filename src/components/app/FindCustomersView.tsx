@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Search, ShieldCheck, Target } from 'lucide-react';
 import { NavCategory, SubCategory } from '../../types';
 import { PageHeader, Tabs } from '../ui';
@@ -11,6 +11,34 @@ type Tab = 'recommendations' | 'outreach' | 'activity';
 interface Props {
   onNavigate: (category: NavCategory, sub?: SubCategory) => void;
   onNotify?: (title: string, desc: string) => void;
+}
+
+/** Company name field for an outreach draft. The change is saved when you leave the field or press Enter,
+ *  and the old name inside the message is replaced with the new one. */
+function CompanyNameField({ draft, onSave }: { draft: OutreachDraft; onSave: (name: string) => void }) {
+  const [value, setValue] = useState(draft.company);
+  // Show the saved name again when another draft is chosen.
+  useEffect(() => setValue(draft.company), [draft.id, draft.company]);
+  const commit = () => {
+    const next = value.trim();
+    if (!next) { setValue(draft.company); return; }
+    if (next !== draft.company) onSave(next);
+    setValue(next);
+  };
+  return (
+    <div className="nx-field mt-6!">
+      <label htmlFor="outreach-company">Company name</label>
+      <input
+        id="outreach-company"
+        type="text"
+        value={value}
+        onChange={e => setValue(e.target.value)}
+        onBlur={commit}
+        onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); commit(); } if (e.key === 'Escape') setValue(draft.company); }}
+        autoComplete="organization"
+      />
+    </div>
+  );
 }
 
 const initials = (n: string) => n.split(' ').map(w => w[0]).slice(0, 2).join('');
@@ -171,7 +199,12 @@ export default function FindCustomersView({ onNavigate, onNotify }: Props) {
               <h2 className="text-[22px] font-semibold tracking-[-0.02em] m-0">{draft.company}</h2>
               <p className="m-0 mt-1 text-[13px] text-ink-3">{draft.contact}, {draft.role}, fictional profile</p>
 
-              <div className="nx-field mt-5">
+              <CompanyNameField
+                draft={draft}
+                onSave={name => upDraft(draft.id, { company: name, text: draft.text.split(draft.company).join(name) })}
+              />
+
+              <div className="nx-field">
                 <label>Outreach channel</label>
                 <div className="flex flex-wrap gap-[7px]" role="group" aria-label="Outreach channel">
                   {CHANNEL_OPTIONS.map(c => (
