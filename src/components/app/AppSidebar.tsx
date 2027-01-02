@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { 
   LayoutDashboard,
+  CalendarDays,
   Inbox as InboxIcon, 
   Users, 
   PenLine,
@@ -47,6 +48,7 @@ export const NAV_SECTIONS: NavSection[] = [
     title: 'General',
     items: [
       { key: 'overview', label: 'Overview', icon: LayoutDashboard, category: 'overview', sub: 'overview', isActive: (cat) => cat === 'overview' },
+      { key: 'agenda', label: 'Agenda', icon: CalendarDays, category: 'agenda', sub: 'default', isActive: (cat) => cat === 'agenda' },
     ],
   },
   {

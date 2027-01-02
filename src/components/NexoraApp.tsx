@@ -36,6 +36,7 @@ import SocialHubView from './app/SocialHubView';
 import { contentTabFor } from './app/ContentTabs';
 import { postDate } from '../data/schedule';
 import CampaignsView from './app/CampaignsView';
+import AgendaView from './app/AgendaView';
 import AnalyticsView from './app/AnalyticsView';
 import MarketIntelligenceView from './app/MarketIntelligenceView';
 import OnboardingView from './app/OnboardingView';
@@ -180,7 +181,7 @@ export default function NexoraApp({
   // Opening a page by its address (for example /analytics) lands on that page.
   useEffect(() => {
     const parts = window.location.pathname.replace(/^\//, '').split('/');
-    const known = ['overview', 'prospecting', 'find-customers', 'inbox', 'leads', 'campaigns', 'content', 'agent', 'market', 'analytics', 'settings', 'setup'];
+    const known = ['overview', 'agenda', 'prospecting', 'find-customers', 'inbox', 'leads', 'campaigns', 'content', 'agent', 'market', 'analytics', 'settings', 'setup'];
     if (!parts[0] || !known.includes(parts[0])) return;
     handleSelectNav((parts[0] === 'setup' ? 'onboarding' : parts[0] === 'find-customers' ? 'prospecting' : parts[0]) as NavCategory, (parts[1] || undefined) as SubCategory | undefined);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -591,11 +592,15 @@ export default function NexoraApp({
               />
             )}
 
+            {activeCategory === 'agenda' && (
+              <AgendaView leads={liveLeads} scheduledPosts={scheduledPosts} campaigns={campaigns} onNavigate={handleSelectNav} />
+            )}
+
             {activeCategory === 'prospecting' && <FindCustomersView onNavigate={handleSelectNav} onNotify={showToast} />}
 
             {/* Engagement Agent */}
             {activeCategory === 'agent' && (
-              <AgentView onNavigate={handleSelectNav} onNotify={showToast} initialTab={activeSubCategory} />
+              <AgentView onNavigate={handleSelectNav} onNotify={showToast} initialTab={activeSubCategory} leads={liveLeads} />
             )}
 
             {/* 4. CONTENT (Create, Schedule, Library) */}

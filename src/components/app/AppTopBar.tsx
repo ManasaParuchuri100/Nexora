@@ -174,6 +174,7 @@ export default function AppTopBar({
     if (cat === 'leads' && sub === 'follow-ups') return 'Follow-ups';
     switch (cat) {
       case 'overview': return 'Overview';
+      case 'agenda': return 'Agenda';
       case 'onboarding': return 'Onboarding';
       case 'inbox': return 'Inbox';
       case 'leads': return 'Leads';

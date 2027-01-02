@@ -21,6 +21,7 @@ export interface StepItem {
 // Navigation structure for authenticated Tecavy Marketing OS
 export type NavCategory = 
   | 'overview'
+  | 'agenda'
   | 'onboarding'
   | 'prospecting'
   | 'inbox'

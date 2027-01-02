@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { NavCategory, SubCategory } from '../../types';
+import { Lead, NavCategory, SubCategory } from '../../types';
+import { formatDue, needsApproval, useFollowUps, usePendingApprovals } from '../../data/followUps';
 import { useConversations } from '../../data/conversations';
 import { PageHeader, Tabs } from '../ui';
 import { Card, Switch, TabProps, channelDot } from './agent/shared';
@@ -16,12 +17,21 @@ interface AgentViewProps {
   onNotify?: (title: string, desc: string) => void;
   /** Opens a specific tab, for example the activity log from the Inbox approvals notice. */
   initialTab?: string;
+  /** Leads, so queued messages can show who they are for. */
+  leads?: Lead[];
 }
 
 type AgentTab = 'overview' | 'tone' | 'channels' | 'followups' | 'safeguards' | 'activity';
 
-function Overview({ cfg, setCfg, onNavigate, go }: TabProps & { go: (t: AgentTab) => void }) {
+function Overview({ cfg, setCfg, onNavigate, go, leads = [] }: TabProps & { go: (t: AgentTab) => void }) {
   const [conversations] = useConversations();
+  // Queued messages are the AI follow-ups from the Follow-ups page, so both places always agree.
+  const pendingCount = usePendingApprovals().length;
+  const allFollowUps = useFollowUps();
+  const nameOf = (id: string) => leads.find(l => l.id === id)?.name ?? 'A lead';
+  const queued = allFollowUps
+    .filter(t => !t.completedAt && t.owner === 'AI' && (t.kind === 'message' || t.kind === 'email') && leads.some(l => l.id === t.leadId))
+    .sort((a, b) => new Date(a.dueAt).getTime() - new Date(b.dueAt).getTime());
   const info = useConnectedChannels();
   const total = Math.max(1, conversations.length);
   const aiHandling = conversations.filter(c => c.status === 'ai_handling').length;
@@ -37,7 +47,7 @@ function Overview({ cfg, setCfg, onNavigate, go }: TabProps & { go: (t: AgentTab
     { label: 'Reply rate', value: '42%', delta: '↑ 5 points vs last week', tone: '', onClick: () => go('activity') },
     { label: 'AI-handled conversations', value: `${aiShare}%`, delta: `${aiHandling} in autopilot right now`, tone: '', onClick: () => onNavigate('inbox', 'inbox') },
     { label: 'Human handoffs', value: String(needsYou), delta: `${paused} paused by AI`, tone: needsYou > 0 ? 'warn' : '', onClick: () => onNavigate('inbox', 'waiting-human') },
-    { label: 'Pending approval', value: String(cfg.queue.length), delta: cfg.queue.length ? 'Review before delivery' : 'No messages pending', tone: cfg.queue.length ? 'warn' : '', onClick: () => go('activity') },
+    { label: 'Pending approval', value: String(pendingCount), delta: pendingCount ? 'Review before delivery' : 'No messages pending', tone: pendingCount ? 'warn' : '', onClick: () => go('activity') },
   ];
 
   return (
@@ -116,15 +126,16 @@ function Overview({ cfg, setCfg, onNavigate, go }: TabProps & { go: (t: AgentTab
           </div>
         </Card>
 
-        <Card title="Scheduled messages" sub="Messages queued for delivery." action={<button type="button" className="nx-btn ghost sm" onClick={() => go('activity')}>View activity</button>}>
+        <Card title="Scheduled messages" sub="AI messages waiting to go out. These are your follow-ups." action={<button type="button" className="nx-btn ghost sm" onClick={() => onNavigate('leads', 'follow-ups')}>Open follow-ups</button>}>
           <div className="border-t border-line-subtle">
-            {cfg.queue.length === 0 && <p className="text-[13px] text-ink-3 py-6 text-center m-0">No messages are pending approval.</p>}
-            {cfg.queue.map(q => (
-              <div key={q.id} className="py-3 border-b border-line-subtle last:border-0">
-                <p className="m-0 text-[14px] text-ink"><strong>{q.lead}</strong><span className="text-ink-3">, {q.kind} on {q.channel}</span></p>
-                <p className="m-0 mt-0.5 text-[12px] text-ink-3">{q.when}, pending approval</p>
+            {queued.length === 0 && <p className="text-[13px] text-ink-3 py-6 text-center m-0">No AI messages are scheduled.</p>}
+            {queued.slice(0, 5).map(t => (
+              <div key={t.id} className="py-3 border-b border-line-subtle last:border-0">
+                <p className="m-0 text-[14px] text-ink"><strong>{nameOf(t.leadId)}</strong><span className="text-ink-3">, {t.title}{t.channel ? ` on ${t.channel}` : ''}</span></p>
+                <p className="m-0 mt-0.5 text-[12px] text-ink-3">{formatDue(t)}, {needsApproval(t) ? 'needs your approval' : 'approved, sends automatically'}</p>
               </div>
             ))}
+            {queued.length > 5 && <p className="m-0 pt-3 text-[12px] text-ink-3">{queued.length - 5} more in Follow-ups.</p>}
           </div>
         </Card>
       </div>
@@ -132,8 +143,9 @@ function Overview({ cfg, setCfg, onNavigate, go }: TabProps & { go: (t: AgentTab
   );
 }
 
-export default function AgentView({ onNavigate, onNotify, initialTab }: AgentViewProps) {
+export default function AgentView({ onNavigate, onNotify, initialTab, leads }: AgentViewProps) {
   const [cfg, setCfg] = useAgent();
+  const pendingCount = usePendingApprovals().length;
   const [tab, setTab] = useState<AgentTab>(initialTab === 'activity' ? 'activity' : 'overview');
   useEffect(() => { if (initialTab === 'activity') setTab('activity'); }, [initialTab]);
   const tabs: Array<{ id: AgentTab; label: string; count?: number }> = [
@@ -142,9 +154,9 @@ export default function AgentView({ onNavigate, onNotify, initialTab }: AgentVie
     { id: 'channels', label: 'Channels' },
     { id: 'followups', label: 'Automation' },
     { id: 'safeguards', label: 'Controls' },
-    { id: 'activity', label: 'Activity', count: cfg.queue.length || undefined },
+    { id: 'activity', label: 'Activity', count: pendingCount || undefined },
   ];
-  const props: TabProps = { cfg, setCfg, onNavigate, onNotify };
+  const props: TabProps = { cfg, setCfg, onNavigate, onNotify, leads };
 
   return (
     <div className="w-full animate-fadeIn space-y-[18px] pb-12">

@@ -46,6 +46,7 @@ import {
   getFollowUpsForLead,
   MeetingPlatform,
   scheduleCall,
+  findCallConflicts,
   rescheduleCall,
   cancelCall,
   confirmCall,
@@ -443,6 +444,10 @@ export function ScheduleCallModal({
   else if (when && when.getTime() < Date.now()) errors.push('That time has already passed.');
   if (!platform) errors.push('Choose Zoom, Google Meet or Microsoft Teams.');
 
+  // Warn, but do not block: two calls can be deliberate.
+  const conflicts = when && leadId ? findCallConflicts({ leadId, host, at: when, ignoreId: editing?.id }) : {};
+  const otherLead = (t?: FollowUp) => leads.find(l => l.id === t?.leadId)?.name || 'another lead';
+
   const save = () => {
     setTouched(true);
     if (errors.length || !when || !platform) return;
@@ -450,7 +455,7 @@ export function ScheduleCallModal({
       rescheduleCall(editing.id, when, platform, firstName(lead), title.trim() || `${PLATFORM_LABELS[platform]} call${lead?.name ? ` with ${lead.name}` : ''}`);
       onNotify?.('Call rescheduled', `${PLATFORM_LABELS[platform]}, ${shortDate(when)}. ${lead?.name || 'The lead'} will get an updated reminder.`);
     } else {
-      const { reminder } = scheduleCall({
+      const { reminder, paused } = scheduleCall({
         leadId,
         at: when,
         platform,
@@ -462,7 +467,9 @@ export function ScheduleCallModal({
       });
       onNotify?.(
         'Call scheduled',
-        `${PLATFORM_LABELS[platform]} with ${lead?.name || 'the lead'}, ${shortDate(when)}. Visible to the whole team${reminder ? '; a reminder is sent automatically' : ''}.`
+        `${PLATFORM_LABELS[platform]} with ${lead?.name || 'the lead'}, ${shortDate(when)}. Visible to the whole team${reminder ? '; a reminder is sent automatically' : ''}.${
+          paused.length ? ` ${paused.length} AI follow-up${paused.length > 1 ? 's' : ''} for ${lead?.name || 'this lead'} ${paused.length > 1 ? 'were' : 'was'} cancelled because the call is booked.` : ''
+        }`
       );
     }
     onClose();
@@ -508,6 +515,16 @@ export function ScheduleCallModal({
         />
       </Field>
       <DateTimeFields date={date} time={time} onDate={setDate} onTime={setTime} />
+      {(conflicts.sameLead || conflicts.sameHost) && (
+        <div className="text-[13px] text-warn leading-[1.55] mb-3" role="status">
+          {conflicts.sameLead && (
+            <p className="m-0">Heads up: {lead?.name || 'this lead'} already has a call on {shortDate(new Date(conflicts.sameLead.dueAt))}. You can still book another.</p>
+          )}
+          {conflicts.sameHost && (
+            <p className="m-0">Heads up: {host} is already booked with {otherLead(conflicts.sameHost)} on {shortDate(new Date(conflicts.sameHost.dueAt))}, within 30 minutes of this time.</p>
+          )}
+        </div>
+      )}
       <Field label="Platform">
         <PlatformPicker value={platform} onChange={setPlatform} />
       </Field>

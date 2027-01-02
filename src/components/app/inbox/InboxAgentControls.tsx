@@ -2,6 +2,7 @@ import React from 'react';
 import { Switch } from '../agent/shared';
 import { useAgent, SETTINGS_CHANNEL_DEFAULTS, SettingsChannel } from '../agent/agentData';
 import { usePersisted } from '../settings/store';
+import { usePendingApprovals } from '../../../data/followUps';
 
 /** Pause or resume the AI for the whole workspace without leaving the Inbox. */
 export function AiPauseSwitch({ onNotify }: { onNotify?: (title: string, desc: string) => void }) {
@@ -20,8 +21,7 @@ export function AiPauseSwitch({ onNotify }: { onNotify?: (title: string, desc: s
 
 /** Agent messages that need a person's approval before they are sent. */
 export function ApprovalsNotice({ onReview }: { onReview: () => void }) {
-  const [cfg] = useAgent();
-  const n = cfg.queue.length;
+  const n = usePendingApprovals().length;
   if (!n) return null;
   return (
     <div className="shrink-0 flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 mb-3 rounded-[10px] bg-warn-soft text-[13px] text-ink" role="status">

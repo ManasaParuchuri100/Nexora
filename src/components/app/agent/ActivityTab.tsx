@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Card, TabProps } from './shared';
-import { setGlobalConversations, getConversations } from '../../../data/conversations';
-import { LogItem, LogStatus, QueueItem } from './agentData';
+import { LogStatus } from './agentData';
+import { usePendingApprovals, useNow } from '../../../data/followUps';
+import { FollowUpRow, FollowUpModals, AnyFollowUpModal } from '../followups/FollowUpKit';
 
 import { Tabs } from '../../ui';
 const STATUS_TONE: Record<LogStatus, string> = {
@@ -13,78 +14,34 @@ const STATUS_TONE: Record<LogStatus, string> = {
   'Held for off hours': 'text-warn font-medium',
 };
 
-export default function ActivityTab({ cfg, setCfg, onNotify }: TabProps) {
+export default function ActivityTab({ cfg, onNavigate, onNotify, leads = [] }: TabProps) {
   const [filter, setFilter] = useState<'All' | LogStatus>('All');
-  const [editing, setEditing] = useState<string | null>(null);
-  const [draft, setDraft] = useState('');
-
-  const resolve = (q: QueueItem, status: LogStatus, text = q.text) => {
-    if (status === 'Rejected') {
-      setCfg(prev => ({ ...prev, queue: prev.queue.filter(x => x.id !== q.id), log: [{ id: `l-${Date.now()}`, when: 'Just now', lead: q.lead, channel: q.channel, kind: q.kind, text, status }, ...prev.log] }));
-      onNotify?.('Message rejected', `The ${q.kind.toLowerCase()} to ${q.lead} will not be sent.`);
-      return;
-    }
-    // Sending puts the message into the customer's conversation, so it shows in the Inbox and lead history.
-    const convo = getConversations().find(c => c.name.toLowerCase() === q.lead.toLowerCase() && c.channel === q.channel);
-    if (convo?.optedOut) {
-      onNotify?.('Not sent', `${q.lead} opted out of messages. Skip this one instead.`);
-      return;
-    }
-    if (convo) {
-      setGlobalConversations(prev => prev.map(c => c.id !== convo.id ? c : {
-        ...c,
-        snippet: text,
-        messages: [...c.messages, { id: `m-${Date.now()}`, sender: 'ai' as const, senderName: 'AI', text, time: 'Just now' }],
-      }));
-    }
-    const entry: LogItem = { id: `l-${Date.now()}`, when: 'Just now', lead: q.lead, channel: q.channel, kind: q.kind, text, status: 'Sent' };
-    setCfg(prev => ({ ...prev, queue: prev.queue.filter(x => x.id !== q.id), log: [entry, ...prev.log] }));
-    onNotify?.('Message sent', convo ? `${q.kind} to ${q.lead} was added to their ${convo.channel} conversation in the Inbox.` : `${q.kind} to ${q.lead} on ${q.channel} was sent.`);
-  };
-  /** Skip leaves the message for later: it moves to the end of the queue and nothing is sent or logged. */
-  const skip = (q: QueueItem) => {
-    setCfg(prev => ({ ...prev, queue: [...prev.queue.filter(x => x.id !== q.id), q] }));
-    onNotify?.('Skipped for now', `The ${q.kind.toLowerCase()} to ${q.lead} is still waiting for approval.`);
-  };
+  // Pending approvals are the follow-ups awaiting approval, the same list as on the Follow-ups page.
+  const pending = usePendingApprovals();
+  const now = useNow(30000);
+  const [modal, setModal] = useState<AnyFollowUpModal>(null);
+  const leadMap = useMemo(() => new Map(leads.map(l => [l.id, l])), [leads]);
   const filters: Array<'All' | LogStatus> = ['All', 'Replied', 'Delivered', 'Sent', 'Held for off hours', 'Rejected', 'Skipped'];
   const rows = cfg.log.filter(l => filter === 'All' || l.status === filter);
 
   return (
     <div className="grid gap-[16px]">
-      <Card title="Pending approval" sub={cfg.queue.length ? 'Messages are held until you approve them.' : 'No messages are pending approval.'}>
-        {cfg.queue.length > 0 && (
+      <Card
+        title="Pending approval"
+        sub={pending.length ? 'AI messages are held until you approve them. This is the same list as on the Follow-ups page.' : 'No messages are pending approval.'}
+        action={<button type="button" className="nx-btn ghost sm" onClick={() => onNavigate('leads', 'follow-ups')}>Open follow-ups</button>}
+      >
+        {pending.length > 0 && (
           <div className="border-t border-line-subtle">
-            {cfg.queue.map(q => (
-              <div key={q.id} className="py-5 border-b border-line-subtle last:border-0">
-                <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
-                  <p className="m-0 text-[14px] text-ink"><strong>{q.lead}</strong><span className="text-ink-3">, {q.kind} on {q.channel}</span></p>
-                  <span className="text-[12px] text-ink-3">Scheduled {q.when}</span>
-                </div>
-                {editing === q.id ? (
-                  <textarea rows={4} value={draft} onChange={e => setDraft(e.target.value)} aria-label={`Edit message to ${q.lead}`} className="mb-3" />
-                ) : (
-                  <p className="m-0 mb-3 text-[14px] leading-[1.65] text-ink-2 whitespace-pre-wrap bg-surface-raised rounded-[10px] p-3.5">{q.text}</p>
-                )}
-                <div className="flex flex-wrap items-center gap-3">
-                  {editing === q.id ? (
-                    <>
-                      <button type="button" className="nx-btn primary sm" onClick={() => { resolve(q, 'Sent', draft.trim() || q.text); setEditing(null); }}>Save and send</button>
-                      <button type="button" className="nx-btn ghost sm" onClick={() => setEditing(null)}>Cancel</button>
-                    </>
-                  ) : (
-                    <>
-                      <button type="button" className="nx-btn primary sm" onClick={() => resolve(q, 'Sent')}>Approve and send</button>
-                      <button type="button" className="nx-btn sm" onClick={() => { setEditing(q.id); setDraft(q.text); }}>Edit</button>
-                      <button type="button" className="nx-btn sm" onClick={() => resolve(q, 'Rejected')}>Reject</button>
-                      <button type="button" className="nx-btn ghost sm" onClick={() => skip(q)}>Skip</button>
-                    </>
-                  )}
-                </div>
-              </div>
+            {pending.map(task => (
+              <React.Fragment key={task.id}>
+                <FollowUpRow task={task} lead={leadMap.get(task.leadId)} now={now} onOpenModal={setModal} onNotify={onNotify} />
+              </React.Fragment>
             ))}
           </div>
         )}
       </Card>
+      <FollowUpModals modal={modal} leads={leads} onClose={() => setModal(null)} onNotify={onNotify} setModal={setModal} />
 
       <Card title="Delivery log" sub="All messages sent by the agent, most recent first.">
         <Tabs

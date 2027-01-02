@@ -1,6 +1,6 @@
 import React from 'react';
 import { AgentConfig } from './agentData';
-import { NavCategory, SubCategory } from '../../../types';
+import { Lead, NavCategory, SubCategory } from '../../../types';
 import { Toggle } from '../../ui/motion/Toggle';
 
 export interface TabProps {
@@ -8,6 +8,8 @@ export interface TabProps {
   setCfg: (next: AgentConfig | ((prev: AgentConfig) => AgentConfig)) => void;
   onNavigate: (category: NavCategory, sub?: SubCategory) => void;
   onNotify?: (title: string, desc: string) => void;
+  /** Leads, so follow-ups can show who they are for. */
+  leads?: Lead[];
 }
 
 export function Switch({ on, onChange, label, disabled }: { on: boolean; onChange: (v: boolean) => void; label: string; disabled?: boolean }) {

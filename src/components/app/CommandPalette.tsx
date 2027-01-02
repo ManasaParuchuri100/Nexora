@@ -152,6 +152,7 @@ export default function CommandPalette({
             </span>
             {[
               { label: 'Overview', category: 'overview' as const, sub: 'overview' as const },
+              { label: 'Agenda', category: 'agenda' as const, sub: 'default' as const },
               { label: 'Onboarding', category: 'onboarding' as const, sub: 'default' as const },
               { label: 'Find customers', category: 'prospecting' as const, sub: 'default' as const },
               { label: 'Inbox', category: 'inbox' as const, sub: 'inbox' as const },

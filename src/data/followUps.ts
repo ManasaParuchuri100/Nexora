@@ -1,4 +1,4 @@
-import { useSyncExternalStore, useState, useEffect } from 'react';
+import { useSyncExternalStore, useState, useEffect, useMemo } from 'react';
 
 /* ==========================================================================
    FOLLOW-UP ENGINE
@@ -736,7 +736,36 @@ export interface ScheduleCallInput {
   previousId?: string;
 }
 
-export function scheduleCall(input: ScheduleCallInput): { call: FollowUp; reminder?: FollowUp } {
+export interface CallConflicts {
+  /** An open call this lead already has. */
+  sameLead?: FollowUp;
+  /** An open call for the same host that starts within 30 minutes of the new one. */
+  sameHost?: FollowUp;
+}
+
+/** Checks a new or moved call against the calls already booked. */
+export function findCallConflicts(opts: { leadId: string; host: string; at: Date; ignoreId?: string }, now = new Date()): CallConflicts {
+  const open = followUpsStore.filter(
+    t => t.purpose === 'meeting' && !t.completedAt && t.id !== opts.ignoreId && new Date(t.dueAt).getTime() > now.getTime() - 60 * 60 * 1000,
+  );
+  const WINDOW = 30 * 60 * 1000;
+  return {
+    sameLead: open.find(t => t.leadId === opts.leadId),
+    sameHost: open.find(t => t.owner === opts.host && Math.abs(new Date(t.dueAt).getTime() - opts.at.getTime()) < WINDOW),
+  };
+}
+
+/** An AI message that chases a lead for a reply. A booked call makes these pointless. */
+function isAiChase(t: FollowUp): boolean {
+  return (
+    !t.completedAt &&
+    t.owner === 'AI' &&
+    (t.kind === 'message' || t.kind === 'email') &&
+    (!t.purpose || t.purpose === 'follow_up' || t.purpose === 'reactivation')
+  );
+}
+
+export function scheduleCall(input: ScheduleCallInput): { call: FollowUp; reminder?: FollowUp; paused: FollowUp[] } {
   const nowIso = new Date().toISOString();
   const call = normalise({
     id: newId(),
@@ -771,8 +800,15 @@ export function scheduleCall(input: ScheduleCallInput): { call: FollowUp; remind
         previousId: call.id,
       })
     : undefined;
-  commit(reminder ? [call, reminder, ...followUpsStore] : [call, ...followUpsStore]);
-  return { call, reminder };
+  // The lead has agreed to talk, so the agent stops chasing them. The cancelled items stay in Done with the reason.
+  const paused = followUpsStore.filter(t => t.leadId === input.leadId && isAiChase(t));
+  const rest = followUpsStore.map(t =>
+    paused.includes(t)
+      ? { ...t, completedAt: nowIso, outcome: 'cancelled' as const, outcomeNote: 'A call was booked, so this follow-up was cancelled.' }
+      : t,
+  );
+  commit(reminder ? [call, reminder, ...rest] : [call, ...rest]);
+  return { call, reminder, paused };
 }
 
 export function rescheduleCall(id: string, at: Date, platform: MeetingPlatform, leadFirstName?: string, title?: string): void {
@@ -923,6 +959,12 @@ export function getOverdueLeadIdSet(now = new Date()): Set<string> {
 
 export function useFollowUps(): FollowUp[] {
   return useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
+}
+
+/** AI messages waiting for a person's approval, soonest first. One list for the Follow-ups page, the Agent and the Inbox. */
+export function usePendingApprovals(): FollowUp[] {
+  const tasks = useFollowUps();
+  return useMemo(() => tasks.filter(needsApproval).sort((a, b) => new Date(a.dueAt).getTime() - new Date(b.dueAt).getTime()), [tasks]);
 }
 
 export function useFollowUpCounts(): FollowUpCounts {

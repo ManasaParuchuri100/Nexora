@@ -32,7 +32,9 @@ function dayGroup(task: FollowUp, now: Date): string {
   const start = new Date(now);
   start.setHours(0, 0, 0, 0);
   const diffDays = Math.floor((due.getTime() - start.getTime()) / 86400000);
-  if (diffDays <= 1) return 'Tomorrow';
+  if (diffDays < 0) return 'Earlier';
+  if (diffDays === 0) return 'Today';
+  if (diffDays === 1) return 'Tomorrow';
   if (diffDays < 7) return due.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
   if (diffDays < 14) return 'Next week';
   return due.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });

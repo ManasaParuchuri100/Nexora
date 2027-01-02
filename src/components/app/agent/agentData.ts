@@ -42,7 +42,6 @@ export interface Sequence {
   steps: SequenceStep[];
 }
 
-export interface QueueItem { id: string; lead: string; channel: MessageChannel; kind: 'Follow-up' | 'Reminder' | 'Reply'; when: string; text: string }
 export type LogStatus = 'Replied' | 'Delivered' | 'Sent' | 'Skipped' | 'Rejected' | 'Held for off hours';
 export interface LogItem { id: string; when: string; lead: string; channel: MessageChannel; kind: string; text: string; status: LogStatus }
 
@@ -64,7 +63,6 @@ export interface AgentConfig {
   channels: Record<MessageChannel, ChannelPref>;
   sequences: Sequence[];
   safeguards: Array<{ id: string; label: string; on: boolean }>;
-  queue: QueueItem[];
   log: LogItem[];
 }
 
@@ -124,11 +122,6 @@ export const DEFAULT_AGENT: AgentConfig = {
     { id: 'followup', label: 'AI can send follow-ups without asking', on: false },
     { id: 'publish', label: 'AI can publish marketing posts', on: false },
     { id: 'budget', label: 'AI can change advertising budgets', on: false },
-  ],
-  queue: [
-    { id: 'p1', lead: 'Neha Gupta', channel: 'Instagram', kind: 'Follow-up', when: 'Today, 4:00 PM', text: 'Hi Neha, just checking in on the pricing sheet I sent. Happy to answer any questions or set up a quick call. 🙂' },
-    { id: 'p2', lead: 'Rahul Sharma', channel: 'WhatsApp', kind: 'Follow-up', when: 'Tomorrow, 9:00 AM', text: 'Hi Rahul, following up on the enterprise CRM quote. If a short walkthrough would help, I can hold a slot this week.' },
-    { id: 'p3', lead: 'Marcus Vance', channel: 'LinkedIn', kind: 'Reminder', when: 'Tomorrow, 10:30 AM', text: 'Hi Marcus, a reminder that we have a call booked at 11:30 AM tomorrow. Here is the joining link whenever you need it.' },
   ],
   log: [
     { id: 'l1', when: '10:42', lead: 'Rahul Sharma', channel: 'WhatsApp', kind: 'Reply', text: 'Thanks for reaching out! I can share pricing for the enterprise plan. Could you tell me your team size?', status: 'Replied' },
