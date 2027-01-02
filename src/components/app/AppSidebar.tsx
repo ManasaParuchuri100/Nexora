@@ -243,6 +243,7 @@ export default function AppSidebar({
                           ? 'absolute top-[7px] right-[9px] w-2 h-2 rounded-full bg-brand'
                           : 'bg-brand text-on-brand rounded-[5px] min-w-5 px-1.5 py-px text-[11px] font-bold tabular-nums flex items-center justify-center shrink-0'}
                         aria-label={`${inboxCounts.needsYou} conversations need you`}
+                        title={`${inboxCounts.needsYou} conversations need you`}
                       >
                         {!rail && inboxCounts.needsYou}
                       </span>
@@ -255,6 +256,7 @@ export default function AppSidebar({
                           ? 'absolute top-[7px] right-[9px] w-2 h-2 rounded-full bg-danger'
                           : 'bg-danger-soft text-danger rounded-[5px] min-w-5 px-1.5 py-px text-[11px] font-bold tabular-nums flex items-center justify-center shrink-0'}
                         aria-label={`${followUpCounts.overdue} overdue follow-ups`}
+                        title={`${followUpCounts.overdue} overdue follow-ups`}
                       >
                         {!rail && followUpCounts.overdue}
                       </span>

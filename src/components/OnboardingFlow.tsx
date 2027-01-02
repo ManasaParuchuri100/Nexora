@@ -101,7 +101,7 @@ export default function OnboardingFlow({ isOpen, onClose, onOpenLogin, onComplet
   const [customIndustry, setCustomIndustry] = useState(savedIndustry && !knownIndustry ? savedIndustry : '');
   const [location, setLocation] = useState((saved as { location?: string }).location ?? '');
   const [whatYouSell, setWhatYouSell] = useState((saved as { whatYouSell?: string }).whatYouSell ?? '');
-  const [workingHours, setWorkingHours] = useState((saved as { workingHours?: string }).workingHours ?? 'Mon–Sat 10:00–19:00');
+  const [workingHours, setWorkingHours] = useState((saved as { workingHours?: string }).workingHours ?? 'Mon–Sat 09:00–19:00');
   const [bizTried, setBizTried] = useState(false);
 
   // Knowledge

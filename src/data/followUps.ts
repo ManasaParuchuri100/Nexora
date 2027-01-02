@@ -1,4 +1,5 @@
 import { useSyncExternalStore, useState, useEffect, useMemo } from 'react';
+import { effectiveApproval, readAgentConfig, Sequence } from '../components/app/agent/agentData';
 
 /* ==========================================================================
    FOLLOW-UP ENGINE
@@ -92,8 +93,6 @@ export interface FollowUpCounts {
 export const MAX_ATTEMPTS = 3;
 export const CADENCE_DAYS: Record<Temperature, number> = { HOT: 1, WARM: 3, COLD: 7 };
 export const NURTURE_DAYS = 30;
-export const BUSINESS_START_HOUR = 9;
-export const BUSINESS_END_HOUR = 19;
 
 export const OUTCOME_LABELS: Record<FollowUpOutcome, string> = {
   sent: 'Message sent',
@@ -129,24 +128,64 @@ function sameDay(a: Date, b: Date) {
   return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
 }
 
-/** Moves a date into business hours (Mon–Sat, 9:00–19:00). */
+/** The Engagement Agent's sending window, in minutes after midnight. Set in Agent, Automation. */
+function sendingWindow(): { start: number; end: number } {
+  const cfg = readAgentConfig();
+  const toMins = (v: unknown, fallback: number) => {
+    const m = typeof v === 'string' ? v.match(/^(\d{1,2}):(\d{2})$/) : null;
+    return m ? Number(m[1]) * 60 + Number(m[2]) : fallback;
+  };
+  const start = toMins(cfg.workStart, 9 * 60);
+  const end = toMins(cfg.workEnd, 19 * 60);
+  return end > start ? { start, end } : { start: 9 * 60, end: 19 * 60 };
+}
+
+function clockLabel(mins: number): string {
+  const h = Math.floor(mins / 60);
+  const m = mins % 60;
+  return `${h % 12 || 12}${m ? `:${String(m).padStart(2, '0')}` : ''} ${h < 12 ? 'AM' : 'PM'}`;
+}
+
+/** For example "Mon–Sat, 9 AM–7 PM". Follows the sending window chosen for the agent. */
+export function sendingWindowLabel(): string {
+  const { start, end } = sendingWindow();
+  return `Mon–Sat, ${clockLabel(start)}–${clockLabel(end)}`;
+}
+
+/** A sequence as set in Agent, Automation. */
+function agentSequence(id: 'seq-silent' | 'seq-call'): Sequence | undefined {
+  return readAgentConfig().sequences.find(s => s.id === id);
+}
+
+/** Approval state for a message the engine creates for a sequence, following the agent's delivery setting. */
+function engineApproval(id: 'seq-silent' | 'seq-call'): 'draft' | 'approved' {
+  return effectiveApproval(readAgentConfig(), agentSequence(id)) === 'auto' ? 'approved' : 'draft';
+}
+
+const setMinutes = (d: Date, mins: number) => d.setHours(Math.floor(mins / 60), mins % 60, 0, 0);
+
+/** Moves a date into the sending window (Mon–Sat). */
 export function alignToBusinessHours(input: Date): Date {
+  const { start, end } = sendingWindow();
   const d = new Date(input);
-  if (d.getHours() >= BUSINESS_END_HOUR) {
+  const mins = d.getHours() * 60 + d.getMinutes();
+  if (mins >= end) {
     d.setDate(d.getDate() + 1);
-    d.setHours(BUSINESS_START_HOUR, 0, 0, 0);
-  } else if (d.getHours() < BUSINESS_START_HOUR) {
-    d.setHours(BUSINESS_START_HOUR, 0, 0, 0);
+    setMinutes(d, start);
+  } else if (mins < start) {
+    setMinutes(d, start);
   }
   if (d.getDay() === 0) {
     d.setDate(d.getDate() + 1);
-    d.setHours(BUSINESS_START_HOUR, 0, 0, 0);
+    setMinutes(d, start);
   }
   return d;
 }
 
 export function isOutsideBusinessHours(d: Date): boolean {
-  return d.getDay() === 0 || d.getHours() < BUSINESS_START_HOUR || d.getHours() >= BUSINESS_END_HOUR;
+  const { start, end } = sendingWindow();
+  const mins = d.getHours() * 60 + d.getMinutes();
+  return d.getDay() === 0 || mins < start || mins >= end;
 }
 
 /** Date `days` from `from` at 10:00, aligned to business hours. */
@@ -519,6 +558,9 @@ export function planNextStep(
       const dueAt = daysFromNowAt(NURTURE_DAYS, 10, now);
       return { kind: 'nurture', dueAt, label: `Move to nurture, check back ${dueAt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}` };
     }
+    if (agentSequence('seq-silent')?.enabled === false) {
+      return { kind: 'none', label: 'The “Re-engage inactive leads” sequence is turned off, so no next attempt is scheduled' };
+    }
     const dueAt = nextAttemptDate(temperature, now);
     return {
       kind: 'attempt',
@@ -558,7 +600,7 @@ export function completeFollowUp(id: string, options?: CompleteOptions): Complet
         channel: task.channel,
         owner: task.owner,
         purpose: 'follow_up',
-        approval: task.owner === 'AI' ? 'draft' : undefined,
+        approval: task.owner === 'AI' ? engineApproval('seq-silent') : undefined,
         attempt: (task.attempt ?? 1) + 1,
         maxAttempts: task.maxAttempts ?? MAX_ATTEMPTS,
         dueAt: dueAt.toISOString(),
@@ -577,7 +619,7 @@ export function completeFollowUp(id: string, options?: CompleteOptions): Complet
         channel: task.channel,
         owner: 'AI',
         purpose: 'nurture',
-        approval: 'draft',
+        approval: engineApproval('seq-silent'),
         dueAt: dueAt.toISOString(),
         draft: `Hi${opts.leadFirstName ? ` ${opts.leadFirstName}` : ''}, it's been a while — we have a few new options that match what you were looking for. Would you like me to share them?`,
         note: `No reply after ${task.attempt ?? MAX_ATTEMPTS} attempts. Paused active follow-ups to avoid over-messaging.`,
@@ -594,7 +636,7 @@ export function completeFollowUp(id: string, options?: CompleteOptions): Complet
         channel: 'WhatsApp',
         owner: 'AI',
         purpose: 'no_show',
-        approval: 'draft',
+        approval: engineApproval('seq-silent'),
         dueAt: dueAt.toISOString(),
         draft: `Hi${opts.leadFirstName ? ` ${opts.leadFirstName}` : ''}, sorry we missed you on the call today. Would you like to pick another time that suits you?`,
         createdAt: nowIso,
@@ -716,12 +758,27 @@ function meetingLink(platform: MeetingPlatform): string {
 
 const PLATFORM_NAME: Record<MeetingPlatform, string> = { zoom: 'Zoom', meet: 'Google Meet', teams: 'Microsoft Teams' };
 
-/** When the automatic reminder goes out: the day before, or 2 hours before for short notice. */
+const UNIT_MS = { minutes: 60 * 1000, hours: 60 * 60 * 1000, days: DAY } as const;
+
+/**
+ * When the automatic reminder goes out and on which channel. It follows the "Call reminders" sequence in
+ * Agent, Automation: the earliest step that still leaves time to send it. None when that sequence is off.
+ */
+function reminderPlan(callAt: Date, now = new Date()): { when: Date; channel: string } | null {
+  const seq = agentSequence('seq-call');
+  if (seq?.enabled === false) return null;
+  const steps = (seq?.steps?.length ? seq.steps : [{ value: 1, unit: 'days' as const, channel: 'WhatsApp' }])
+    .map(st => ({ ms: st.value * (UNIT_MS[st.unit] ?? DAY), channel: st.channel }))
+    .sort((a, b) => b.ms - a.ms);
+  for (const st of steps) {
+    const when = new Date(callAt.getTime() - st.ms);
+    if (when.getTime() > now.getTime() + 60 * 60 * 1000) return { when, channel: st.channel };
+  }
+  return null;
+}
+
 function reminderTime(callAt: Date, now = new Date()): Date | null {
-  const dayBefore = new Date(callAt.getTime() - DAY);
-  if (dayBefore.getTime() > now.getTime() + 60 * 60 * 1000) return dayBefore;
-  const twoHours = new Date(callAt.getTime() - 2 * 60 * 60 * 1000);
-  return twoHours.getTime() > now.getTime() ? twoHours : null;
+  return reminderPlan(callAt, now)?.when ?? null;
 }
 
 export interface ScheduleCallInput {
@@ -781,18 +838,19 @@ export function scheduleCall(input: ScheduleCallInput): { call: FollowUp; remind
     source: 'manual',
     previousId: input.previousId,
   });
-  const when = reminderTime(input.at);
+  const plan = reminderPlan(input.at);
+  const when = plan?.when ?? null;
   const timeText = input.at.toLocaleString('en-US', { weekday: 'long', hour: 'numeric', minute: '2-digit' });
   const reminder = when
     ? normalise({
         id: newId(),
         leadId: input.leadId,
         title: 'Call reminder',
-        kind: 'message',
-        channel: 'WhatsApp',
+        kind: plan!.channel === 'Email' ? 'email' : 'message',
+        channel: plan!.channel,
         owner: 'AI',
         purpose: 'appointment_reminder',
-        approval: 'approved',
+        approval: engineApproval('seq-call'),
         dueAt: when.toISOString(),
         draft: `Hi${input.leadFirstName ? ` ${input.leadFirstName}` : ''}, a quick reminder of ${input.title?.trim() ? `“${input.title.trim()}”` : `our ${PLATFORM_NAME[input.platform]} call`} on ${timeText}. Join here: ${call.meeting!.link}`,
         createdAt: nowIso,
@@ -891,6 +949,9 @@ export function runFollowUpAutomation(
   leadInfo: (leadId: string) => { handlingMode?: 'AI' | 'HUMAN'; temperature?: Temperature; firstName?: string } | undefined,
   now = new Date()
 ): FollowUp[] {
+  const cfg = readAgentConfig();
+  // The Active/Paused switch on the Agent page stops every automatic send.
+  if (!cfg.on) return [];
   const due = followUpsStore.filter(
     t =>
       !t.completedAt &&
@@ -903,6 +964,12 @@ export function runFollowUpAutomation(
   for (const task of due) {
     const info = leadInfo(task.leadId);
     if (info?.handlingMode === 'HUMAN') continue;
+    // Weekly limit per lead. A held message waits and goes out once the week allows it.
+    const weekAgo = now.getTime() - 7 * DAY;
+    const sentThisWeek = followUpsStore.filter(
+      t => t.leadId === task.leadId && t.owner === 'AI' && t.outcome === 'sent' && t.completedAt && new Date(t.completedAt).getTime() > weekAgo,
+    ).length;
+    if (sentThisWeek >= cfg.maxPerWeek) continue;
     completeFollowUp(task.id, {
       outcome: 'sent',
       note: 'Sent automatically by the Engagement Agent.',
@@ -959,6 +1026,30 @@ export function getOverdueLeadIdSet(now = new Date()): Set<string> {
 
 export function useFollowUps(): FollowUp[] {
   return useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
+}
+
+/** Recent follow-up and call events, newest first, for the activity log. Built from the real follow-ups. */
+export function recentFollowUpEvents(
+  tasks: FollowUp[],
+  leadName: (id: string) => string | undefined,
+  now = new Date(),
+): Array<{ id: string; type: 'followup' | 'call'; text: string; at: Date }> {
+  const out: Array<{ id: string; type: 'followup' | 'call'; text: string; at: Date }> = [];
+  const dayText = (d: Date) => (sameDay(d, now) ? `today at ${d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}` : d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) + ', ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }));
+  for (const t of tasks) {
+    const name = leadName(t.leadId);
+    if (!name) continue;
+    if (t.purpose === 'meeting' && t.outcome !== 'cancelled') {
+      out.push({ id: `ev-call-${t.id}`, type: 'call', text: `${t.channel || 'Video'} call booked with ${name} for ${dayText(new Date(t.dueAt))}`, at: new Date(t.createdAt) });
+    }
+    if (t.completedAt && t.outcome === 'sent' && t.kind !== 'call') {
+      out.push({ id: `ev-sent-${t.id}`, type: 'followup', text: `${t.owner === 'AI' ? 'Follow-up' : 'Message'} sent to ${name}`, at: new Date(t.completedAt) });
+    }
+    if (t.completedAt && t.outcome === 'cancelled' && t.outcomeNote?.startsWith('A call was booked')) {
+      out.push({ id: `ev-cancel-${t.id}`, type: 'followup', text: `AI follow-up to ${name} cancelled because a call was booked`, at: new Date(t.completedAt) });
+    }
+  }
+  return out.sort((a, b) => b.at.getTime() - a.at.getTime()).slice(0, 8);
 }
 
 /** AI messages waiting for a person's approval, soonest first. One list for the Follow-ups page, the Agent and the Inbox. */

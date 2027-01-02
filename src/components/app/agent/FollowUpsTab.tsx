@@ -18,7 +18,7 @@ export default function FollowUpsTab({ cfg, setCfg, onNotify }: TabProps) {
 
   return (
     <div className="grid gap-[16px]">
-      <Card title="Automation rules" sub="Apply to all sequences below.">
+      <Card title="Automation rules" sub="These are used for live follow-ups: the on and off switch, sending window, weekly limit and approval. How long to wait between attempts follows the lead's temperature (hot 1 day, warm 3, cold 7, up to 3 attempts), so sequence step timing is a template.">
         <div className="nx-create grid gap-x-10 gap-y-2 md:grid-cols-3">
           <div className="nx-field">
             <label>Approval</label>
@@ -36,7 +36,7 @@ export default function FollowUpsTab({ cfg, setCfg, onNotify }: TabProps) {
               <span className="text-ink-3 text-[13px]">and</span>
               <input type="time" value={cfg.workEnd} onChange={e => patch({ workEnd: e.target.value })} aria-label="Sending window end" />
             </div>
-            <p className="text-[12px] text-ink-3 mt-2 mb-0">Based on the lead's local time.</p>
+            <p className="text-[12px] text-ink-3 mt-2 mb-0">Follow-ups are only sent inside this window, Monday to Saturday.</p>
           </div>
           <div className="nx-field">
             <label>Weekly limit per lead</label>
@@ -58,6 +58,7 @@ export default function FollowUpsTab({ cfg, setCfg, onNotify }: TabProps) {
             <label className="flex items-center gap-2 text-[13px] text-ink-3">
               Delivery
               <select value={s.approval} onChange={e => upSeq(s.id, { approval: e.target.value as any })} aria-label={`${s.name} approval`} className="bg-transparent! border-0! w-auto! text-ink font-medium text-[13px] min-h-0! h-8 pl-1 pr-2 cursor-pointer">
+                <option value="default">use default ({cfg.approvalDefault === 'ask' ? 'require approval' : 'send automatically'})</option>
                 <option value="ask">require approval</option>
                 <option value="auto">send automatically</option>
               </select>

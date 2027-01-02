@@ -11,6 +11,7 @@ import {
   computeFollowUpCounts,
   needsApproval,
   getUpcomingCalls,
+  sendingWindowLabel,
 } from '../../../data/followUps';
 import { FollowUpRow, FollowUpModals, AnyFollowUpModal, Notify, leadTemperature } from './FollowUpKit';
 
@@ -132,7 +133,7 @@ export default function FollowUpsView({
       id: 'today',
       label: 'Due today',
       value: counts.today,
-      delta: counts.today ? 'Inside business hours' : 'Nothing else today',
+      delta: counts.today ? 'Inside the sending window' : 'Nothing else today',
       tone: 'neutral',
       go: () => { setSpecial(null); setTab('today'); },
     },
@@ -208,22 +209,31 @@ export default function FollowUpsView({
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 pb-1">
-          <Tabs<string>
-            label="Follow-up status"
-            panels={false}
-            plainCounts
-            value={approvalOnly ? 'approval' : callsOnly ? 'calls' : tab}
-            onChange={id => {
-              if (id === 'approval') setSpecial(approvalOnly ? null : 'approval');
-              else if (id === 'calls') setSpecial(callsOnly ? null : 'calls');
-              else { setSpecial(null); setTab(id as Tab); }
-            }}
-            tabs={[
-              ...TABS.map(t => ({ id: t.id as string, label: t.label, count: counts[t.id] })),
-              { id: 'approval', label: 'Needs approval', count: counts.awaitingApproval },
-              { id: 'calls', label: 'Calls', count: callCount },
-            ]}
-          />
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <Tabs<string>
+              label="Follow-ups by date"
+              panels={false}
+              plainCounts
+              value={special ? null : tab}
+              onChange={id => { setSpecial(null); setTab(id as Tab); }}
+              tabs={TABS.map(t => ({ id: t.id as string, label: t.label, count: counts[t.id] }))}
+            />
+            {/* These two cut across the dates above (a call can be due today), so they are a separate choice. */}
+            <div className="flex items-center gap-2" role="group" aria-label="Show only">
+              <span className="text-[12px] text-ink-3">Show only</span>
+              {([['approval', 'Needs approval', counts.awaitingApproval], ['calls', 'Calls', callCount]] as const).map(([id, label, n]) => (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={special === id}
+                  className={`nx-chip ${special === id ? 'active' : ''}`}
+                  onClick={() => setSpecial(special === id ? null : id)}
+                >
+                  {label} <span className="tabular-nums text-ink-3">{n}</span>
+                </button>
+              ))}
+            </div>
+          </div>
 
           <div className="flex items-center gap-2 flex-wrap">
             <div className="relative">
@@ -297,7 +307,7 @@ export default function FollowUpsView({
       </section>
 
       <p className="text-[12px] text-ink-3 mt-4">
-        Follow-ups are scheduled Mon–Sat, 9 AM–7 PM. No reply means the next attempt (hot 1 day, warm 3 days, cold 7 days), up to 3 attempts, then nurture.
+        Follow-ups are scheduled {sendingWindowLabel()}, the sending window set for the Engagement Agent. No reply means the next attempt (hot 1 day, warm 3 days, cold 7 days), up to 3 attempts, then nurture.
       </p>
 
       <FollowUpModals modal={modal} leads={leads} onClose={() => setModal(null)} onNotify={onNotify} onUpdateLead={onUpdateLead} setModal={setModal} />

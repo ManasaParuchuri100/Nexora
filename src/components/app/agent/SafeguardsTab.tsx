@@ -29,7 +29,16 @@ export default function SafeguardsTab({ cfg, setCfg, onNavigate }: TabProps) {
         {cfg.safeguards.map(s => (
           <div key={s.id} className="nx-kv">
             <span>{s.label}</span>
-            <Switch on={s.on} onChange={v => setCfg(p => ({ ...p, safeguards: p.safeguards.map(x => (x.id === s.id ? { ...x, on: v } : x)) }))} label={s.label} />
+            {/* Sending follow-ups without asking is the same choice as "Send automatically" in Automation rules. */}
+            <Switch
+              on={s.id === 'followup' ? cfg.approvalDefault === 'auto' : s.on}
+              onChange={v => setCfg(p => ({
+                ...p,
+                ...(s.id === 'followup' ? { approvalDefault: v ? 'auto' as const : 'ask' as const } : {}),
+                safeguards: p.safeguards.map(x => (x.id === s.id ? { ...x, on: v } : x)),
+              }))}
+              label={s.label}
+            />
           </div>
         ))}
         <div className="nx-split" />

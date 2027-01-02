@@ -38,7 +38,8 @@ export interface Sequence {
   trigger: string;
   anchor: 'after' | 'before';
   enabled: boolean;
-  approval: 'auto' | 'ask';
+  /** 'default' follows the workspace rule in Automation rules. */
+  approval: 'auto' | 'ask' | 'default';
   steps: SequenceStep[];
 }
 
@@ -94,7 +95,7 @@ export const DEFAULT_AGENT: AgentConfig = {
   },
   sequences: [
     {
-      id: 'seq-silent', name: 'Re-engage inactive leads', trigger: 'Lead has not replied', anchor: 'after', enabled: true, approval: 'ask',
+      id: 'seq-silent', name: 'Re-engage inactive leads', trigger: 'Lead has not replied', anchor: 'after', enabled: true, approval: 'default',
       steps: [
         { id: 's1', value: 1, unit: 'days', channel: 'WhatsApp', goal: 'Check-in' },
         { id: 's2', value: 3, unit: 'days', channel: 'Email', goal: 'Share pricing and examples' },
@@ -102,7 +103,7 @@ export const DEFAULT_AGENT: AgentConfig = {
       ],
     },
     {
-      id: 'seq-quote', name: 'Quote follow-up', trigger: 'Quote or pricing sheet sent', anchor: 'after', enabled: true, approval: 'ask',
+      id: 'seq-quote', name: 'Quote follow-up', trigger: 'Quote or pricing sheet sent', anchor: 'after', enabled: true, approval: 'default',
       steps: [
         { id: 'q1', value: 2, unit: 'days', channel: 'Email', goal: 'Invite questions' },
         { id: 'q2', value: 5, unit: 'days', channel: 'WhatsApp', goal: 'Offer a call' },
@@ -134,6 +135,28 @@ export const DEFAULT_AGENT: AgentConfig = {
     { id: 'l8', when: 'Mon', lead: 'Priya Menon', channel: 'Email', kind: 'Follow-up', text: 'Hi Priya, final check-in on your enquiry. We are happy to help whenever you are ready.', status: 'Skipped' },
   ],
 };
+
+/** Whether a sequence's messages wait for approval, after applying the workspace rule. */
+export function effectiveApproval(cfg: Pick<AgentConfig, 'approvalDefault'>, seq?: Pick<Sequence, 'approval'>): 'auto' | 'ask' {
+  return !seq || seq.approval === 'default' ? cfg.approvalDefault : seq.approval;
+}
+
+/** The saved agent settings, read outside React so the follow-up engine follows what the person chose. */
+export function readAgentConfig(): AgentConfig {
+  try {
+    const raw = localStorage.getItem('nexora_agent_v3');
+    const saved: unknown = raw ? JSON.parse(raw) : null;
+    if (saved && typeof saved === 'object' && !Array.isArray(saved)) {
+      const s = saved as Partial<AgentConfig>;
+      return {
+        ...DEFAULT_AGENT,
+        ...s,
+        sequences: Array.isArray(s.sequences) ? s.sequences : DEFAULT_AGENT.sequences,
+      };
+    }
+  } catch { /* storage unavailable */ }
+  return DEFAULT_AGENT;
+}
 
 export function useAgent() {
   return usePersisted<AgentConfig>('nexora_agent_v3', DEFAULT_AGENT);

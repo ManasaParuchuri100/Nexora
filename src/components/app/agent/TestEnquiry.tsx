@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { Card, TabProps } from './shared';
+import { getWorkingHours } from '../../../data/setup';
 
 interface Faq { id: string; q: string; keys: string[]; a: string }
 const FAQS: Faq[] = [
-  { id: 'hours', q: 'Opening hours', keys: ['hour', 'open', 'timing', 'when are you'], a: 'We are open Monday to Saturday, 9 AM to 7 PM.' },
+  { id: 'hours', q: 'Opening hours', keys: ['hour', 'open', 'timing', 'when are you'], a: '' },
   { id: 'delivery', q: 'Delivery', keys: ['deliver', 'ship', 'courier'], a: 'We ship across India. Delivery takes 4 to 6 days.' },
   { id: 'location', q: 'Location', keys: ['where', 'address', 'location', 'visit'], a: 'Our studio is at 14 MG Road. You are welcome to visit by appointment.' },
 ];
@@ -40,7 +41,7 @@ export default function TestEnquiry({ cfg }: Pick<TabProps, 'cfg'>) {
           <div className="rounded-[10px] bg-surface-raised p-4 text-[14px] text-ink-2" role="status">
             {out.kind === 'faq' && out.faq && (<>
               <p className="m-0 text-[12px] text-ink-3">Answered from approved FAQ: {out.faq.q}</p>
-              <p className="m-0 mt-1 text-ink">{out.faq.a} {cfg.signOff && `— ${cfg.signOff}`}</p>
+              <p className="m-0 mt-1 text-ink">{out.faq.id === 'hours' ? `We are open ${getWorkingHours()}.` : out.faq.a} {cfg.signOff && `— ${cfg.signOff}`}</p>
               <p className="m-0 mt-2 text-[12px] text-ink-3">{cfg.on ? 'The AI would send this reply.' : 'AI replies are paused, so this would wait for a person.'}</p>
             </>)}
             {out.kind === 'handoff' && (<>

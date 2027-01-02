@@ -126,7 +126,7 @@ function Overview({ cfg, setCfg, onNavigate, go, leads = [] }: TabProps & { go: 
           </div>
         </Card>
 
-        <Card title="Scheduled messages" sub="AI messages waiting to go out. These are your follow-ups." action={<button type="button" className="nx-btn ghost sm" onClick={() => onNavigate('leads', 'follow-ups')}>Open follow-ups</button>}>
+        <Card title="Queued AI messages" sub="AI messages waiting to go out. These are your follow-ups." action={<button type="button" className="nx-btn ghost sm" onClick={() => onNavigate('leads', 'follow-ups')}>Open follow-ups</button>}>
           <div className="border-t border-line-subtle">
             {queued.length === 0 && <p className="text-[13px] text-ink-3 py-6 text-center m-0">No AI messages are scheduled.</p>}
             {queued.slice(0, 5).map(t => (

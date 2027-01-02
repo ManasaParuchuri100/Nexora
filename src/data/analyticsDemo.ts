@@ -222,15 +222,12 @@ export function getAnalytics(rangeId: RangeId): AnalyticsData {
   const lostCounts = split(lostTotal, LOST_REASONS.map(r => r.share));
 
   const activity: ActivityItem[] = [
-    { id: 'a1', type: 'lead', text: 'New WhatsApp lead, Rahul Sharma', when: '10:42', go: { category: 'leads', sub: 'all-leads' } },
-    { id: 'a2', type: 'ai', text: 'AI qualified Aster Labs as Hot, score 92', when: '10:36', go: { category: 'leads', sub: 'all-leads' } },
-    { id: 'a3', type: 'handoff', text: 'Handoff requested, John Carter, Instagram', when: '10:18', go: { category: 'inbox', sub: 'waiting-human' } },
-    { id: 'a4', type: 'followup', text: 'Follow-up sent to Neha Gupta (approved draft)', when: '09:55', go: { category: 'leads', sub: 'follow-ups' } },
-    { id: 'a5', type: 'call', text: 'Zoom call booked with Rahul Sharma for 4:00 PM', when: '09:41', go: { category: 'leads', sub: 'follow-ups' } },
-    { id: 'a6', type: 'campaign', text: 'Diwali offer reached 40 leads this week', when: '09:12', go: { category: 'campaigns', sub: 'campaign-list' } },
+    { id: 'a1', type: 'lead', text: 'New WhatsApp lead, Rahul Sharma', when: 'Earlier today', go: { category: 'leads', sub: 'all-leads' } },
+    { id: 'a2', type: 'ai', text: 'AI qualified Aster Labs as Hot, score 92', when: 'Earlier today', go: { category: 'leads', sub: 'all-leads' } },
+    { id: 'a3', type: 'handoff', text: 'Handoff requested, John Carter, Instagram', when: 'Earlier today', go: { category: 'inbox', sub: 'waiting-human' } },
+    { id: 'a6', type: 'campaign', text: 'Diwali offer reached 40 leads this week', when: 'Earlier today', go: { category: 'campaigns', sub: 'campaign-list' } },
     { id: 'a7', type: 'lead', text: 'New website enquiry, Priya Menon', when: 'Yesterday', go: { category: 'leads', sub: 'all-leads' } },
     { id: 'a8', type: 'ai', text: 'AI answered 14 pricing questions from approved knowledge', when: 'Yesterday', go: { category: 'inbox', sub: 'inbox' } },
-    { id: 'a9', type: 'followup', text: '2 follow-ups became overdue', when: 'Yesterday', go: { category: 'leads', sub: 'follow-ups' } },
   ];
 
   return {

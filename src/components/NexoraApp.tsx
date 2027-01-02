@@ -679,6 +679,7 @@ export default function NexoraApp({
                 isFirstRun={isFirstRun}
                 onNavigateTo={handleSelectNav}
                 onNotify={showToast}
+                leads={liveLeads}
               />
             )}
 

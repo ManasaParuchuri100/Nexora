@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { CalendarRange, Download } from 'lucide-react';
-import { NavCategory, StatMetric, SubCategory } from '../../types';
+import { Lead, NavCategory, StatMetric, SubCategory } from '../../types';
+import { recentFollowUpEvents, useFollowUps, useNow } from '../../data/followUps';
 import { AIInsight, EmptyState, PageHeader, Tabs } from '../ui';
 import RevenueTab from './analytics/RevenueTab';
 import { AnalyticsData, INITIAL_VISITS, Point, RANGES, RangeId, UNATTRIBUTED_LEADS, VISIT_CAMPAIGNS, VISIT_OUTCOMES, VisitBooking, VisitOutcome, getAnalytics, rupees, toCsv, visitStats } from '../../data/analyticsDemo';
@@ -12,6 +13,8 @@ interface AnalyticsViewProps {
   isFirstRun?: boolean;
   onNavigateTo?: (category: NavCategory, sub?: SubCategory) => void;
   onNotify?: (title: string, desc: string) => void;
+  /** Leads, so follow-up events can name who they are about. */
+  leads?: Lead[];
 }
 
 export type AnalyticsTab = 'overview' | 'revenue' | 'leads' | 'channels' | 'activity';
@@ -585,6 +588,7 @@ export default function AnalyticsView({
   isFirstRun = false,
   onNavigateTo,
   onNotify,
+  leads = [],
 }: AnalyticsViewProps) {
   const initialTab: AnalyticsTab =
     activeSubCategory === ('revenue' as SubCategory) ? 'revenue' :
@@ -596,7 +600,22 @@ export default function AnalyticsView({
   const [rangeId, setRangeId] = useState<RangeId>('30d');
   // Visit outcomes the person can change. Kept here so the Overview ratio follows the Leads tab.
   const [visits, setVisits] = useState<VisitBooking[]>(INITIAL_VISITS);
-  const data = useMemo(() => getAnalytics(rangeId), [rangeId]);
+  // Follow-ups and calls in the activity log come from the real follow-ups, so a call booked now shows up here.
+  const followUps = useFollowUps();
+  const clock = useNow(60000);
+  const data = useMemo(() => {
+    const base = getAnalytics(rangeId);
+    const whenLabel = (d: Date) => {
+      const days = Math.round((new Date(clock.getFullYear(), clock.getMonth(), clock.getDate()).getTime() - new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime()) / 86400000);
+      if (days <= 0) return d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+      if (days === 1) return 'Yesterday';
+      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    };
+    const live = recentFollowUpEvents(followUps, id => leads.find(l => l.id === id)?.name, clock).map(e => ({
+      id: e.id, type: e.type, text: e.text, when: whenLabel(e.at), go: { category: 'leads' as const, sub: 'follow-ups' },
+    }));
+    return { ...base, activity: [...live, ...base.activity] };
+  }, [rangeId, followUps, leads, clock]);
   const go: Go = (cat, sub) => onNavigateTo?.(cat, sub);
 
   const exportCsv = () => {

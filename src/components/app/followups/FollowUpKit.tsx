@@ -40,6 +40,7 @@ import {
   holdLeadUntil,
   alignToBusinessHours,
   isOutsideBusinessHours,
+  sendingWindowLabel,
   daysFromNowAt,
   nextAttemptDate,
   getNextFollowUp,
@@ -366,7 +367,7 @@ function DateTimeFields({
       hint={
         when ? (
           isOutsideBusinessHours(when) ? (
-            <span className="text-warn">Outside business hours (Mon–Sat, 9 AM–7 PM)</span>
+            <span className="text-warn">Outside the sending window ({sendingWindowLabel()})</span>
           ) : (
             shortDate(when)
           )

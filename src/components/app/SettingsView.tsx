@@ -71,7 +71,7 @@ export default function SettingsView({
   const [industry, setIndustry] = useState(saved.industry ?? 'Interior design');
   const [location, setLocation] = useState(saved.location ?? 'Pune');
   const [whatYouSell, setWhatYouSell] = useState(saved.whatYouSell ?? 'Residential and office interiors…');
-  const [workingHours, setWorkingHours] = useState(saved.workingHours ?? 'Mon–Sat 10:00–19:00');
+  const [workingHours, setWorkingHours] = useState(saved.workingHours ?? 'Mon–Sat 09:00–19:00');
   const [outsideHoursPolicy, setOutsideHoursPolicy] = useState<'ai' | 'callback'>(saved.outsideHoursPolicy ?? 'ai');
 
   // AI Knowledge state
@@ -276,13 +276,14 @@ export default function SettingsView({
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="text-ink-2 block mb-1">Working hours</label>
+                  <label className="text-ink-2 block mb-1">Opening hours</label>
                   <input
                     type="text"
                     value={workingHours}
                     onChange={(e) => setWorkingHours(e.target.value)}
                     className="w-full bg-surface-raised border border-line text-ink px-3 py-2 rounded focus:outline-none"
                   />
+                  <p className="text-[12px] text-ink-3 mt-1.5 mb-0">What the agent tells customers. The times follow-ups are sent are set separately in Engagement Agent, Automation.</p>
                 </div>
 
                 <div className="sm:col-span-2">

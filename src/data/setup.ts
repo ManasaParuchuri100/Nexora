@@ -25,7 +25,7 @@ export const SAMPLE_BUSINESS = {
   industry: 'Interior design',
   location: 'Pune',
   whatYouSell: 'Residential and office interiors',
-  workingHours: 'Mon–Sat 10:00–19:00',
+  workingHours: 'Mon–Sat 09:00–19:00',
 };
 
 export const SAMPLE_CHANNELS: Record<string, string> = { whatsapp: '+91 98201 44820', instagram: '@acmestudio' };
@@ -41,6 +41,12 @@ function read<T>(key: string): T | null {
   } catch {
     return null;
   }
+}
+
+/** Opening hours as saved in Settings, or the sample's until then. The agent quotes these to customers. */
+export function getWorkingHours(): string {
+  const saved = read<{ workingHours?: string }>('nexora_settings_v1');
+  return saved?.workingHours?.trim() || SAMPLE_BUSINESS.workingHours;
 }
 
 export function markAiTested() {
