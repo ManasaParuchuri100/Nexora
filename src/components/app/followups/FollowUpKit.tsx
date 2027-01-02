@@ -41,6 +41,7 @@ import {
   alignToBusinessHours,
   isOutsideBusinessHours,
   sendingWindowLabel,
+  leadZone,
   daysFromNowAt,
   nextAttemptDate,
   getNextFollowUp,
@@ -54,6 +55,7 @@ import {
 } from '../../../data/followUps';
 import { PlatformLogo, PLATFORM_LABELS, PLATFORM_COLORS } from '../../ui';
 import { AiIcon } from '../../ui/AiIcon';
+import { timeIn, workspaceZone, zoneCity } from '../../../lib/timezone';
 
 export type Notify = (title: string, desc: string, action?: { label: string; onClick: () => void }) => void;
 
@@ -353,23 +355,36 @@ function DateTimeFields({
   onDate,
   onTime,
   label = 'Date & time',
+  leadId,
+  leadName,
+  isCall = false,
 }: {
   date: string;
   time: string;
   onDate: (v: string) => void;
   onTime: (v: string) => void;
   label?: string;
+  /** When set, the hint also shows the time for this lead, in their own zone. */
+  leadId?: string;
+  leadName?: string;
+  /** Calls are booked at the exact time. Messages are moved into the sending window. */
+  isCall?: boolean;
 }) {
   const when = combineDateTime(date, time);
+  const zone = leadZone(leadId);
+  const away = zone !== workspaceZone();
+  const theirTime = when && away ? `${timeIn(when, zone)} for ${leadName?.split(' ')[0] || 'the lead'} (${zoneCity(zone)})` : '';
   return (
     <Field
       label={label}
       hint={
         when ? (
-          isOutsideBusinessHours(when) ? (
-            <span className="text-warn">Outside the sending window ({sendingWindowLabel()})</span>
+          isOutsideBusinessHours(when, zone) ? (
+            <span className="text-warn">
+              {isCall ? 'Outside their working day' : 'Outside the sending window'} ({sendingWindowLabel()}{away ? `, ${zoneCity(zone)} time` : ''}){theirTime ? `. That is ${theirTime}.` : ''}
+            </span>
           ) : (
-            shortDate(when)
+            <>{shortDate(when)}{theirTime ? `, ${theirTime}` : ''}</>
           )
         ) : undefined
       }
@@ -515,7 +530,7 @@ export function ScheduleCallModal({
           aria-label="Meeting title"
         />
       </Field>
-      <DateTimeFields date={date} time={time} onDate={setDate} onTime={setTime} />
+      <DateTimeFields date={date} time={time} onDate={setDate} onTime={setTime} leadId={leadId} leadName={lead?.name} isCall />
       {(conflicts.sameLead || conflicts.sameHost) && (
         <div className="text-[13px] text-warn leading-[1.55] mb-3" role="status">
           {conflicts.sameLead && (
@@ -688,7 +703,7 @@ export function LogOutcomeModal({
               {needsCall && (
                 <div className={outcome === 'call_connected' ? 'mt-3' : ''}>
                   {outcome === 'meeting_booked' && <div className="text-[12px] font-bold text-ink-2 mb-2">Schedule the call</div>}
-                  <DateTimeFields date={callDate} time={callTime} onDate={setCallDate} onTime={setCallTime} label="When" />
+                  <DateTimeFields date={callDate} time={callTime} onDate={setCallDate} onTime={setCallTime} label="When" leadId={task.leadId} leadName={lead?.name} isCall />
                   <Field label="Platform">
                     <PlatformPicker value={platform} onChange={setPlatform} />
                   </Field>
@@ -834,7 +849,7 @@ export function AddFollowUpModal({
       });
       onNotify?.(
         'Follow-up scheduled',
-        `${lead?.name || 'Lead'}, ${shortDate(alignToBusinessHours(due))}${owner === 'AI' && isMessage ? (autoSend ? ', the AI will send it automatically' : ', waiting for your approval') : ''}.`
+        `${lead?.name || 'Lead'}, ${shortDate(alignToBusinessHours(due, leadZone(leadId)))}${owner === 'AI' && isMessage ? (autoSend ? ', the AI will send it automatically' : ', waiting for your approval') : ''}.`
       );
     }
     onClose();
@@ -930,7 +945,7 @@ export function AddFollowUpModal({
         </Field>
       </div>
 
-      <DateTimeFields date={date} time={time} onDate={setDate} onTime={setTime} label="Due" />
+      <DateTimeFields date={date} time={time} onDate={setDate} onTime={setTime} label="Due" leadId={leadId} leadName={lead?.name} isCall={kind === 'call'} />
 
       {isMessage && (
         <Field
@@ -1273,7 +1288,7 @@ export function FollowUpRow({
             ] as const).map(([id, label]) => (
               <button key={id} type="button" role="menuitem" onClick={() => doSnooze(id)}>
                 <span>{label}</span>
-                <span className="text-ink-3">{snoozeTarget(id).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric' })}</span>
+                <span className="text-ink-3">{snoozeTarget(id, new Date(), task.leadId).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric' })}</span>
               </button>
             ))}
             <button type="button" role="menuitem" onClick={() => { setMenu(null); onOpenModal({ type: 'edit', task }); }}>

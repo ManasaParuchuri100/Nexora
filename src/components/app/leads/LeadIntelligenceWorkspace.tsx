@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { TIMEZONE_OPTIONS, timeIn, workspaceZone, zoneCity, zoneForLocation } from '../../../lib/timezone';
 import { 
   X,
   MessageSquare, 
@@ -976,6 +977,19 @@ export default function LeadIntelligenceWorkspace({
                       'text-ink-3'
                     }`}>Preferred Channel</span>
                     <span className="text-brand font-semibold">{channelBadge.name}</span>
+                  </div>
+                  <div>
+                    <label htmlFor={`tz-${lead.id}`} className="block text-[12px] font-normal text-ink-3 mb-0.5">Time zone</label>
+                    <select
+                      id={`tz-${lead.id}`}
+                      value={lead.timezone || ''}
+                      onChange={e => onUpdateLead({ ...lead, timezone: e.target.value || undefined })}
+                      className="max-w-full bg-surface-raised border border-line text-ink text-[13px] px-2 py-1 rounded"
+                    >
+                      <option value="">{zoneForLocation(lead.location) ? `From location (${zoneCity(zoneForLocation(lead.location)!)})` : `Same as this workspace (${zoneCity(workspaceZone())})`}</option>
+                      {TIMEZONE_OPTIONS.map(o => <option key={o.id} value={o.id}>{o.label}</option>)}
+                    </select>
+                    <span className="block text-[12px] text-ink-3 mt-1">Their time now: {timeIn(new Date(), lead.timezone || zoneForLocation(lead.location) || workspaceZone())}. Follow-ups are sent in their working day.</span>
                   </div>
                 </div>
               </div>

@@ -54,7 +54,8 @@ import FindCustomersView from './app/FindCustomersView';
 import { UserSession } from './AuthModal';
 import { BRAND_NAME } from '../config/brand';
 import { setGlobalConversations, useConversations } from '../data/conversations';
-import { getFollowUpsForLead, deleteFollowUp, restoreFollowUp, FollowUp, runFollowUpAutomation } from '../data/followUps';
+import { getFollowUpsForLead, deleteFollowUp, restoreFollowUp, FollowUp, runFollowUpAutomation, setLeadZones, startQuoteFollowUps, cancelAiFollowUps } from '../data/followUps';
+import { getLeadStage } from '../lib/pipeline';
 import { assertDataIntegrity } from '../lib/pipeline';
 import MotionEnhancers from './app/MotionEnhancers';
 import { usePersisted } from './app/settings/store';
@@ -87,6 +88,8 @@ export default function NexoraApp({
   const [leads, setLeads] = useState<Lead[]>(INITIAL_LEADS);
   // Everything except the Leads page itself works with live (not archived) leads.
   const liveLeads = useMemo(() => leads.filter(l => !l.archived), [leads]);
+  // Follow-ups are scheduled in each lead's own time zone, so the engine needs to know them.
+  useMemo(() => setLeadZones(leads), [leads]);
   const [trendingTopics, setTrendingTopics] = useState<TrendingTopic[]>(INITIAL_TRENDING_TOPICS);
   // Campaigns, content and scheduled posts are saved in this browser, so they survive a reload.
   const isList = (v: unknown) => Array.isArray(v);
@@ -293,6 +296,20 @@ export default function NexoraApp({
   };
 
   const handleUpdateLead = (updatedLead: Lead) => {
+    // Stage changes drive the agent: a quote going out starts the quote follow-ups, and a closed deal stops the chasing.
+    const before = leads.find(l => l.id === updatedLead.id);
+    if (before) {
+      const from = getLeadStage(before);
+      const to = getLeadStage(updatedLead);
+      if (from !== to) {
+        if (to === 'Proposal') {
+          const started = startQuoteFollowUps(updatedLead);
+          if (started.length) showToast('Quote follow-ups scheduled', `${updatedLead.name}: ${started.length} follow-ups planned, the first on ${new Date(started[0].dueAt).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}.`);
+        } else if (to === 'Won' || to === 'Lost') {
+          cancelAiFollowUps(updatedLead.id, to === 'Won' ? 'The deal was won, so this follow-up was cancelled.' : 'The lead was marked lost, so this follow-up was cancelled.');
+        }
+      }
+    }
     setLeads(prev => {
       if (!prev.some(l => l.id === updatedLead.id)) {
         return [updatedLead, ...prev];

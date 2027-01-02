@@ -307,7 +307,7 @@ export default function FollowUpsView({
       </section>
 
       <p className="text-[12px] text-ink-3 mt-4">
-        Follow-ups are scheduled {sendingWindowLabel()}, the sending window set for the Engagement Agent. No reply means the next attempt (hot 1 day, warm 3 days, cold 7 days), up to 3 attempts, then nurture.
+        Follow-ups are scheduled {sendingWindowLabel()}, the sending window set for the Engagement Agent, on each lead's own clock. No reply means the next attempt (hot 1 day, warm 3 days, cold 7 days), up to 3 attempts, then nurture.
       </p>
 
       <FollowUpModals modal={modal} leads={leads} onClose={() => setModal(null)} onNotify={onNotify} onUpdateLead={onUpdateLead} setModal={setModal} />

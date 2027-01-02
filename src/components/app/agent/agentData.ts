@@ -103,7 +103,7 @@ export const DEFAULT_AGENT: AgentConfig = {
       ],
     },
     {
-      id: 'seq-quote', name: 'Quote follow-up', trigger: 'Quote or pricing sheet sent', anchor: 'after', enabled: true, approval: 'default',
+      id: 'seq-quote', name: 'Quote follow-up', trigger: 'Lead moves to Proposal (quote sent)', anchor: 'after', enabled: true, approval: 'default',
       steps: [
         { id: 'q1', value: 2, unit: 'days', channel: 'Email', goal: 'Invite questions' },
         { id: 'q2', value: 5, unit: 'days', channel: 'WhatsApp', goal: 'Offer a call' },

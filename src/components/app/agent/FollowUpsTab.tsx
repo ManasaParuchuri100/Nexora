@@ -36,7 +36,7 @@ export default function FollowUpsTab({ cfg, setCfg, onNotify }: TabProps) {
               <span className="text-ink-3 text-[13px]">and</span>
               <input type="time" value={cfg.workEnd} onChange={e => patch({ workEnd: e.target.value })} aria-label="Sending window end" />
             </div>
-            <p className="text-[12px] text-ink-3 mt-2 mb-0">Follow-ups are only sent inside this window, Monday to Saturday.</p>
+            <p className="text-[12px] text-ink-3 mt-2 mb-0">Follow-ups are only sent inside this window, Monday to Saturday, on each lead's own clock (set on the lead, or guessed from their location).</p>
           </div>
           <div className="nx-field">
             <label>Weekly limit per lead</label>

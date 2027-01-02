@@ -1,5 +1,6 @@
 import { useSyncExternalStore, useState, useEffect, useMemo } from 'react';
 import { effectiveApproval, readAgentConfig, Sequence } from '../components/app/agent/agentData';
+import { workspaceZone, zoneForLocation, zonedParts, zonedToDate } from '../lib/timezone';
 
 /* ==========================================================================
    FOLLOW-UP ENGINE
@@ -77,6 +78,8 @@ export interface FollowUp {
   previousId?: string;
   /** Present on scheduled video calls. */
   meeting?: MeetingInfo;
+  /** The Agent sequence that created this, so the engine does not chain extra attempts onto a planned sequence. */
+  sequenceId?: 'seq-quote';
 }
 
 export interface FollowUpCounts {
@@ -153,51 +156,72 @@ export function sendingWindowLabel(): string {
 }
 
 /** A sequence as set in Agent, Automation. */
-function agentSequence(id: 'seq-silent' | 'seq-call'): Sequence | undefined {
+function agentSequence(id: 'seq-silent' | 'seq-call' | 'seq-quote'): Sequence | undefined {
   return readAgentConfig().sequences.find(s => s.id === id);
 }
 
 /** Approval state for a message the engine creates for a sequence, following the agent's delivery setting. */
-function engineApproval(id: 'seq-silent' | 'seq-call'): 'draft' | 'approved' {
+function engineApproval(id: 'seq-silent' | 'seq-call' | 'seq-quote'): 'draft' | 'approved' {
   return effectiveApproval(readAgentConfig(), agentSequence(id)) === 'auto' ? 'approved' : 'draft';
 }
 
-const setMinutes = (d: Date, mins: number) => d.setHours(Math.floor(mins / 60), mins % 60, 0, 0);
+/* Each lead is contacted inside their own working day. The zone comes from the lead's time zone setting,
+   or from where they are, and falls back to this workspace's zone. */
+const leadZones = new Map<string, string>();
 
-/** Moves a date into the sending window (Mon–Sat). */
-export function alignToBusinessHours(input: Date): Date {
+/** Called by the app whenever the leads change. */
+export function setLeadZones(leads: Array<{ id: string; timezone?: string; location?: string }>): void {
+  leadZones.clear();
+  for (const l of leads) {
+    const zone = l.timezone || zoneForLocation(l.location);
+    if (zone) leadZones.set(l.id, zone);
+  }
+}
+
+/** The time zone a lead is contacted in. */
+export function leadZone(leadId?: string): string {
+  return (leadId && leadZones.get(leadId)) || workspaceZone();
+}
+
+/** Moves a date into the sending window (Mon–Sat), measured on the clock in `zone`. */
+export function alignToBusinessHours(input: Date, zone: string = workspaceZone()): Date {
   const { start, end } = sendingWindow();
-  const d = new Date(input);
-  const mins = d.getHours() * 60 + d.getMinutes();
+  const p = zonedParts(input, zone);
+  const mins = p.hour * 60 + p.minute;
+  let { year, month, day, weekday } = p;
+  let target = mins;
   if (mins >= end) {
-    d.setDate(d.getDate() + 1);
-    setMinutes(d, start);
+    const next = new Date(Date.UTC(year, month, day + 1));
+    year = next.getUTCFullYear(); month = next.getUTCMonth(); day = next.getUTCDate(); weekday = (weekday + 1) % 7;
+    target = start;
   } else if (mins < start) {
-    setMinutes(d, start);
+    target = start;
+  } else {
+    if (weekday !== 0) return new Date(input);
   }
-  if (d.getDay() === 0) {
-    d.setDate(d.getDate() + 1);
-    setMinutes(d, start);
+  if (weekday === 0) {
+    const next = new Date(Date.UTC(year, month, day + 1));
+    year = next.getUTCFullYear(); month = next.getUTCMonth(); day = next.getUTCDate();
+    target = start;
   }
-  return d;
+  return zonedToDate(year, month, day, Math.floor(target / 60), target % 60, zone);
 }
 
-export function isOutsideBusinessHours(d: Date): boolean {
+export function isOutsideBusinessHours(d: Date, zone: string = workspaceZone()): boolean {
   const { start, end } = sendingWindow();
-  const mins = d.getHours() * 60 + d.getMinutes();
-  return d.getDay() === 0 || mins < start || mins >= end;
+  const p = zonedParts(d, zone);
+  const mins = p.hour * 60 + p.minute;
+  return p.weekday === 0 || mins < start || mins >= end;
 }
 
-/** Date `days` from `from` at 10:00, aligned to business hours. */
-export function daysFromNowAt(days: number, hour = 10, from = new Date()): Date {
-  const d = new Date(from);
-  d.setDate(d.getDate() + days);
-  d.setHours(hour, 0, 0, 0);
-  return alignToBusinessHours(d);
+/** Date `days` from `from` at `hour`:00 on the clock in `zone`, aligned to the sending window. */
+export function daysFromNowAt(days: number, hour = 10, from = new Date(), zone: string = workspaceZone()): Date {
+  const p = zonedParts(from, zone);
+  return alignToBusinessHours(zonedToDate(p.year, p.month, p.day + days, hour, 0, zone), zone);
 }
 
-export function nextAttemptDate(temperature: Temperature = 'WARM', from = new Date()): Date {
-  return daysFromNowAt(CADENCE_DAYS[temperature] ?? 3, 10, from);
+export function nextAttemptDate(temperature: Temperature = 'WARM', from = new Date(), zone: string = workspaceZone()): Date {
+  return daysFromNowAt(CADENCE_DAYS[temperature] ?? 3, 10, from, zone);
 }
 
 /** Human-friendly due label, e.g. "2 days overdue", "Today, 2:00 PM", "Tomorrow, 10:00 AM". */
@@ -493,7 +517,7 @@ const newId = () => `fu-${Date.now().toString(36)}-${Math.random().toString(36).
 export function addFollowUp(
   taskData: Omit<FollowUp, 'id' | 'createdAt'> & { id?: string; createdAt?: string }
 ): FollowUp {
-  const dueAt = alignToBusinessHours(new Date(taskData.dueAt)).toISOString();
+  const dueAt = alignToBusinessHours(new Date(taskData.dueAt), leadZone(taskData.leadId)).toISOString();
   const task = normalise({
     ...taskData,
     dueAt,
@@ -547,21 +571,25 @@ export function planNextStep(
   temperature: Temperature = 'WARM',
   now = new Date()
 ): { kind: 'attempt' | 'nurture' | 'reminder' | 'no_show' | 'none'; dueAt?: Date; label: string } {
+  const zone = leadZone(task.leadId);
   if (outcome === 'no_show') {
-    const dueAt = alignToBusinessHours(new Date(now.getTime() + 60 * 60 * 1000));
+    const dueAt = alignToBusinessHours(new Date(now.getTime() + 60 * 60 * 1000), zone);
     return { kind: 'no_show', dueAt, label: 'Send a “sorry we missed you” message to rebook' };
   }
   const attempt = task.attempt ?? 1;
   const max = task.maxAttempts ?? MAX_ATTEMPTS;
   if (outcome === 'sent' || outcome === 'no_response') {
     if (task.purpose === 'nurture' || task.purpose === 'reactivation' || attempt >= max) {
-      const dueAt = daysFromNowAt(NURTURE_DAYS, 10, now);
+      const dueAt = daysFromNowAt(NURTURE_DAYS, 10, now, zone);
       return { kind: 'nurture', dueAt, label: `Move to nurture, check back ${dueAt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}` };
+    }
+    if (task.sequenceId === 'seq-quote') {
+      return { kind: 'none', label: 'The next quote follow-up is already scheduled' };
     }
     if (agentSequence('seq-silent')?.enabled === false) {
       return { kind: 'none', label: 'The “Re-engage inactive leads” sequence is turned off, so no next attempt is scheduled' };
     }
-    const dueAt = nextAttemptDate(temperature, now);
+    const dueAt = nextAttemptDate(temperature, now, zone);
     return {
       kind: 'attempt',
       dueAt,
@@ -590,7 +618,7 @@ export function completeFollowUp(id: string, options?: CompleteOptions): Complet
   let movedToNurture = false;
   if (opts.scheduleNext !== false) {
     const plan = planNextStep(task, opts.outcome, opts.temperature);
-    const dueAt = opts.nextDueAt ? alignToBusinessHours(new Date(opts.nextDueAt)) : plan.dueAt;
+    const dueAt = opts.nextDueAt ? alignToBusinessHours(new Date(opts.nextDueAt), leadZone(task.leadId)) : plan.dueAt;
     if (plan.kind === 'attempt' && dueAt) {
       next = normalise({
         id: newId(),
@@ -677,24 +705,25 @@ export function reopenFollowUp(id: string): void {
 
 export type SnoozeOption = 'later' | 'tomorrow' | 'in_3_days' | 'next_week' | string;
 
-export function snoozeTarget(option: SnoozeOption, now = new Date()): Date {
+export function snoozeTarget(option: SnoozeOption, now = new Date(), leadId?: string): Date {
+  const zone = leadZone(leadId);
   if (option === 'later') {
     const d = new Date(now.getTime() + 3 * 60 * 60 * 1000);
-    return alignToBusinessHours(d);
+    return alignToBusinessHours(d, zone);
   }
-  if (option === 'tomorrow') return daysFromNowAt(1, 10, now);
-  if (option === 'in_3_days') return daysFromNowAt(3, 10, now);
+  if (option === 'tomorrow') return daysFromNowAt(1, 10, now, zone);
+  if (option === 'in_3_days') return daysFromNowAt(3, 10, now, zone);
   if (option === 'next_week') {
-    const d = new Date(now);
-    const daysUntilMonday = ((1 - d.getDay() + 7) % 7) || 7;
-    return daysFromNowAt(daysUntilMonday, 10, now);
+    const weekday = zonedParts(now, zone).weekday;
+    const daysUntilMonday = ((1 - weekday + 7) % 7) || 7;
+    return daysFromNowAt(daysUntilMonday, 10, now, zone);
   }
   const parsed = new Date(option);
-  return alignToBusinessHours(isNaN(parsed.getTime()) ? new Date(now.getTime() + DAY) : parsed);
+  return alignToBusinessHours(isNaN(parsed.getTime()) ? new Date(now.getTime() + DAY) : parsed, zone);
 }
 
 export function snoozeFollowUp(id: string, option: SnoozeOption): Date {
-  const target = snoozeTarget(option);
+  const target = snoozeTarget(option, new Date(), followUpsStore.find(t => t.id === id)?.leadId);
   commit(
     followUpsStore.map(t =>
       t.id === id
@@ -731,7 +760,7 @@ export function holdLeadUntil(
     owner: 'AI',
     purpose: 'nurture',
     approval: 'draft',
-    dueAt: alignToBusinessHours(until).toISOString(),
+    dueAt: alignToBusinessHours(until, leadZone(leadId)).toISOString(),
     draft: `Hi${leadFirstName ? ` ${leadFirstName}` : ''}, you asked us to get back in touch around now. Are you still looking for something similar?`,
     note: `Do not contact before this date. Reason: ${reason}`,
     createdAt: nowIso,
@@ -822,6 +851,52 @@ function isAiChase(t: FollowUp): boolean {
   );
 }
 
+/**
+ * Starts the "Quote follow-up" sequence for a lead whose quote has just gone out (the lead moved to Proposal).
+ * Every step from Agent, Automation is scheduled at once, so the whole plan shows in Follow-ups and the Agenda.
+ */
+export function startQuoteFollowUps(lead: { id: string; name: string }, now = new Date()): FollowUp[] {
+  const seq = agentSequence('seq-quote');
+  if (!seq || seq.enabled === false || !seq.steps.length) return [];
+  if (followUpsStore.some(t => t.leadId === lead.id && t.sequenceId === 'seq-quote' && !t.completedAt)) return [];
+  const zone = leadZone(lead.id);
+  const first = lead.name.split(' ')[0];
+  const approval = engineApproval('seq-quote');
+  const made = seq.steps.map((st, i) => {
+    const dueAt = st.unit === 'days'
+      ? daysFromNowAt(st.value, 10, now, zone)
+      : alignToBusinessHours(new Date(now.getTime() + st.value * UNIT_MS[st.unit]), zone);
+    return normalise({
+      id: newId(),
+      leadId: lead.id,
+      title: `Quote follow-up: ${st.goal || 'Check in'}`,
+      kind: st.channel === 'Email' ? 'email' as const : 'message' as const,
+      channel: st.channel,
+      owner: 'AI',
+      purpose: 'follow_up' as const,
+      approval,
+      attempt: i + 1,
+      maxAttempts: seq.steps.length,
+      dueAt: dueAt.toISOString(),
+      draft: `Hi ${first}, I wanted to check that the quote reached you. ${st.goal ? st.goal + '. ' : ''}Happy to go through anything that is unclear.`,
+      createdAt: now.toISOString(),
+      source: 'auto' as const,
+      sequenceId: 'seq-quote' as const,
+    });
+  });
+  commit([...made, ...followUpsStore]);
+  return made;
+}
+
+/** Stops the agent chasing a lead, for example once the deal is won or lost. Cancelled items stay in Done with the reason. */
+export function cancelAiFollowUps(leadId: string, reason: string): FollowUp[] {
+  const stopped = followUpsStore.filter(t => t.leadId === leadId && isAiChase(t));
+  if (!stopped.length) return [];
+  const nowIso = new Date().toISOString();
+  commit(followUpsStore.map(t => (stopped.includes(t) ? { ...t, completedAt: nowIso, outcome: 'cancelled' as const, outcomeNote: reason } : t)));
+  return stopped;
+}
+
 export function scheduleCall(input: ScheduleCallInput): { call: FollowUp; reminder?: FollowUp; paused: FollowUp[] } {
   const nowIso = new Date().toISOString();
   const call = normalise({
@@ -839,7 +914,9 @@ export function scheduleCall(input: ScheduleCallInput): { call: FollowUp; remind
     previousId: input.previousId,
   });
   const plan = reminderPlan(input.at);
-  const when = plan?.when ?? null;
+  // Keep the reminder inside the lead's working day when that still leaves at least half an hour before the call.
+  const aligned = plan ? alignToBusinessHours(plan.when, leadZone(input.leadId)) : null;
+  const when = plan ? (aligned && aligned.getTime() <= input.at.getTime() - 30 * 60 * 1000 ? aligned : plan.when) : null;
   const timeText = input.at.toLocaleString('en-US', { weekday: 'long', hour: 'numeric', minute: '2-digit' });
   const reminder = when
     ? normalise({
@@ -964,6 +1041,8 @@ export function runFollowUpAutomation(
   for (const task of due) {
     const info = leadInfo(task.leadId);
     if (info?.handlingMode === 'HUMAN') continue;
+    // Never message someone outside their own working day. It goes out when their window opens.
+    if (task.purpose !== 'appointment_reminder' && isOutsideBusinessHours(now, leadZone(task.leadId))) continue;
     // Weekly limit per lead. A held message waits and goes out once the week allows it.
     const weekAgo = now.getTime() - 7 * DAY;
     const sentThisWeek = followUpsStore.filter(

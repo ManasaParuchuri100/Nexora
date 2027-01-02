@@ -184,6 +184,8 @@ export interface Lead {
   assignee?: LeadAssignee;
   /** Archived leads are hidden from every list and can be restored. */
   archived?: boolean;
+  /** IANA time zone, such as Europe/Paris. Follow-ups go out inside this lead's working day. Guessed from location when empty. */
+  timezone?: string;
   date?: string;
   attachmentsCount?: number;
   messagesCount?: number;
