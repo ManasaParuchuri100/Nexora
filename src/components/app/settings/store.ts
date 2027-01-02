@@ -1,11 +1,19 @@
 import { useCallback, useRef, useState } from 'react';
 
 /** State that survives page changes and reloads (stored in this browser). */
-export function usePersisted<T>(key: string, initial: T): [T, (next: T | ((prev: T) => T)) => void] {
+export function usePersisted<T>(
+  key: string,
+  initial: T,
+  /** Return false for a saved value of the wrong shape, and the starting value is used instead. */
+  isValid?: (saved: unknown) => boolean,
+): [T, (next: T | ((prev: T) => T)) => void] {
   const [value, setValue] = useState<T>(() => {
     try {
       const raw = localStorage.getItem(key);
-      if (raw) return JSON.parse(raw) as T;
+      if (raw) {
+        const saved: unknown = JSON.parse(raw);
+        if (!isValid || isValid(saved)) return saved as T;
+      }
     } catch { /* storage unavailable */ }
     return initial;
   });

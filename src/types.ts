@@ -379,7 +379,9 @@ export interface GeneratedAsset {
   createdAt: string;
   tags: string[];
   imageUrl?: string;
-  /** Campaign this content belongs to, when linked. */
+  /** ID of the campaign this content belongs to, when linked. The link follows the ID, so renaming a campaign keeps it. */
+  campaignId?: string;
+  /** Name of that campaign, filled in for display. Not saved. */
   campaign?: string;
   status?: 'Draft' | 'Awaiting approval' | 'Approved' | 'Scheduled' | 'Published';
   /** Full text of the content. Older items only have the shorter preview. */
@@ -420,6 +422,10 @@ export interface ScheduledPost {
   scheduledAt?: string;
   status: 'Queued' | 'Scheduled' | 'Approved' | 'Draft Review' | 'Dispatched';
   tags?: string[];
+  /** ID of the campaign this post belongs to, when linked. */
+  campaignId?: string;
+  /** Library item this post was scheduled from, when it came from the Creative Lab. */
+  assetId?: string;
   mediaCount?: number;
   mediaAttachments?: MediaAttachment[];
   author?: string;

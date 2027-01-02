@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Campaign, CampaignBlueprint, GeneratedAsset } from '../../types';
+import { Campaign, CampaignBlueprint, GeneratedAsset, ScheduledPost } from '../../types';
 import { AIInsight, PageHeader, StatusBadge, TabPanel, Tabs } from '../ui';
 import { ChannelLogo, ChannelBrand } from '../ui/ChannelLogo';
 
@@ -22,6 +22,12 @@ interface CampaignBlueprintViewProps {
   campaign?: Campaign;
   /** Library content linked to this campaign. */
   linkedAssets?: GeneratedAsset[];
+  /** Scheduled posts linked to this campaign. */
+  linkedPosts?: ScheduledPost[];
+  /** Opens the content creator with this campaign already chosen. */
+  onCreateContent?: () => void;
+  /** Deletes this campaign. Its content is kept and unlinked. */
+  onDelete?: () => void;
 }
 
 type Tab = 'plan' | 'content' | 'leads' | 'results';
@@ -88,6 +94,9 @@ export default function CampaignBlueprintView({
   onNavigateToModule,
   campaign,
   linkedAssets = [],
+  linkedPosts = [],
+  onCreateContent,
+  onDelete,
 }: CampaignBlueprintViewProps) {
   const [tab, setTab] = useState<Tab>('plan');
   const [openPhase, setOpenPhase] = useState<string | null>(blueprint.roadmap[0]?.id ?? null);
@@ -114,9 +123,16 @@ export default function CampaignBlueprintView({
   const s = blueprint.strategy;
   const execTotal = EXEC_GROUPS.reduce((n, g) => n + blueprint.execution[g.key].length, 0);
   const execDone = Object.values(done).filter(Boolean).length;
+  // Library items scheduled from the Creative Lab also appear as posts (they carry assetId), so count each once.
+  const calendarPosts = linkedPosts.filter(p => !p.assetId);
+  const scheduledCount = linkedAssets.filter(a => a.status === 'Scheduled' || a.status === 'Published').length
+    + calendarPosts.length;
+  const publishedCount = linkedAssets.filter(a => a.status === 'Published').length
+    + calendarPosts.filter(p => p.status === 'Dispatched').length;
+  const contentTotal = linkedAssets.length + calendarPosts.length;
 
   const go = (key: string) => {
-    if (key === 'content') onNavigateToModule?.('creative-lab', 'create');
+    if (key === 'content') (onCreateContent ?? (() => onNavigateToModule?.('content', 'create')))();
     else if (key === 'leads') onNavigateToModule?.('leads', 'lead-automation');
     else if (key === 'social') onNavigateToModule?.('settings', 'channels');
     else if (key === 'schedule') onNavigateToModule?.('social-hub', 'calendar');
@@ -135,6 +151,7 @@ export default function CampaignBlueprintView({
             <button type="button" className="nx-btn" onClick={onEdit}>Edit</button>
             <button type="button" className="nx-btn" onClick={onRegenerate}>Regenerate</button>
             <button type="button" className="nx-btn" onClick={exportJson}>Export</button>
+            {onDelete && <button type="button" className="nx-btn text-danger" onClick={onDelete}>Delete</button>}
             <button type="button" className="nx-btn primary" onClick={onStartCampaign}>Start campaign</button>
           </div>
         }
@@ -148,7 +165,7 @@ export default function CampaignBlueprintView({
           { l: 'Budget', v: `${o.budget.replace('Total: ', '').replace('Daily: ', '')}${o.budget.startsWith('Daily') ? ' per day' : ''}` },
           { l: 'Channels', v: `${o.primaryChannels.length}` },
           { l: 'Phases', v: `${blueprint.roadmap.length}, ${execTotal} tasks` },
-          { l: 'Content', v: `${linkedAssets.length} linked, ${linkedAssets.filter(a => a.status === 'Scheduled' || a.status === 'Published').length} scheduled` },
+          { l: 'Content', v: `${contentTotal} linked, ${scheduledCount} scheduled` },
           { l: 'Ad platforms', v: 'Not connected' },
         ].map(m => (
           <div key={m.l} className="min-w-0">
@@ -158,7 +175,7 @@ export default function CampaignBlueprintView({
         ))}
       </div>
 
-      <Tabs<Tab> idPrefix="campaign" label="Campaign sections" tabs={TABS.map(t => t.id === 'content' && linkedAssets.length ? { ...t, count: linkedAssets.length } : t)} value={tab} onChange={setTab} className="mb-[16px]" />
+      <Tabs<Tab> idPrefix="campaign" label="Campaign sections" tabs={TABS.map(t => t.id === 'content' && contentTotal ? { ...t, count: contentTotal } : t)} value={tab} onChange={setTab} className="mb-[16px]" />
 
       <TabPanel idPrefix="campaign" id={tab}>
       <div className="grid gap-[16px]">
@@ -232,7 +249,7 @@ export default function CampaignBlueprintView({
           <section className="nx-panel nx-pad">
             <div className="nx-sectionhead">
               <div><h2>Content in your library</h2><p>Drafts linked to this campaign.</p></div>
-              <button type="button" className="nx-btn sm" onClick={() => onNavigateToModule?.('content', 'create')}>Create content</button>
+              <button type="button" className="nx-btn sm" onClick={() => (onCreateContent ?? (() => onNavigateToModule?.('content', 'create')))()}>Create content</button>
             </div>
             {linkedAssets.length === 0 ? (
               <p className="text-[13px] text-ink-3 m-0">Nothing linked yet. Choose this campaign when you create content and it will appear here.</p>
@@ -250,9 +267,26 @@ export default function CampaignBlueprintView({
               </div>
             )}
           </section>
+          {calendarPosts.length > 0 && (
+            <section className="nx-panel nx-pad">
+              <div className="nx-sectionhead"><div><h2>Scheduled posts</h2><p>Posts on the calendar for this campaign.</p></div>
+                <button type="button" className="nx-btn sm" onClick={() => onNavigateToModule?.('content', 'schedule')}>Open calendar</button></div>
+              <div className="border-t border-line">
+                {calendarPosts.map(p => (
+                  <div key={p.id} className="nx-row">
+                    <div className="flex-1 min-w-0">
+                      <strong>{p.title}</strong>
+                      <p>{p.platforms.join(', ')}, {p.scheduledTime}</p>
+                    </div>
+                    <StatusBadge status={p.status} />
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
           <section className="nx-panel nx-pad">
             <div className="nx-sectionhead"><div><h2>Content plan</h2><p>What to publish, where and when.</p></div>
-              <button type="button" className="nx-btn sm" onClick={() => onNavigateToModule?.('creative-lab', 'create')}>Create content</button></div>
+              <button type="button" className="nx-btn sm" onClick={() => (onCreateContent ?? (() => onNavigateToModule?.('content', 'create')))()}>Create content</button></div>
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead><tr><th>Content</th><th>Platform</th><th>Purpose</th><th>Timing</th><th>CTA</th></tr></thead>
@@ -357,11 +391,14 @@ export default function CampaignBlueprintView({
             { l: 'Leads', v: campaign ? String(campaign.leads) : '—' },
             { l: 'Conversion', v: campaign?.conversion ?? '—' },
             { l: 'Budget', v: campaign?.budget ?? o.budget },
-          ].map(m => (
+            { l: 'Content linked', v: String(contentTotal), n: 'From your content' },
+            { l: 'Content scheduled', v: String(scheduledCount), n: 'From your content' },
+            { l: 'Content published', v: String(publishedCount), n: 'From your content' },
+          ].map((m: { l: string; v: string; n?: string }) => (
             <div key={m.l} className="nx-panel nx-metric">
               <div className="nx-label">{m.l}</div>
               <div className="nx-number">{m.v}</div>
-              <div className="nx-delta neutral">From campaign records</div>
+              <div className="nx-delta neutral">{m.n ?? 'From campaign records'}</div>
             </div>
           ))}
         </div>

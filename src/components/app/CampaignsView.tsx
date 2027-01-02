@@ -19,7 +19,7 @@ import {
   CalendarRange,
   Clock3
 } from 'lucide-react';
-import { Campaign, CampaignBlueprint, GeneratedAsset, SubCategory } from '../../types';
+import { Campaign, CampaignBlueprint, GeneratedAsset, ScheduledPost, SubCategory } from '../../types';
 import CampaignCreationFlow from './CampaignCreationFlow';
 import CampaignBlueprintView from './CampaignBlueprintView';
 import Pagination from './Pagination';
@@ -39,6 +39,11 @@ interface CampaignsViewProps {
   onNavigateToModule?: (category: string, subCategory?: string) => void;
   isFirstRun?: boolean;
   assets?: GeneratedAsset[];
+  scheduledPosts?: ScheduledPost[];
+  /** Opens the content creator with this campaign already chosen. */
+  onCreateContentFor?: (campaignId: string) => void;
+  /** Deletes a campaign. Its content is kept and unlinked. */
+  onDeleteCampaign?: (campaignId: string) => void;
 }
 
 function parseCampaignDate(dateStr?: string): Date | null {
@@ -68,7 +73,10 @@ export default function CampaignsView({
   onUpdateCampaign,
   onNavigateToModule,
   isFirstRun = false,
-  assets = []
+  assets = [],
+  scheduledPosts = [],
+  onCreateContentFor,
+  onDeleteCampaign
 }: CampaignsViewProps) {
 
   // Navigation mode within Campaigns: 'landing' | 'create' | 'blueprint'
@@ -358,7 +366,10 @@ export default function CampaignsView({
       <CampaignBlueprintView
         blueprint={selectedCampaign.blueprint}
         campaign={selectedCampaign}
-        linkedAssets={assets.filter(a => a.campaign === selectedCampaign.name)}
+        linkedAssets={assets.filter(a => a.campaignId === selectedCampaign.id)}
+        linkedPosts={scheduledPosts.filter(p => p.campaignId === selectedCampaign.id)}
+        onCreateContent={onCreateContentFor ? () => onCreateContentFor(selectedCampaign.id) : undefined}
+        onDelete={onDeleteCampaign ? () => { onDeleteCampaign(selectedCampaign.id); setSelectedCampaign(null); setViewMode('landing'); } : undefined}
         onBack={() => setViewMode('landing')}
         onEdit={() => setViewMode('create')}
         onRegenerate={() => {

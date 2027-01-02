@@ -28,6 +28,9 @@ interface CreativeLabViewProps {
   onGenerateSuccess: (newAsset: GeneratedAsset) => void;
   campaigns?: Campaign[];
   onSchedulePost?: (post: ScheduledPost) => void;
+  /** Campaign to pre-select, when arriving from a campaign's page. */
+  presetCampaignId?: string;
+  onPresetCampaignUsed?: () => void;
   onUpdateAsset?: (id: string, patch: Partial<GeneratedAsset>) => void;
 }
 
@@ -94,6 +97,8 @@ export default function CreativeLabView({
   onGenerateSuccess,
   campaigns = [],
   onSchedulePost,
+  presetCampaignId,
+  onPresetCampaignUsed,
   onUpdateAsset
 }: CreativeLabViewProps) {
 
@@ -196,6 +201,13 @@ export default function CreativeLabView({
   const [assetPageSize, setAssetPageSize] = useState<number>(4);
   const [typeFilter, setTypeFilter] = useState<string>('All');
   const campaign = campaigns.find(c => c.id === campaignId);
+
+  // Arriving from a campaign's page pre-selects that campaign once.
+  useEffect(() => {
+    if (!presetCampaignId) return;
+    setCampaignId(presetCampaignId);
+    onPresetCampaignUsed?.();
+  }, [presetCampaignId]);
 
   useEffect(() => {
     setAssetPage(1);
@@ -1229,6 +1241,7 @@ Audio: Solo cello harmonics and tactile room tone
           createdAt: 'Just now',
           tags: [cat.split(' ')[0], brandContext.productName.split(' ')[0], 'Studio'],
           imageUrl: generated[0].imageUrl,
+          campaignId: campaign?.id,
           campaign: campaign?.name,
           status: 'Draft',
           version: 1,
@@ -1335,7 +1348,8 @@ Audio: Solo cello harmonics and tactile room tone
       scheduledAt: when.toISOString(),
       scheduledTime: label,
       status: 'Scheduled',
-      tags: campaign ? [campaign.name] : undefined,
+      campaignId: campaign?.id,
+      assetId: lastAssetId || undefined,
       author: 'You',
       createdAt: 'Just now',
     });

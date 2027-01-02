@@ -56,6 +56,7 @@ import { setGlobalConversations, useConversations } from '../data/conversations'
 import { getFollowUpsForLead, deleteFollowUp, restoreFollowUp, FollowUp, runFollowUpAutomation } from '../data/followUps';
 import { assertDataIntegrity } from '../lib/pipeline';
 import MotionEnhancers from './app/MotionEnhancers';
+import { usePersisted } from './app/settings/store';
 
 interface NexoraAppProps {
   initialMode?: 'login' | 'signup' | 'forgot';
@@ -86,10 +87,28 @@ export default function NexoraApp({
   // Everything except the Leads page itself works with live (not archived) leads.
   const liveLeads = useMemo(() => leads.filter(l => !l.archived), [leads]);
   const [trendingTopics, setTrendingTopics] = useState<TrendingTopic[]>(INITIAL_TRENDING_TOPICS);
-  const [campaigns, setCampaigns] = useState<Campaign[]>(INITIAL_CAMPAIGNS);
-  const [assets, setAssets] = useState<GeneratedAsset[]>(INITIAL_GENERATED_ASSETS);
+  // Campaigns, content and scheduled posts are saved in this browser, so they survive a reload.
+  const isList = (v: unknown) => Array.isArray(v);
+  const [campaigns, setCampaigns] = usePersisted<Campaign[]>('nexora_campaigns_v1', INITIAL_CAMPAIGNS, isList);
+  const [savedAssets, setAssets] = usePersisted<GeneratedAsset[]>('nexora_assets_v1', INITIAL_GENERATED_ASSETS, isList);
   const [accounts, setAccounts] = useState<SocialAccount[]>(INITIAL_SOCIAL_ACCOUNTS);
-  const [scheduledPosts, setScheduledPosts] = useState<ScheduledPost[]>(INITIAL_SCHEDULED_POSTS);
+  const [scheduledPosts, setScheduledPosts] = usePersisted<ScheduledPost[]>('nexora_posts_v1', INITIAL_SCHEDULED_POSTS, isList);
+  // Content points at its campaign by ID. The name shown is looked up here, so a rename shows everywhere.
+  const assets = useMemo(
+    () => savedAssets.map(a => {
+      const name = a.campaignId ? campaigns.find(c => c.id === a.campaignId)?.name : undefined;
+      return a.campaign === name ? a : { ...a, campaign: name };
+    }),
+    [savedAssets, campaigns],
+  );
+  // Opens the content creator with this campaign chosen, when arriving from a campaign's page.
+  const [presetCampaignId, setPresetCampaignId] = useState<string | undefined>(undefined);
+  // The Active Campaigns figure follows the real list instead of a counter that resets on reload.
+  const baseCampaignCount = INITIAL_CAMPAIGNS.length;
+  const metricsView = useMemo(
+    () => metrics.map(m => (m.id === 'campaigns' ? { ...m, value: String(Math.max(0, (parseInt(m.value) || 0) + campaigns.length - baseCampaignCount)) } : m)),
+    [metrics, campaigns.length, baseCampaignCount],
+  );
   const [notifications, setNotifications] = useState<SystemNotification[]>(INITIAL_NOTIFICATIONS);
 
   // Interactive Modals State
@@ -359,12 +378,37 @@ export default function NexoraApp({
 
   const handleAddCampaign = (newCamp: Campaign) => {
     setCampaigns([newCamp, ...campaigns]);
-    setMetrics(metrics.map(m => m.id === 'campaigns' ? { ...m, value: (parseInt(m.value) + 1).toString() } : m));
     showToast('Campaign Launched', `"${newCamp.name}" has been created.`);
   };
 
+  const handleDeleteCampaign = (id: string) => {
+    const index = campaigns.findIndex(c => c.id === id);
+    if (index < 0) return;
+    const camp = campaigns[index];
+    const assetIds = savedAssets.filter(a => a.campaignId === id).map(a => a.id);
+    const postIds = scheduledPosts.filter(p => p.campaignId === id).map(p => p.id);
+    setCampaigns(prev => prev.filter(c => c.id !== id));
+    // The content stays. It just stops pointing at a campaign that no longer exists.
+    setAssets(prev => prev.map(a => (a.campaignId === id ? { ...a, campaignId: undefined } : a)));
+    setScheduledPosts(prev => prev.map(p => (p.campaignId === id ? { ...p, campaignId: undefined } : p)));
+    const kept = assetIds.length + postIds.length;
+    showToast(
+      'Campaign deleted',
+      kept ? `"${camp.name}" was deleted. Its ${kept} content item${kept > 1 ? 's were' : ' was'} kept and unlinked.` : `"${camp.name}" was deleted.`,
+      {
+        label: 'Undo',
+        onClick: () => {
+          setCampaigns(prev => (prev.some(c => c.id === id) ? prev : [...prev.slice(0, index), camp, ...prev.slice(index)]));
+          setAssets(prev => prev.map(a => (assetIds.includes(a.id) ? { ...a, campaignId: id } : a)));
+          setScheduledPosts(prev => prev.map(p => (postIds.includes(p.id) ? { ...p, campaignId: id } : p)));
+        },
+      },
+      8000,
+    );
+  };
+
   const handleAddAsset = (newAsset: GeneratedAsset) => {
-    setAssets([newAsset, ...assets]);
+    setAssets([newAsset, ...savedAssets]);
     showToast('Asset Saved', `"${newAsset.title}" added to your content library.`);
   };
 
@@ -483,7 +527,7 @@ export default function NexoraApp({
             {/* 1. OVERVIEW */}
             {activeCategory === 'overview' && (
               <OverviewView
-                metrics={metrics}
+                metrics={metricsView}
                 leads={liveLeads}
                 campaigns={campaigns}
                 trendingTopics={trendingTopics}
@@ -565,6 +609,8 @@ export default function NexoraApp({
                     onGenerateSuccess={handleAddAsset}
                     campaigns={campaigns}
                     onSchedulePost={handleAddScheduledPost}
+                    presetCampaignId={presetCampaignId}
+                    onPresetCampaignUsed={() => setPresetCampaignId(undefined)}
                     onUpdateAsset={(id, patch) => setAssets(prev => prev.map(a => (a.id === id ? { ...a, ...patch } : a)))}
                   />
                 )}
@@ -575,6 +621,7 @@ export default function NexoraApp({
                     accounts={accounts}
                     scheduledPosts={scheduledPosts}
                     onNavigateSub={(sub) => handleSelectNav('content', sub)}
+                    campaigns={campaigns}
                     onSchedulePostSuccess={() => showToast('Broadcast Queued', 'Queued for release.')}
                     onAddScheduledPost={handleAddScheduledPost}
                     onDeleteScheduledPost={handleDeleteScheduledPost}
@@ -592,6 +639,8 @@ export default function NexoraApp({
                     onGenerateSuccess={handleAddAsset}
                     campaigns={campaigns}
                     onSchedulePost={handleAddScheduledPost}
+                    presetCampaignId={presetCampaignId}
+                    onPresetCampaignUsed={() => setPresetCampaignId(undefined)}
                     onUpdateAsset={(id, patch) => setAssets(prev => prev.map(a => (a.id === id ? { ...a, ...patch } : a)))}
                   />
                 )}
@@ -610,6 +659,9 @@ export default function NexoraApp({
                 onNavigateToModule={(cat, sub) => handleSelectNav(cat as NavCategory, (sub as SubCategory) || 'overview')}
                 isFirstRun={isFirstRun}
                 assets={assets}
+                scheduledPosts={scheduledPosts}
+                onCreateContentFor={(campaignId) => { setPresetCampaignId(campaignId); handleSelectNav('content', 'create'); }}
+                onDeleteCampaign={handleDeleteCampaign}
               />
             )}
 
@@ -618,7 +670,7 @@ export default function NexoraApp({
               <AnalyticsView
                 activeSubCategory={activeSubCategory}
                 onNavigateSub={(sub) => handleSelectNav('analytics', sub)}
-                metrics={metrics}
+                metrics={metricsView}
                 isFirstRun={isFirstRun}
                 onNavigateTo={handleSelectNav}
                 onNotify={showToast}
@@ -656,7 +708,7 @@ export default function NexoraApp({
             {/* Legacy Assistant View if selected */}
             {activeCategory === 'assistant' && (
               <AssistantView
-                metrics={metrics}
+                metrics={metricsView}
                 leads={leads}
                 campaigns={campaigns}
                 onTriggerQuickAction={handleTriggerQuickAction}
@@ -723,6 +775,7 @@ export default function NexoraApp({
         onAddCampaign={handleAddCampaign}
         onNotify={showToast}
         onAddScheduledPost={handleAddScheduledPost}
+        campaigns={campaigns}
       />
 
       {/* Command Palette (Quick Search ⌘K) */}

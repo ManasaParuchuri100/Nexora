@@ -16,6 +16,7 @@ interface SocialHubViewProps {
   onAddScheduledPost?: (post: ScheduledPost) => void;
   onDeleteScheduledPost?: (id: string) => void;
   onUpdateScheduledPost?: (post: ScheduledPost) => void;
+  campaigns?: Array<{ id: string; name: string }>;
   isFirstRun?: boolean;
 }
 
@@ -29,6 +30,7 @@ export default function SocialHubView({
   onAddScheduledPost,
   onDeleteScheduledPost,
   onUpdateScheduledPost,
+  campaigns,
   isFirstRun = false,
   libraryCount
 }: SocialHubViewProps) {
@@ -49,6 +51,7 @@ export default function SocialHubView({
       {currentTab === 'calendar' && (
         <ContentCalendar
           posts={queue}
+          campaigns={campaigns}
           onUpdate={post => (onUpdateScheduledPost ? onUpdateScheduledPost(post) : setLocalQueue(prev => prev.map(x => (x.id === post.id ? post : x))))}
           onAdd={post => (onAddScheduledPost ? onAddScheduledPost(post) : setLocalQueue(prev => [post, ...prev]))}
           onDelete={id => (onDeleteScheduledPost ? onDeleteScheduledPost(id) : setLocalQueue(prev => prev.filter(x => x.id !== id)))}

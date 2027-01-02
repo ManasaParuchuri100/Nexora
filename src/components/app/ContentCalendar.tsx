@@ -35,11 +35,14 @@ export default function ContentCalendar({
   onUpdate,
   onAdd,
   onDelete,
+  campaigns = [],
 }: {
   posts: ScheduledPost[];
   onUpdate: (post: ScheduledPost) => void;
   onAdd: (post: ScheduledPost) => void;
   onDelete?: (id: string) => void;
+  /** Campaigns a new post can be linked to. */
+  campaigns?: Array<{ id: string; name: string }>;
 }) {
   const today = startOfDay(new Date());
   const [view, setView] = useState<View>('month');
@@ -300,6 +303,7 @@ export default function ContentCalendar({
       {adding && (
         <AddDialog
           day={adding}
+          campaigns={campaigns}
           onClose={() => setAdding(null)}
           onCreate={post => { onAdd(post); say(`Scheduled for ${formatPostTime(new Date(post.scheduledAt!))}.`); setAdding(null); }}
         />
@@ -361,7 +365,8 @@ function PostDialog({
   );
 }
 
-function AddDialog({ day, onClose, onCreate }: { day: Date; onClose: () => void; onCreate: (post: ScheduledPost) => void }) {
+function AddDialog({ day, campaigns, onClose, onCreate }: { day: Date; campaigns: Array<{ id: string; name: string }>; onClose: () => void; onCreate: (post: ScheduledPost) => void }) {
+  const [campaignId, setCampaignId] = useState('');
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
   const [platforms, setPlatforms] = useState<string[]>([PLATFORMS[0]]);
@@ -383,6 +388,7 @@ function AddDialog({ day, onClose, onCreate }: { day: Date; onClose: () => void;
       scheduledAt: at.toISOString(),
       scheduledTime: formatPostTime(at),
       status: 'Scheduled',
+      campaignId: campaignId || undefined,
       author: 'You',
       createdAt: 'Just now',
     });
@@ -423,6 +429,14 @@ function AddDialog({ day, onClose, onCreate }: { day: Date; onClose: () => void;
       <Field label="Time">
         <input type="time" value={time} onChange={e => { setTime(e.target.value); setError(''); }} aria-label="Time" />
       </Field>
+      {campaigns.length > 0 && (
+        <Field label="Campaign" hint="Optional">
+          <select value={campaignId} onChange={e => setCampaignId(e.target.value)} aria-label="Campaign">
+            <option value="">None</option>
+            {campaigns.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
+          </select>
+        </Field>
+      )}
       {error && <p className="text-[13px] text-danger m-0 mb-2" role="alert">{error}</p>}
     </NxModal>
   );

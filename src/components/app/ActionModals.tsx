@@ -23,6 +23,7 @@ interface ActionModalsProps {
   onAddCampaign: (campaign: Campaign) => void;
   onNotify: (title: string, desc: string) => void;
   onAddScheduledPost?: (post: ScheduledPost) => void;
+  campaigns?: Campaign[];
 }
 
 export default function ActionModals({
@@ -32,7 +33,8 @@ export default function ActionModals({
   onAddLead,
   onAddCampaign,
   onNotify,
-  onAddScheduledPost
+  onAddScheduledPost,
+  campaigns = []
 }: ActionModalsProps) {
   const { theme } = useTheme();
   const isLight = theme === 'light';
@@ -61,6 +63,7 @@ export default function ActionModals({
   const [scheduleTime, setScheduleTime] = useState('Tomorrow, 9:00 AM');
   const [scheduleText, setScheduleText] = useState('');
   const [scheduleAttachments, setScheduleAttachments] = useState<MediaAttachment[]>([]);
+  const [scheduleCampaignId, setScheduleCampaignId] = useState('');
 
   const toggleModalSchedulePlatform = (platform: string) => {
     setSchedulePlatforms(prev => 
@@ -144,6 +147,7 @@ export default function ActionModals({
       scheduledTime: scheduleTime.trim() || 'Tomorrow, 9:00 AM',
       status: 'Queued',
       tags: ['#broadcast'],
+      campaignId: scheduleCampaignId || undefined,
       mediaCount: scheduleAttachments.length,
       mediaAttachments: [...scheduleAttachments],
       author: 'You',
@@ -155,6 +159,7 @@ export default function ActionModals({
     setScheduleText('');
     setScheduleTitle('');
     setScheduleAttachments([]);
+    setScheduleCampaignId('');
     onClose();
   };
 
@@ -551,6 +556,23 @@ export default function ActionModals({
                   />
                 </div>
               </div>
+
+              {campaigns.length > 0 && (
+                <div>
+                  <label htmlFor="schedule-campaign" className="block text-[11px] uppercase tracking-widest text-ink-2 mb-1.5 font-medium">
+                    Campaign (optional)
+                  </label>
+                  <select
+                    id="schedule-campaign"
+                    value={scheduleCampaignId}
+                    onChange={(e) => setScheduleCampaignId(e.target.value)}
+                    className="w-full bg-surface-raised border border-line text-ink px-3 py-2 rounded-[8px] focus:outline-none focus:border-line-strong"
+                  >
+                    <option value="">None</option>
+                    {campaigns.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
+                  </select>
+                </div>
+              )}
 
               <div>
                 <label className="block text-[11px] uppercase tracking-widest text-ink-2 mb-1.5 font-medium">
